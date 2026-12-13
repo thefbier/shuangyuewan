@@ -1,0 +1,212 @@
+{
+ "meta": {
+  "name": "双月湾生活站 · 信源清单",
+  "verified_on": "2026-12-14",
+  "note": "A=官方原文；B=权威媒体；C=平台报价，须标口径；L=在场经验。所有引用均标注核查日期与口径。"
+ },
+ "credibility": {
+  "A": "官方原文",
+  "B": "权威媒体",
+  "C": "商业平台",
+  "L": "本地经验"
+ },
+ "sources": [
+  {
+   "id": "S01",
+   "name": "惠东县政府：“双月奇辉”海上来",
+   "channel": "政府",
+   "url": "https://www.huidong.gov.cn/hdxwz/zjhd/lyxx/content/post_4342372.html",
+   "category": "地理与资源",
+   "credibility": "A"
+  },
+  {
+   "id": "S02",
+   "name": "惠州市城管执法局：对市人大七次会议第20260101号建议的答复（禁停、泊位、接驳）",
+   "channel": "政府",
+   "url": "https://hzcg.huizhou.gov.cn/gkmlpt/content/5/5817/post_5817540.html",
+   "category": "管控",
+   "credibility": "A"
+  },
+  {
+   "id": "S03",
+   "name": "惠东县文广旅体局：2026 春节文旅数据（118.7 万人次、双月湾 34.4 万、海龟湾 7.8 万）",
+   "channel": "政府",
+   "url": "https://www.huidong.gov.cn/hzhdwgltj/gkmlpt/content/5/5722/mpost_5722771.html",
+   "category": "客流",
+   "credibility": "A"
+  },
+  {
+   "id": "S04",
+   "name": "惠东县政府：2027 年政府工作报告（双月湾 AAA 景区创建等表述）",
+   "channel": "政府",
+   "url": "https://www.huidong.gov.cn/gkmlpt/content/5/5909/post_5909558.html",
+   "category": "规划",
+   "credibility": "A"
+  },
+  {
+   "id": "S05",
+   "name": "南方新闻网：惠东烟花爆竹禁燃区征求意见稿报道",
+   "channel": "媒体",
+   "url": "https://www.nfnews.com/content/Y3MpmQJAy1.html",
+   "category": "管控",
+   "credibility": "B"
+  },
+  {
+   "id": "S06",
+   "name": "惠州本地宝：海龟湾门票与观景台指引（C 级整理，须以公众号复核）",
+   "channel": "商业整理",
+   "url": "https://huizhou.bendibao.com/tour/2022915/101497.shtm",
+   "category": "门票",
+   "credibility": "C"
+  },
+  {
+   "id": "S07",
+   "name": "惠东县公安局：《关于划定部分区域禁止燃放烟花爆竹的通告（征求意见稿）》征求意见公告",
+   "channel": "政府",
+   "url": "https://www.huidong.gov.cn/hdjlpt/yjzj/answer/54582",
+   "category": "管控",
+   "credibility": "A"
+  },
+  {
+   "id": "S08",
+   "name": "腾讯新闻：惠东拟划定烟花爆竹禁燃区（2026-12-08）",
+   "channel": "媒体",
+   "url": "https://news.qq.com/rain/a/20261208A0AEJQ00",
+   "category": "管控",
+   "credibility": "B"
+  },
+  {
+   "id": "S09",
+   "name": "惠东县政府：十一届 175 次政府常务会议纪要（确保环岛高速年底通车至双月湾）",
+   "channel": "政府",
+   "url": "https://www.huidong.gov.cn/hdxwz/zwgk/zwdt/zfcwhy/content/post_5823446.html",
+   "category": "交通",
+   "credibility": "A"
+  },
+  {
+   "id": "S10",
+   "name": "惠东县交通运输局：行风热线答复（环岛高速 2026 年底巽寮至平海、2027 年 7 月全线）",
+   "channel": "政府",
+   "url": "https://www.huidong.gov.cn/hdxwz/zwgk/xfjd/content/post_5847643.html",
+   "category": "交通",
+   "credibility": "A"
+  },
+  {
+   "id": "S11",
+   "name": "广东省海洋综合执法总队：山海十二时辰 风起稔平半岛（实验区定位、48.32 公里环岛高速）",
+   "channel": "政府",
+   "url": "https://gdshyzhzfzd.gd.gov.cn/xwdt/hyyw/content/post_4986756.html",
+   "category": "规划",
+   "credibility": "A"
+  },
+  {
+   "id": "S12",
+   "name": "南方新闻网：惠东港口两大游客集散中心接驳与停车梳理（2026-09）",
+   "channel": "媒体",
+   "url": "https://www.nfnews.com/content/LozB9kxDon.html",
+   "category": "接驳",
+   "credibility": "B"
+  },
+  {
+   "id": "S13",
+   "name": "58 同城：双月湾二手房挂牌均价（2026 年 11 月 5052 元/㎡）",
+   "channel": "商业平台",
+   "url": "https://huizhou.58.com/fangjia/39464/",
+   "category": "房价",
+   "credibility": "C"
+  },
+  {
+   "id": "S14",
+   "name": "安居客：双月湾小区挂牌均价（万科双月湾 4311 元/㎡ 等）",
+   "channel": "商业平台",
+   "url": "https://www.anjuke.com/hui/sywhdhz/",
+   "category": "房价",
+   "credibility": "C"
+  },
+  {
+   "id": "S15",
+   "name": "携程：双月湾酒店公开起价（2026-12-14 入住查询）",
+   "channel": "商业平台",
+   "url": "https://m.ctrip.com/webapp/hotels/detail?hotelid=19615911",
+   "category": "住宿价格",
+   "credibility": "C"
+  },
+  {
+   "id": "S16",
+   "name": "南方新闻网：“中秋、国庆”惠东滨海游停车与接驳信息（渔家小镇 1/3/4/5 免费）",
+   "channel": "媒体",
+   "url": "https://www.nfnews.com/content/KyllDXQgyD.html",
+   "category": "接驳",
+   "credibility": "B"
+  }
+ ],
+ "audiences": [
+  {
+   "id": "A1",
+   "name": "珠三角自驾家庭",
+   "size": "2026 春节双月湾景区 34.4 万人次（官方）",
+   "wants": [
+    "观景台路线",
+    "停车",
+    "海龟湾预约"
+   ],
+   "where": [
+    "小红书",
+    "官方公众号"
+   ],
+   "value": "到达与游览动线"
+  },
+  {
+   "id": "A2",
+   "name": "北方冬季旅居客",
+   "size": "官方未单列双月湾旅居人数，本站不估算",
+   "wants": [
+    "暖冬价格",
+    "生活配套",
+    "春节价格弹性"
+   ],
+   "where": [
+    "短视频平台",
+    "酒店民宿"
+   ],
+   "value": "长住成本与季节差异"
+  },
+  {
+   "id": "A3",
+   "name": "亲子与摄影打卡客",
+   "size": "海龟湾 2026 春节约 7.8 万人次（官方）",
+   "wants": [
+    "海龟湾",
+    "观景台",
+    "情人堤日落"
+   ],
+   "where": [
+    "社交平台"
+   ],
+   "value": "可执行的半日/一日路线"
+  },
+  {
+   "id": "A4",
+   "name": "团建包栋与节庆客",
+   "size": "无官方统计口径，未取得",
+   "wants": [
+    "别墅整租",
+    "烟花时段",
+    "交通管控"
+   ],
+   "where": [
+    "平台",
+    "中介"
+   ],
+   "value": "把规则与成本说清"
+  }
+ ],
+ "gaps": [
+  "稔平环岛高速通车时间有三种官方口径（年底通车至双月湾 / 2026 年底巽寮至平海、2027 年 7 月全线 / 相关报道“建成通车”），以交通运输部门通车公告为准",
+  "烟花新规征求意见截止日期两说：政府官网公告写 2026-12-24，媒体报道写 2026-12-19；截至 2026-12-14 均未结束，尚未生效",
+  "双月湾长租月租缺稳定平台统计，公开平台以日租为主，本站写“未取得”",
+  "海龟湾门票价格仅取得本地宝整理口径，未取得保护区官方原文，须以“惠州海龟湾”公众号当日复核",
+  "稔平半岛整体入住率无官方统一口径，本站不写具体百分比",
+  "渔家小镇 P7/P8 停车收费金额未见官方公示，仅确认为“收费”"
+ ]
+}
