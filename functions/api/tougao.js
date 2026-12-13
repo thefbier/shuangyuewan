@@ -92,12 +92,6 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: false, error: 'not_found' }, 404);
   }
 
-  const scKey = clean(env.SERVERCHAN_SENDKEY, 200);
-  const zohoKey = clean(env.ZOHO_API_KEY, 200);
-  if (!scKey && !zohoKey) {
-    return json({ ok: false, error: 'server_misconfigured' }, 500);
-  }
-
   let form;
   try {
     form = await request.formData();
@@ -106,7 +100,15 @@ export async function onRequestPost({ request, env }) {
   }
 
   // 蜜罐：机器人填了隐藏字段就假装成功，不真的发信。
+  // 放在配置检查之前：无论通道是否配好，都不给爬虫任何可探测的差异。
   if (form.get('hp_field')) return json({ ok: true });
+
+  const scKey = clean(env.SERVERCHAN_SENDKEY, 200);
+  const zohoKey = clean(env.ZOHO_API_KEY, 200);
+  if (!scKey && !zohoKey) {
+    // 通道未配置：如实告知，前端降级为邮件，不冒充发送成功。
+    return json({ ok: false, error: 'server_misconfigured' }, 503);
+  }
 
   const kind = clean(form.get('kind'), 20) || '纠错';
   const page = clean(form.get('page'), 120);
