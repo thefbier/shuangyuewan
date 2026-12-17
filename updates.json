@@ -2,11 +2,27 @@
  "meta": {
   "purpose": "事实核查与更新日志",
   "cadence": "每周一复核高时效条目；每月全量；烟花正式通告发布后当日复核",
-  "lastChecked": "2026-12-15",
+  "lastChecked": "2026-12-18",
   "nextReview": "2026-12-21",
   "headline": "改了哪条、为什么改，都写在这里"
  },
  "entries": [
+  {
+   "date": "2026-12-18",
+   "status": "新增",
+   "label": "可读性",
+   "title": "补齐 AI 可读性七维：robots 显式放行 AI 爬虫，新增 /geo 自检页并接入 sitemap 与页脚",
+   "note": "按能力包 upgrade.py 升级：robots.txt 分「搜索索引 / 用户触发抓取 / 模型训练」三组显式 Allow 并附 Sitemap；实体锚点 @id + sameAs 指向本站仓库；新增 /geo 自检页与 geo-status.json，并写入 sitemap、全站页脚、部署清单与 llms.txt。重建 13 个生成器零失败，本地审计 14 项全 PASS。",
+   "url": "/geo"
+  },
+  {
+   "date": "2026-12-18",
+   "status": "已更正",
+   "label": "路径",
+   "title": "四篇文章路径错位改正：停车管控、节庆客流、烟花、规划房价各归其位，旧路径 301",
+   "note": "12-17 的能力包升级把 urls 映射回滚成母站 slug，导致四篇文章挂错路径：停车管控挂在 /zhinan/taifeng、节庆客流挂在 /zhinan/jiaotong-guankong、烟花挂在 /zhinan/yuezu、规划房价挂在 /zhinan/jieri。已在 site.json 的 slugs.posts 固定为 jiaotong-guankong / jiejiari-keliou / yanhua / guihua-fangjia 并全量重建；_redirects 补三条 301（taifeng→jiaotong-guankong、yuezu→yanhua、jieri→guihua-fangjia），站内死链复查为 0。",
+   "url": "/gengxin"
+  },
   {
    "date": "2026-12-15",
    "status": "已更正",
