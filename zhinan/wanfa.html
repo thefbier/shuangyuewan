@@ -26,8 +26,21 @@
 .g-context{font-size:13px;color:var(--muted);line-height:1.8;margin:10px 0 0}
 .g-context a{color:var(--sea-700);border-bottom:1px solid var(--line)}
 .lead{background:var(--paper);border-left:4px solid var(--accent);border-radius:12px;padding:20px 24px;margin:26px 0;box-shadow:var(--shadow);font-size:16px;line-height:1.85}
-.g-body h2{font-size:20px;color:var(--sea-900);margin:30px 0 12px}
-.g-body p{color:var(--ink);font-size:15.5px;line-height:1.9}
+.g-body h2{font-size:21px;color:var(--sea-900);margin:40px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.g-body h3.ans-h{font-size:15px;font-weight:600;color:var(--sea-800);letter-spacing:.03em;margin:24px 0 10px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.g-body p{color:var(--ink);font-size:15.5px;line-height:1.95;margin:12px 0}
+.g-body ul.ans-ul{list-style:none;margin:12px 0 16px;padding:0}
+.g-body ul.ans-ul li{position:relative;padding-left:20px;margin:8px 0;color:var(--ink);font-size:15.5px;line-height:1.9}
+.g-body ul.ans-ul li::before{content:"";position:absolute;left:2px;top:.78em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.8}
+.g-body p.ans-note{font-size:13.5px;line-height:1.85;color:var(--muted);background:var(--sand-deep);border-left:3px solid var(--line);border-radius:9px;padding:11px 15px;margin:16px 0 0}
+.g-body strong{color:var(--sea-900);font-weight:700}
+@media(max-width:620px){
+  .g-hero{padding:40px 0 80px}
+  .g-hero h1{font-size:25px}
+  .g-body{padding:0 18px}
+  .g-body h2{font-size:19px;margin-top:34px}
+  .lead{padding:18px 18px;font-size:15.5px}
+}
 .qa{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:14px 0}
 .qa h3{font-size:16.5px;color:var(--sea-900);margin:0 0 8px;line-height:1.5}
 .qa p{margin:0;font-size:15px}
@@ -64,17 +77,52 @@
       <p class="g-context">这篇在 <a href="/chujing#one-day">按处境找 · 只待一天</a> 这一组里；不确定下一步看什么，就回那里按处境挑。</p>
     <div class="lead">四个点位里三个免费，只有海龟湾收 30 元。按日出、半日、一日三种节奏给动线，标清开放时间与预约方式。</div>
     <h2>一句话版本</h2>
-    <p>双月湾的门票成本很低：大星山观景台免费、情人堤免费、平海古城免费，只有海龟湾收门票（成人 30 元、法定节假日 25 元）。真正的成本是时间与堵车，所以路线设计的关键是“把上山的和看海的错开”。</p>
+    <p>四个点位里三个免费：</p>
+    <ul class="ans-ul">
+      <li><strong>大星山观景台、情人堤、平海古城</strong>：免费</li>
+      <li><strong>海龟湾</strong>：成人 <strong>30 元</strong>，法定节假日 <strong>25 元</strong></li>
+    </ul>
+    <p>真正的成本是时间与堵车，路线设计的关键是把上山和看海错开。</p>
     <h2>半日路线（下午到、住一晚）</h2>
-    <p>14:00 前到酒店放行李 → 15:00 上大星山观景台看双湾（避开正午暴晒）→ 17:00 到情人堤或东山海沙滩等日落 → 18:30 港口圩镇吃海鲜。这条线不含海龟湾，适合只住一晚、次日早走的行程。注意海龟湾 17:30 停止入园是旺季（5/1–10/15）的口径，淡季（10/16–次年 4/30）是 17:00，闭园时间前无法兼顾两个点。</p>
+    <ul class="ans-ul">
+      <li><strong>14:00 前</strong>：到酒店放行李</li>
+      <li><strong>15:00</strong>：上大星山观景台看双湾，避开正午暴晒</li>
+      <li><strong>17:00</strong>：情人堤或东山海沙滩等日落</li>
+      <li><strong>18:30</strong>：港口圩镇吃海鲜</li>
+    </ul>
+    <p class="ans-note">不含海龟湾，适合只住一晚、次日早走的行程。海龟湾淡季（10/16–4/30）17:00 停止入园、旺季（5/1–10/15）17:30，闭园前无法兼顾两个点。</p>
     <h2>一日路线（含海龟湾，带娃适用）</h2>
-    <p>07:00 前上观景台看日出（免费，8 点前人少顺光）→ 08:30 海龟湾开园即入，走会仙桥悬崖栈道、看海龟驯养中心与科普馆（约 2 小时）→ 11:30 回港口圩镇午饭 → 14:00 平海古城（免费，约 1.5 小时）→ 16:30 情人堤看日落。旺季把车停集散中心、坐接驳专线，能省掉盘山路找车位的时间。</p>
+    <ul class="ans-ul">
+      <li><strong>07:00 前</strong>：上观景台看日出（免费，8 点前人少顺光）</li>
+      <li><strong>08:30</strong>：海龟湾开园即入，走会仙桥悬崖栈道、看海龟驯养中心与科普馆，约 2 小时</li>
+      <li><strong>11:30</strong>：回港口圩镇午饭</li>
+      <li><strong>14:00</strong>：平海古城（免费，约 1.5 小时）</li>
+      <li><strong>16:30</strong>：情人堤看日落</li>
+    </ul>
+    <p class="ans-note">旺季把车停集散中心、坐接驳专线，省掉盘山路找车位的时间。</p>
     <h2>海龟湾：值得单独留两小时</h2>
-    <p>海龟湾是中国大陆海岸线上唯一以海龟为主要保护对象的国家级自然保护区，也是列入拉姆萨尔国际重要湿地名录的湿地。园区分海龟驯养中心、科普馆与海边栈道三部分，栈道全长六百多米，贴着峭壁走，转角处看海最好。开放时间分两季（本地宝整理，C 级）：旺季 5/1–10/15 为 8:30–17:30 入园，淡季 10/16–次年 4/30 为 8:30–17:00 入园；宠物不得入园。门票与预约见海龟湾专页。</p>
+    <p>海龟湾是中国大陆海岸线上唯一以海龟为主要保护对象的国家级自然保护区，列入拉姆萨尔国际重要湿地名录。</p>
+    <ul class="ans-ul">
+      <li><strong>海龟驯养中心、科普馆</strong>：入园先看</li>
+      <li><strong>海边栈道</strong>：全长六百多米，贴着峭壁走，转角处看海最好</li>
+      <li><strong>开放时间</strong>：旺季 5/1–10/15 为 8:30–17:30 入园；淡季 10/16–次年 4/30 为 8:30–17:00 入园</li>
+      <li><strong>宠物</strong>：不得入园</li>
+    </ul>
+    <p class="ans-note">时间口径来自本地宝整理（C 级），以“惠州海龟湾”公众号当日为准；门票与预约见<a href="/zhinan/haiguiwan">海龟湾专页</a>。</p>
     <h2>情人堤、礁石酒吧、一滴水图书馆</h2>
-    <p>情人堤是一条伸进海里的栈道，免费，日落时整片海面泛橘色，是半岛最稳的日落机位，涨潮时部分路段湿滑。东山海礁石酒吧需在“日出东山海”公众号预约后进入；一滴水图书馆搜索“泰丽云顶度假酒店”购票预约，开放 08:00–18:00（平台口径，2026 年）。这两处属商业场所，价格与规则由商家定，本站只记位置与预约方式。</p>
+    <ul class="ans-ul">
+      <li><strong>情人堤</strong>：伸进海里的栈道，免费；日落时整片海面泛橘色，是半岛最稳的日落机位，涨潮时部分路段湿滑</li>
+      <li><strong>东山海礁石酒吧</strong>：需在“日出东山海”公众号预约后进入</li>
+      <li><strong>一滴水图书馆</strong>：搜索“泰丽云顶度假酒店”购票预约，开放 08:00–18:00（平台口径，2026 年）</li>
+    </ul>
+    <p class="ans-note">后两处属商业场所，价格与规则由商家定，以现场为准。</p>
     <h2>赶海与安全</h2>
-    <p>东湾沙细坡缓，退潮能捡贝壳与小蟹，但礁石区湿滑、浪涌突变，务必看当日潮汐表并留在有人的沙滩段。夏季台风季（7–9 月）关注惠东气象预警；冬季 12 月至次年 2 月海水偏凉，下水的人少，适合看日出与徒步。</p>
+    <p>东湾沙细坡缓，退潮能捡贝壳与小蟹。</p>
+    <ul class="ans-ul">
+      <li>礁石区湿滑、浪涌突变，看当日潮汐表，留在有人的沙滩段</li>
+      <li>7–9 月台风季关注惠东气象预警</li>
+      <li>12 月至次年 2 月海水偏凉，下水的人少，适合看日出与徒步</li>
+    </ul>
 
     <div class="tags"><span class="tag">#游玩</span><span class="tag">#路线</span><span class="tag">#亲子</span></div>
     <p class="disclaimer">发现信息过时或有误，请投至 hello@shuangyuewan.cn，核实后更新。</p>
@@ -93,7 +141,7 @@
       <p class="foot-note">本站由住户自发搭建，非官方、非经营性；与景区管理方、开发商、民宿商户无隶属或合作关系，不代收任何费用。</p>
     </div>
     <div class="foot-col"><p class="foot-h">先查这几条</p><a href="/zhinan/zhusu">住哪里</a><a href="/zhinan/jiaotong">怎么去</a><a href="/wenda/guanjingtai">观景台</a><a href="/zhinan">双月湾生活站 · 落地指南</a></div>
-    <div class="foot-col"><p class="foot-h">关于这个站</p><a href="/guanyu">关于本站</a><a href="/gengxin">更新日志（19 条）</a><a href="/geo">AI 可读性自检</a><a href="/tougao">投稿 · 纠错</a><a href="/en/">English</a></div>
+    <div class="foot-col"><p class="foot-h">关于这个站</p><a href="/guanyu">关于本站</a><a href="/gengxin">更新日志（20 条）</a><a href="/geo">AI 可读性自检</a><a href="/tougao">投稿 · 纠错</a><a href="/en/">English</a></div>
     <div class="foot-col"><p class="foot-h">核对与更新</p><p class="foot-line">建站 2026-12-14</p><p class="foot-line">最近核查 2026-12-18</p><p class="foot-line">下次复核 2026-12-21</p><p class="foot-line">票价、门票、租售价格以官方当日口径为准</p></div>
   </div>
   <div class="wrap foot-bar"><span>© 2026 双月湾生活站 ·  residents</span><span>非官方 · 不卖房 · 不代收</span><span>纠错：<a href="/tougao">投稿页</a> · <a href="mailto:hello@shuangyuewan.cn">hello@shuangyuewan.cn</a></span></div>

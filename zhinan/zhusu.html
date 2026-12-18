@@ -26,8 +26,21 @@
 .g-context{font-size:13px;color:var(--muted);line-height:1.8;margin:10px 0 0}
 .g-context a{color:var(--sea-700);border-bottom:1px solid var(--line)}
 .lead{background:var(--paper);border-left:4px solid var(--accent);border-radius:12px;padding:20px 24px;margin:26px 0;box-shadow:var(--shadow);font-size:16px;line-height:1.85}
-.g-body h2{font-size:20px;color:var(--sea-900);margin:30px 0 12px}
-.g-body p{color:var(--ink);font-size:15.5px;line-height:1.9}
+.g-body h2{font-size:21px;color:var(--sea-900);margin:40px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.g-body h3.ans-h{font-size:15px;font-weight:600;color:var(--sea-800);letter-spacing:.03em;margin:24px 0 10px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.g-body p{color:var(--ink);font-size:15.5px;line-height:1.95;margin:12px 0}
+.g-body ul.ans-ul{list-style:none;margin:12px 0 16px;padding:0}
+.g-body ul.ans-ul li{position:relative;padding-left:20px;margin:8px 0;color:var(--ink);font-size:15.5px;line-height:1.9}
+.g-body ul.ans-ul li::before{content:"";position:absolute;left:2px;top:.78em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.8}
+.g-body p.ans-note{font-size:13.5px;line-height:1.85;color:var(--muted);background:var(--sand-deep);border-left:3px solid var(--line);border-radius:9px;padding:11px 15px;margin:16px 0 0}
+.g-body strong{color:var(--sea-900);font-weight:700}
+@media(max-width:620px){
+  .g-hero{padding:40px 0 80px}
+  .g-hero h1{font-size:25px}
+  .g-body{padding:0 18px}
+  .g-body h2{font-size:19px;margin-top:34px}
+  .lead{padding:18px 18px;font-size:15.5px}
+}
 .qa{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:14px 0}
 .qa h3{font-size:16.5px;color:var(--sea-900);margin:0 0 8px;line-height:1.5}
 .qa p{margin:0;font-size:15px}
@@ -63,18 +76,62 @@
     <div class="g-crumb"><a href="/">首页</a> / <a href="/zhinan">落地指南</a> / <span aria-current="page">双月湾住哪里</span></div>
       <p class="g-context">这篇在 <a href="/chujing#stay">按处境找 · 住与住久一点</a> 这一组里；不确定下一步看什么，就回那里按处境挑。</p>
     <div class="lead">同一个海湾，五星酒店、公寓民宿、整栋别墅价差可达四到五倍。按平台当日挂牌价给区间，标清平台与日期，附订前三问。</div>
-    <h2>先说结论：三类房源，差价在位置和配套，不在“海景”两个字</h2>
-    <p>双月湾的住宿可以粗分三类：①一线海景度假酒店（檀悦都喜天丽、檀悦豪生、日出东山海银沙与盐晶、半岛酒店等）；②公寓式民宿，集中在虹海湾一期/二期/三期、万科双月湾各期，多为个人房东放盘；③整栋别墅，集中在卓越御山海、环海墅院一类半山或临海别墅区。以 2026-12-14 入住、1 晚、2 人的携程公开起价为参照：五星级 497–643 元，四星级 399–418 元，二星级公寓 69–110 元，精品民宿 301 元上下。请注意这是“起价”，也就是当日最低房型，不是普遍成交价，周末与节假日会明显上浮。</p>
-    <h2>公寓民宿为什么能便宜到 69 元：便宜的那部分是什么</h2>
-    <p>低价房源基本是虹海湾、万科双月湾的高层公寓，房型小、无餐饮、无泳池，靠海但常是侧海景或“斜看海”。优点很实在：能做饭、有洗衣机、停车多可谈，适合带娃和住两三晚。代价是服务标准化程度低，同一栋楼不同房东的卫生与隔音差别很大。订之前务必确认三件事：正海景还是侧海景（让对方发阳台实拍，不要只看广角图）、停车怎么收费、是否含早。</p>
-    <h2>整栋别墅的口径最乱：只写商家自报区间</h2>
-    <p>别墅整租没有统一挂牌平台，价格来自商家页面与社交平台，可信度低于酒店与公寓。公开可见的口径是：3–6 房、容纳 6–14 人的半山别墅，淡季约 700–1200 元/晚，旺季约 1500–3000 元/晚（商家自述，2026 年 11–12 月页面，属 C 级来源，仅供判断量级）。整租通常另计清洁费、押金，烧烤与烟花是否允许要单独问，不能默认“包栋就能放烟花”。</p>
+    <h2>三类房源，差价在位置和配套，不在“海景”两个字</h2>
+    <p>双月湾的住宿分三类：</p>
+    <ul class="ans-ul">
+      <li><strong>一线海景度假酒店</strong>：檀悦都喜天丽、檀悦豪生、日出东山海银沙与盐晶、半岛酒店等</li>
+      <li><strong>公寓式民宿</strong>：虹海湾一至三期、万科双月湾各期，多为个人房东放盘</li>
+      <li><strong>整栋别墅</strong>：卓越御山海、环海墅院一类半山或临海别墅区</li>
+    </ul>
+    <p>2026-12-14 入住、1 晚、2 人的携程公开起价：</p>
+    <ul class="ans-ul">
+      <li>五星级度假酒店 <strong>497–643 元</strong></li>
+      <li>四星级 <strong>399–418 元</strong></li>
+      <li>二星级公寓 <strong>69–110 元</strong></li>
+      <li>精品民宿 <strong>301 元</strong>上下</li>
+    </ul>
+    <p class="ans-note">起价是当日最低房型的价格，不是普遍成交价；周末与节假日会上浮。</p>
+    <h2>公寓民宿为什么能便宜到 69 元</h2>
+    <p>低价房源基本在虹海湾、万科双月湾的高层公寓：房型小、无餐饮、无泳池，靠海但常是侧海景或“斜看海”。</p>
+    <ul class="ans-ul">
+      <li><strong>优点</strong>：能做饭、有洗衣机，停车多可谈，适合带娃和住两三晚</li>
+      <li><strong>代价</strong>：服务标准化程度低，同一栋楼不同房东的卫生与隔音差别很大</li>
+    </ul>
+    <p>订之前确认三件事：</p>
+    <ul class="ans-ul">
+      <li>正海景还是侧海景——让对方发阳台实拍，不要只看广角图</li>
+      <li>停车怎么收费</li>
+      <li>是否含早</li>
+    </ul>
+    <h2>整栋别墅：只有商家自报区间</h2>
+    <p>别墅整租没有统一挂牌平台，价格来自商家页面与社交平台，可信度低于酒店与公寓。</p>
+    <ul class="ans-ul">
+      <li>3–6 房、容纳 6–14 人的半山别墅：淡季约 <strong>700–1200 元/晚</strong>，旺季约 <strong>1500–3000 元/晚</strong>（商家自述，2026 年 11–12 月页面）</li>
+      <li>整租通常另计清洁费、押金</li>
+      <li>烧烤与烟花是否允许要单独问，不能默认“包栋就能放烟花”</li>
+    </ul>
+    <p class="ans-note">商家自报，C 级来源，仅供判断量级。</p>
     <h2>停车费会改变总价，尤其是自驾家庭</h2>
-    <p>度假区内部停车场常见封顶 40–200 元/天，沙滩边公共停车场约 10–30 元/天，不少民宿带免费车位（平台用户反馈口径，2026 年，C 级，出行前需向店家复核）。住两晚的话，停车差价可能比房型差价还大，订房时把停车费直接问成总价的一部分，比到店再谈省事。</p>
-    <h2>旺季的真实供需：酒店住得满，不等于所有房源都满</h2>
-    <p>2026 年春节 9 天，稔平半岛累计入住约 37.48 万人次，多家高品质酒店入住率超过 80%（惠东县文广旅体局 2026-03-03 通报）。这是“高品质酒店”的口径，不是全区民宿的平均入住率；半岛整体的统一入住率官方未公布，本站不拿估算值填空。春节、国庆要提前订的是海景酒店与带电梯的亲子房，公寓民宿的可选面反而更宽。</p>
-    <h2>本站的建议顺序</h2>
-    <p>带老人小孩、只住一晚、想看日出：优先东山海一带的酒店，走几步就是沙滩，礁石酒吧与一滴水图书馆都在同一片。住两晚以上、要自己做饭：虹海湾或万科双月湾的公寓，认准电梯与正海景。多人团建、要院子与烧烤：别墅，但把烟花、噪音、清洁费三条写进聊天记录再付定金。本站不代订、不返佣，也不推荐具体商家。</p>
+    <ul class="ans-ul">
+      <li><strong>度假区内部停车场</strong>：常见封顶 <strong>40–200 元/天</strong></li>
+      <li><strong>沙滩边公共停车场</strong>：约 <strong>10–30 元/天</strong></li>
+      <li><strong>不少民宿</strong>：带免费车位</li>
+    </ul>
+    <p class="ans-note">平台用户反馈口径，2026 年，C 级；出行前向店家复核。</p>
+    <p>住两晚，停车差价可能比房型差价还大。订房时把停车费直接问成总价的一部分，比到店再谈省事。</p>
+    <h2>旺季供需：酒店住得满，不等于所有房源都满</h2>
+    <p>2026 年春节 9 天，稔平半岛累计入住约 <strong>37.48 万人次</strong>，多家高品质酒店入住率超过 <strong>80%</strong>（惠东县文广旅体局 2026-03-03 通报）。</p>
+    <ul class="ans-ul">
+      <li>这是“高品质酒店”口径，不是全区民宿的平均入住率</li>
+      <li>半岛整体入住率官方未公布</li>
+    </ul>
+    <p>春节、国庆要提前订的是海景酒店与带电梯的亲子房，公寓民宿的可选面反而更宽。</p>
+    <h2>按同行人和天数怎么选</h2>
+    <ul class="ans-ul">
+      <li><strong>带老人小孩、只住一晚、想看日出</strong>：东山海一带的酒店，走几步就是沙滩，礁石酒吧与一滴水图书馆都在同一片</li>
+      <li><strong>住两晚以上、要自己做饭</strong>：虹海湾或万科双月湾的公寓，认准电梯与正海景</li>
+      <li><strong>多人团建、要院子与烧烤</strong>：别墅，把烟花、噪音、清洁费三条写进聊天记录再付定金</li>
+    </ul>
 
     <div class="tags"><span class="tag">#住宿</span><span class="tag">#价格口径</span><span class="tag">#选房</span></div>
     <p class="disclaimer">发现信息过时或有误，请投至 hello@shuangyuewan.cn，核实后更新。</p>
@@ -93,7 +150,7 @@
       <p class="foot-note">本站由住户自发搭建，非官方、非经营性；与景区管理方、开发商、民宿商户无隶属或合作关系，不代收任何费用。</p>
     </div>
     <div class="foot-col"><p class="foot-h">先查这几条</p><a href="/zhinan/zhusu">住哪里</a><a href="/zhinan/jiaotong">怎么去</a><a href="/wenda/guanjingtai">观景台</a><a href="/zhinan">双月湾生活站 · 落地指南</a></div>
-    <div class="foot-col"><p class="foot-h">关于这个站</p><a href="/guanyu">关于本站</a><a href="/gengxin">更新日志（19 条）</a><a href="/geo">AI 可读性自检</a><a href="/tougao">投稿 · 纠错</a><a href="/en/">English</a></div>
+    <div class="foot-col"><p class="foot-h">关于这个站</p><a href="/guanyu">关于本站</a><a href="/gengxin">更新日志（20 条）</a><a href="/geo">AI 可读性自检</a><a href="/tougao">投稿 · 纠错</a><a href="/en/">English</a></div>
     <div class="foot-col"><p class="foot-h">核对与更新</p><p class="foot-line">建站 2026-12-14</p><p class="foot-line">最近核查 2026-12-18</p><p class="foot-line">下次复核 2026-12-21</p><p class="foot-line">票价、门票、租售价格以官方当日口径为准</p></div>
   </div>
   <div class="wrap foot-bar"><span>© 2026 双月湾生活站 ·  residents</span><span>非官方 · 不卖房 · 不代收</span><span>纠错：<a href="/tougao">投稿页</a> · <a href="mailto:hello@shuangyuewan.cn">hello@shuangyuewan.cn</a></span></div>
