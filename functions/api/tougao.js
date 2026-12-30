@@ -1,18 +1,17 @@
-// 双月湾生活站 · 投稿/纠错直发接口
-// 免费主通道：Server酱 —— 一个 SendKey 直达微信，免费每天 5 条（本站一个月也用不完）。
-// 备选通道：Zoho ZeptoMail —— 需付费账号，仅在配置了 ZOHO_API_KEY 时启用。
+// 双月湾行前站 · 投稿/纠错直发接口
+// 通道按顺序尝试，任一成功即返回：
+//   1) RESEND_API_KEY —— Resend 免费额度 3000 封/月、100 封/天，发到常用邮箱。
+//      在 https://resend.com 注册后创建 API Key；RESEND_FROM 可选（默认 onboarding@resend.dev，
+//      只能发给注册邮箱；域名验证后可写 form@shuangyuewan.cn）；TO_EMAIL 为收件邮箱。
+//   2) SERVERCHAN_SENDKEY —— Server酱，一个 SendKey 直达微信，免费版每天只有 5 条。
+//      2026-12-14 已配置为 secret_text；配额满时会失败，前端自动改为提示直接写信。
+//   3) ZOHO_API_KEY —— ZeptoMail 备选。
 //
-// 环境变量（Cloudflare Pages > 设置 > 变量和密钥；亦可由 Cloudflare API 写入）：
-//   SERVERCHAN_SENDKEY  推荐。在 https://sct.ftqq.com 微信扫码获取，免费每天 5 条。
-//                       2026-12-14 已由站主提供并在生产/预览环境配置为 secret_text。
-//                       SCT 开头（Turbo）与 sctp 开头（Server酱³）都支持。
-//   ZOHO_API_KEY        备选。ZeptoMail API Key。
-//   FROM_EMAIL / TO_EMAIL  备选。ZeptoMail 发件/收件地址。
-//
-// 两者都不配置时返回 server_misconfigured，前端降级为复制/邮件，不冒充发送成功。
-// 密钥只从环境变量读取，绝不写入代码或仓库。
+// 全部失败或未配置时返回 ok:false + fallback:'email'，前端给出可直接复制的文面，
+// 绝不冒充发送成功。密钥只从环境变量读取，绝不写入代码或仓库。
 
 const ZEPTO_ENDPOINT = 'https://api.zeptomail.com/v1.1/email';
+const RESEND_ENDPOINT = 'https://api.resend.com/emails';
 const MAX_BODY = 1200;
 
 function json(obj, status, extra) {
@@ -58,14 +57,39 @@ async function sendServerChan(key, title, desp) {
   return true;
 }
 
+async function sendResend(key, subject, textbody, env) {
+  env = env || {};
+  const to = clean(env.TO_EMAIL, 120);
+  if (!to) throw new Error('resend_no_to');
+  const from = clean(env.RESEND_FROM, 160) || 'onboarding@resend.dev';
+  const r = await fetch(RESEND_ENDPOINT, {
+    method: 'POST',
+    headers: {
+      Authorization: 'Bearer ' + key,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from: from,
+      to: [to],
+      subject: subject,
+      text: textbody,
+    }),
+  });
+  if (!r.ok) {
+    console.error('resend_error', r.status, (await r.text()).slice(0, 300));
+    return false;
+  }
+  return true;
+}
+
 async function sendZepto(key, subject, textbody, env) {
   env = env || {};
   const payload = {
     from: {
       address: clean(env.FROM_EMAIL, 120) || 'form@shuangyuewan.cn',
-      name: '双月湾生活站 · 投稿',
+      name: '双月湾行前站 · 投稿',
     },
-    to: [{ email_address: { address: clean(env.TO_EMAIL, 120), name: '双月湾生活站' } }],
+    to: [{ email_address: { address: clean(env.TO_EMAIL, 120), name: '双月湾行前站' } }],
     subject: subject,
     textbody: textbody,
   };
@@ -103,11 +127,12 @@ export async function onRequestPost({ request, env }) {
   // 放在配置检查之前：无论通道是否配好，都不给爬虫任何可探测的差异。
   if (form.get('hp_field')) return json({ ok: true });
 
+  const resendKey = clean(env.RESEND_API_KEY, 200);
   const scKey = clean(env.SERVERCHAN_SENDKEY, 200);
   const zohoKey = clean(env.ZOHO_API_KEY, 200);
-  if (!scKey && !zohoKey) {
-    // 通道未配置：如实告知，前端降级为邮件，不冒充发送成功。
-    return json({ ok: false, error: 'server_misconfigured' }, 503);
+  if (!resendKey && !scKey && !zohoKey) {
+    // 通道未配置：如实告知，前端降级为复制文面/写信，不冒充发送成功。
+    return json({ ok: false, error: 'server_misconfigured', fallback: 'email' }, 503);
   }
 
   const kind = clean(form.get('kind'), 20) || '纠错';
@@ -158,16 +183,19 @@ export async function onRequestPost({ request, env }) {
     '提交时间：' + stamp,
   ].join('\n');
 
-  try {
-    const ok = scKey
-      ? await sendServerChan(scKey, title, desp)
-      : await sendZepto(zohoKey, subject, textbody, env);
-    if (!ok) return json({ ok: false, error: 'mail_provider_error' }, 502);
-    return json({ ok: true });
-  } catch (e) {
-    console.error('send_failed', e);
-    return json({ ok: false, error: 'send_failed' }, 502);
+  const channels = [];
+  if (resendKey) channels.push(() => sendResend(resendKey, subject, textbody, env));
+  if (scKey) channels.push(() => sendServerChan(scKey, title, desp));
+  if (zohoKey) channels.push(() => sendZepto(zohoKey, subject, textbody, env));
+
+  for (const send of channels) {
+    try {
+      if (await send()) return json({ ok: true });
+    } catch (e) {
+      console.error('send_failed', e);
+    }
   }
+  return json({ ok: false, error: 'mail_provider_error', fallback: 'email' }, 502);
 }
 
 export async function onRequestOptions() {

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>投稿与纠错 · 哪条不对、哪件事你最清楚 · 双月湾生活站</title>
-<meta name="description" content="给双月湾生活站纠错、补一条信息，或认领一件事。不注册也能投；想收到回信留一个联系方式即可，不留也照收，只是没法回你。">
+<title>投稿与纠错 · 哪条不对、哪件事你最清楚 · 双月湾行前站</title>
+<meta name="description" content="给双月湾行前站纠错、补一条信息，或认领一件事。不注册也能投；想收到回信留一个联系方式即可，不留也照收，只是没法回你。">
 <link rel="canonical" href="https://shuangyuewan.cn/tougao">
 <meta name="robots" content="index,follow">
 <script type="application/ld+json">
@@ -14,10 +14,10 @@
   "name": "投稿与纠错",
   "inLanguage": "zh-CN",
   "url": "https://shuangyuewan.cn/tougao",
-  "description": "给双月湾生活站纠错、补一条信息，或认领一件事。不注册也能投；想收到回信留一个联系方式即可，不留也照收，只是没法回你。",
+  "description": "给双月湾行前站纠错、补一条信息，或认领一件事。不注册也能投；想收到回信留一个联系方式即可，不留也照收，只是没法回你。",
   "isPartOf": {
     "@type": "WebSite",
-    "name": "双月湾生活站",
+    "name": "双月湾行前站",
     "url": "https://shuangyuewan.cn/"
   }
 }
@@ -80,6 +80,10 @@
 .tg-sign-name{display:none;margin-top:10px}
 .tg-sign-name.on{display:block}
 .tg-form [aria-invalid="true"]{border-color:#a84b2a!important;outline-color:rgba(168,75,42,.25)!important}
+.tg-direct{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:0 0 18px}
+.tg-direct h2{font-size:16px;color:var(--sea-900);margin:0 0 6px}
+.tg-direct p{font-size:13.5px;line-height:1.8;color:var(--muted);margin:0}
+.tg-direct a{color:var(--accent)}
 .tg-msg{font-size:13px;line-height:1.7;margin:12px 0 0;min-height:1.7em;color:var(--muted)}
 .tg-msg.err{color:#9a3b1c}
 .tg-msg.ok{color:#1d6b52}
@@ -108,9 +112,9 @@ html[data-theme="dark"] .seg span{background:var(--sand-deep)}
   <div class="wrap header-inner">
     <a class="brand" href="/">
       <svg class="brand-mark syw-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="syw-tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A3E27"/><stop offset="1" stop-color="#D07A3E"/></linearGradient></defs><rect width="32" height="32" rx="7.5" fill="url(#syw-tile)"/><circle cx="16" cy="11.9" r="5.2" fill="#FFF3E0"/><path d="M0 21C4 16.4 12 16.4 16 21C20 16.4 28 16.4 32 21V32H0Z" fill="#0F3A48"/></svg>
-      <span class="brand-text"><strong>双月湾生活站</strong><small>shuangyuewan.cn</small></span>
+      <span class="brand-text"><strong>双月湾行前站</strong><small>shuangyuewan.cn</small></span>
     </a>
-    <nav class="nav" id="nav"><a href="/">首页</a><a href="/xingcheng">行程</a><a href="/wanfa">玩法</a><a href="/shiyong">实用</a><a href="/wenda">问答</a><a href="/gengxin">更新</a><a href="/en/" lang="en" hreflang="en" class="switch">English</a></nav>
+    <nav class="nav" id="nav"><a href="/">首页</a><a href="/xingcheng">行程</a><a href="/wanfa">玩法</a><a href="/shiyong">实用</a><a href="/mingdan">清单</a><a href="/wenda">问答</a><a href="/gengxin">更新</a><a href="/en/" lang="en" hreflang="en" class="switch">English</a></nav>
     <button class="nav-toggle" id="navToggle" aria-label="展开菜单" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     <script>(function(){var t=document.getElementById("navToggle"),n=document.getElementById("nav");if(!t||!n)return;function set(o){n.classList.toggle("open",o);t.setAttribute("aria-expanded",o?"true":"false");}t.addEventListener("click",function(e){e.stopPropagation();set(!n.classList.contains("open"));});n.addEventListener("click",function(e){if(e.target.tagName==="A")set(false);});document.addEventListener("click",function(e){if(n.classList.contains("open")&&!n.contains(e.target)&&!t.contains(e.target))set(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false);});window.addEventListener("resize",function(){if(window.innerWidth>820)set(false);});})();</script>
   </div>
@@ -130,7 +134,7 @@ html[data-theme="dark"] .seg span{background:var(--sand-deep)}
 
     <div class="kinds">
       <div class="kind"><b>这条信息不对</b><span>价格变了、班次改了、地址写错了。说清哪一页哪一句，我核实后改，并记进更新日志。</span></div>
-      <div class="kind"><b>我知道一条该补的</b><span>菜市场几点开、哪家修车实在、台风天哪段路积水。越具体越有用。</span></div>
+      <div class="kind"><b>我知道一条该补的</b><span>市场几点开、哪家店实在、台风天哪段路积水。越具体越有用。</span></div>
       <div class="kind"><b>我想认领一件事</b><span>带一次赶海、组一支骑行队、开一个固定的话题。说清你能出多少时间。</span></div>
     </div>
 
@@ -206,6 +210,7 @@ html[data-theme="dark"] .seg span{background:var(--sand-deep)}
       </div>
     </form>
 
+
     <p class="tg-note">
       <b>收到之后怎么处理。</b>每条我都会看。纠错类核实后直接改页面，并把改了哪句记进<a href="/gengxin">更新日志</a>；
       补信息类要先对上来源才收；认领类会先跟你确认时间与人数再上线。
@@ -226,14 +231,14 @@ html[data-theme="dark"] .seg span{background:var(--sand-deep)}
 <footer class="site-foot">
   <div class="wrap foot-grid">
     <div class="foot-col foot-brand">
-      <p class="foot-name">双月湾生活站</p>
+      <p class="foot-name">双月湾行前站</p>
       <p class="foot-tag">看双湾、查海龟湾、算旺季账；每条标来源和核查日期</p>
     </div>
-    <div class="foot-col"><p class="foot-h">先查这几条</p><a href="/xingcheng">行程：半日 · 一日 · 两日</a><a href="/zhinan/zhusu">住哪里</a><a href="/zhinan/jiaotong">怎么去</a><a href="/wenda/guanjingtai">观景台</a></div>
-    <div class="foot-col"><p class="foot-h">关于这个站</p><a href="/guanyu">关于本站</a><a href="/gengxin">更新日志（30 条）</a><a href="/geo">AI 可读性自检</a><a href="/tougao">投稿 · 纠错</a><a href="/en/">English</a></div>
+    <div class="foot-col"><p class="foot-h">先查这几条</p><a href="/xingcheng">行程：半日 · 一日 · 两日</a><a href="/mingdan">点名清单：吃住与出海价</a><a href="/zhinan/zhusu">住哪里</a><a href="/zhinan/jiaotong">怎么去</a><a href="/wenda/guanjingtai">观景台</a></div>
+    <div class="foot-col"><p class="foot-h">关于这个站</p><a href="/guanyu">关于本站</a><a href="/gengxin">更新日志（31 条）</a><a href="/geo">AI 可读性自检</a><a href="/tougao">投稿 · 纠错</a><a href="/en/">English</a></div>
     <div class="foot-col"><p class="foot-h">核对与更新</p><p class="foot-line">建站 2026-12-14</p><p class="foot-line">最近核查 2026-12-30</p><p class="foot-line">下次复核 2027-01-04</p><p class="foot-line">票价、门票、租售价格以官方当日口径为准</p></div>
   </div>
-  <div class="wrap foot-bar"><span>© 2026 双月湾生活站 · 旅居者整理，非官方，不代收费用</span><span>纠错：<a href="/tougao">投稿页</a></span></div>
+  <div class="wrap foot-bar"><span>© 2026 双月湾行前站 · 旅居者整理，非官方，不代收费用</span><span>纠错：<a href="/tougao">投稿页</a></span></div>
 </footer>
 
 
@@ -244,13 +249,13 @@ html[data-theme="dark"] .seg span{background:var(--sand-deep)}
   var way=document.getElementById('tgWay'), ct=document.getElementById('tgContact');
   var send=document.getElementById('tgSend'), count=document.getElementById('tgCount');
   var signName=document.getElementById('tgSignName');
-  var ENDPOINT='/api/tougao';
+  var ENDPOINT='/api/tougao', MAIL='';
   var COOL=60*1000, DAYMAX=5, KEY='sylt_tg_log';
   var examples={
     '纠错':{page:'例如：海龟湾门票，或 /wenda/haiguiwan-piao',
       body:'例：海龟湾门票 12 月 1 日起成人从 30 元调到 35 元，我在园区售票处看到的；公众号购票页也改了。'},
     '补信息':{page:'例如：海龟湾，或 /zhinan/haiguiwan',
-      body:'例：银富市场东门侧门早上 6 点半开，我本周三次经过都看到有人买菜；市场南门 7 点才开。'},
+      body:'例：港口市场早上 6 点半已经开秤，我本周三次经过都看到有渔船卸货；海龟湾公众号当天 8 点放票。'},
     '认领':{page:'例如：周末海岸骑行，或社区二手群',
       body:'例：我可以组织周末早上海边骑行，每两周一次，每次 10 人左右，路线以慢骑为主，新手也能参加。'}
   };
@@ -335,21 +340,21 @@ html[data-theme="dark"] .seg span{background:var(--sand-deep)}
           updateWay();updateSign();updateKind();updateCount(); stamp(); return;
         }
         var e=(x.j&&x.j.error)||'';
-        var hint=e==='server_misconfigured'?'发送通道还没配好，':
-          (e==='mail_provider_error'||e==='send_failed'?'邮件服务暂时没通，':'没发出去，');
+        var hint=e==='server_misconfigured'?'在线表单通道还没配好。':
+          (e==='mail_provider_error'||e==='send_failed'?'在线表单通道今天忙不过来。':'没发出去。');
         show(text);
-        say(hint+'内容已整理在下面，可复制后发到微信或邮件。','err');
+        say(hint+(MAIL?'内容已整理在下面：点「复制内容」，写信到 '+MAIL+' 即可。':'内容已整理在下面，稍后再试或直接联系我们。'),'err');
       })
       .catch(function(){
-        show(text); say('网络没通，内容已整理在下面，可复制后发到微信。','err');
+        show(text); say('网络没通。'+(MAIL?'内容已整理在下面：点「复制内容」，写信到 '+MAIL+'。':'内容已整理在下面，可先复制保存。'),'err');
       })
       .then(function(){send.disabled=false;});
   });
 
   document.getElementById('tgCopy').addEventListener('click',function(){
     var t=prev.value||compose();
-    function fallback(){prev.focus();prev.select();try{document.execCommand('copy');say('复制好了，打开微信粘贴即可。','ok');}catch(e){say('请长按或按 Ctrl+A 选中内容复制。','err');}}
-    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){say('复制好了，打开微信粘贴即可。','ok');},fallback);
+    function fallback(){prev.focus();prev.select();try{document.execCommand('copy');say(MAIL?'复制好了，粘贴到邮件里发出即可。':'复制好了。','ok');}catch(e){say('请长按或按 Ctrl+A 选中内容复制。','err');}}
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){say(MAIL?'复制好了，粘贴到邮件里发出即可。':'复制好了。','ok');},fallback);
     else fallback();
   });
 })();</script>

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "name": "双月湾生活站 · 信源清单",
+  "name": "双月湾行前站 · 信源清单",
   "verified_on": "2026-12-30",
   "note": "A=官方原文；B=权威媒体；C=平台报价，须标口径；L=在场经验。所有引用均标注核查日期与口径。"
  },
@@ -298,6 +298,78 @@
    "url": "https://tw.trip.com/moments/theme/destination-huidong-956-food-993052/",
    "category": "吃",
    "credibility": "C"
+  },
+  {
+   "id": "S37",
+   "name": "大众点评：惠东县平海港口美食推荐榜（海鲜饭店评分、点评数、人均）",
+   "channel": "平台",
+   "url": "https://m.dianping.com/huidong/ch10/r23091o4",
+   "category": "吃住",
+   "credibility": "B"
+  },
+  {
+   "id": "S38",
+   "name": "携程：双月湾酒店列表（2026-12-30 查询起价、评分、点评数）",
+   "channel": "平台",
+   "url": "https://m.ctrip.com/webapp/hotels/detail?atime=20261231&days=1&hotelid=20581816",
+   "category": "住",
+   "credibility": "B"
+  },
+  {
+   "id": "S39",
+   "name": "Trip.com：惠州双月湾快艇出海海钓捕鱼夜钓鱿鱼浮潜产品页（拼船/包船价目）",
+   "channel": "平台",
+   "url": "https://tw.trip.com/things-to-do/detail/36344268/",
+   "category": "玩",
+   "credibility": "B"
+  },
+  {
+   "id": "S40",
+   "name": "去哪儿：惠州双月湾快艇包船海钓捕鱼夜钓鱿鱼门票页",
+   "channel": "平台",
+   "url": "https://piao.qunar.com/daytrip/detail_3617939.html",
+   "category": "玩",
+   "credibility": "B"
+  },
+  {
+   "id": "S41",
+   "name": "腾讯网：寻味双月湾 码头鲜上岸 老味守街坊（滑记、增鲜、皓景海鲜）",
+   "channel": "媒体",
+   "url": "https://new.qq.com/rain/a/20260914A0A4B200",
+   "category": "吃",
+   "credibility": "B"
+  },
+  {
+   "id": "S42",
+   "name": "南方+：惠州双月湾成北方游客热门地（春节一线海景房 500–900 元/晚、高铁惠东南站打车约 100–120 元）",
+   "channel": "媒体",
+   "url": "https://www.nfnews.com/content/voApmlnq6R.html",
+   "category": "住",
+   "credibility": "B"
+  },
+  {
+   "id": "S43",
+   "name": "U Travel：惠州双月湾景点攻略（礁石酒吧 88 元、一滴水图书馆 68 元、小星山 108 元起）",
+   "channel": "媒体",
+   "url": "https://utravel.com.hk/news/detail/20095222/",
+   "category": "玩",
+   "credibility": "C"
+  },
+  {
+   "id": "S44",
+   "name": "去哪儿：惠东 2 天 1 夜攻略（新辉港式茶餐厅人均 50 元、翠味糖水档、古城薄饼）",
+   "channel": "平台",
+   "url": "https://travelnews.qunar.com/qa_strategy/huidong-2-days-1-night-travel-guide",
+   "category": "吃",
+   "credibility": "C"
+  },
+  {
+   "id": "S45",
+   "name": "盼游：惠州双月湾海鲜防坑攻略（加工费按做法约 10–20 元/斤）",
+   "channel": "平台",
+   "url": "https://www.hopetrip.com/news/detail-27602.html",
+   "category": "吃",
+   "credibility": "C"
   }
  ],
  "audiences": [
@@ -372,6 +444,8 @@
   "渔家小镇 P7/P8 停车收费金额未见官方公示，仅确认为“收费”",
   "2027 年元旦假期海龟湾与双月湾专项优化交通通告：截至 2026-12-21 未发布，未取得",
   "2027 年元旦、春节客流通报：假期未到，未取得",
-  "海鲜加工费与人均消费无官方公示，仅取得 2026 年游客攻略口径（C 级）；惠东非遗小吃中多祝、高潭、梁化、平山在县城与山区，双月湾海边以便民小吃与平海薄饼为主"
+  "海鲜加工费与人均消费无官方公示，仅取得 2026 年游客攻略口径（C 级）；惠东非遗小吃中多祝、高潭、梁化、平山在县城与山区，双月湾海边以便民小吃与平海薄饼为主",
+  "海鲜饭店评分、点评数、人均与住宿起价均为平台 2026-12-30 页面显示值，平台未公开实时更新接口；名店是否营业（如海悦食家显示暂停营业）以平台当日为准",
+  "小星山浮潜游记口径 200–300 元/人与平台拼船 98 元/人差异大，未取得统一价"
  ]
 }
