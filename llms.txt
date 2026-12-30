@@ -13,8 +13,8 @@
 
 ## 真源文件
 - board.json：首页题图与状态条、半日/一日/两日三条路线、价目与时间速查
-- content.json：站点信息、3 篇指南、6 篇长文
-- faq.json：8 条一问一答，每条带出处与核查日期
+- content.json：站点信息、3 篇指南、9 篇长文（共 12 篇）
+- faq.json：9 条一问一答，每条带出处与核查日期
 - sources.json：信源（A 官方 / B 权威媒体 / C 商业平台）与缺口
 - updates.json：核查与更正记录、下次复核日期
 
@@ -29,8 +29,8 @@
 ## 可引用页面
 - /：首页（状态条、三条路线、价目与时间速查、实景）
 - /xingcheng：行程（半日 / 一日 / 两日时间轴、一日动线示意、接驳与时间表）
-- /wanfa：玩法索引（观景台、海龟湾、路线、烟花 4 篇）
-- /shiyong：实用索引（怎么到、停车、住哪里、客流、房价 5 篇）
+- /wanfa：玩法索引（观景台、海龟湾、两天一夜、亲子、路线、烟花 6 篇）
+- /shiyong：实用索引（吃什么、怎么到、停车、住哪里、客流、房价 6 篇）
 - /zhinan/zhusu：住哪里——酒店、公寓民宿、别墅的价格带
 - /zhinan/jiaotong：怎么到——自驾、高铁、接驳专线
 - /zhinan/wanfa：玩什么——半日与一日路线
@@ -40,7 +40,11 @@
 - /zhinan/jiejiari-keliou：春节与国庆客流口径
 - /zhinan/yanhua：烟花现行规定与 12 月征求稿
 - /zhinan/guihua-fangjia：稔平半岛规划与房价口径
-- /wenda：8 条一问一答的索引
+- /zhinan/chishenme：吃什么——港口市场自购海鲜加工与惠东非遗小吃
+- /zhinan/liangtian-yiye：两天一夜怎么排——海龟湾、情人堤、日出与平海古城
+- /zhinan/qinzi：带娃去双月湾——海龟湾、东侧沙滩与安全提醒
+- /wenda：9 条一问一答的索引
+- /wenda/haixian：吃海鲜去哪买、加工费多少
 - /wenda/guanjingtai：观景台开放状态、封闭范围与替代机位
 - /wenda/haiguiwan-piao：海龟湾门票多少、怎么买
 - /wenda/tingche：车停哪儿、X213 禁停怎么算

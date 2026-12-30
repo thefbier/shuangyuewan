@@ -1,7 +1,7 @@
 {
  "meta": {
   "name": "双月湾生活站 · 信源清单",
-  "verified_on": "2026-12-21",
+  "verified_on": "2026-12-30",
   "note": "A=官方原文；B=权威媒体；C=平台报价，须标口径；L=在场经验。所有引用均标注核查日期与口径。"
  },
  "credibility": {
@@ -258,6 +258,46 @@
    "url": "https://news.qq.com/rain/a/20261221A0CT0D00",
    "category": "交通",
    "credibility": "B"
+  },
+  {
+   "id": "S32",
+   "name": "惠东县人民政府：惠东县非物质文化遗产展示厅揭牌（平海薄饼、多祝冷粉、平山钵仔粄、高潭明姜、擂茶等“舌尖上的非遗”）",
+   "channel": "政府",
+   "url": "https://www.huidong.gov.cn/hdxwz/zjhd/qjmb/content/post_5321125.html",
+   "category": "吃",
+   "credibility": "A"
+  },
+  {
+   "id": "S33",
+   "name": "惠东县人民政府：惠东县非遗食品推介（多祝腊味、梁化梅菜、安墩薯香粉丝、高潭明姜、多祝益和隆酱油）",
+   "channel": "政府",
+   "url": "https://www.huidong.gov.cn/hdxwz/zjhd/hdms/content/post_4749662.html",
+   "category": "吃",
+   "credibility": "A"
+  },
+  {
+   "id": "S34",
+   "name": "惠东文旅体：趣游惠东·乐享“五一”（海胆炒饭、手工鱼饼、铁涌赤岸生蚝、平海薄饼、多祝冷粉、窑鸡；蓝韵滨海线路）",
+   "channel": "政府",
+   "url": "https://www.163.com/dy/article/KRABPU4A05509XK5.html",
+   "category": "吃",
+   "credibility": "B"
+  },
+  {
+   "id": "S35",
+   "name": "惠东县人民政府：区域概况（多祝皇思扬冷粉制作技艺列入市级非遗，传承超 200 年）",
+   "channel": "政府",
+   "url": "https://www.huidong.gov.cn/hzhddzz/gkmlpt/content/5/5852/post_5852183.html",
+   "category": "吃",
+   "credibility": "A"
+  },
+  {
+   "id": "S36",
+   "name": "去哪儿/携程用户攻略帖（港口市场自购海鲜加工费约 15 元/斤、人均 50–90 元；C 级）",
+   "channel": "平台",
+   "url": "https://tw.trip.com/moments/theme/destination-huidong-956-food-993052/",
+   "category": "吃",
+   "credibility": "C"
   }
  ],
  "audiences": [
@@ -331,6 +371,7 @@
   "双月湾长租月租缺稳定平台统计，公开平台以日租为主，未取得",
   "渔家小镇 P7/P8 停车收费金额未见官方公示，仅确认为“收费”",
   "2027 年元旦假期海龟湾与双月湾专项优化交通通告：截至 2026-12-21 未发布，未取得",
-  "2027 年元旦、春节客流通报：假期未到，未取得"
+  "2027 年元旦、春节客流通报：假期未到，未取得",
+  "海鲜加工费与人均消费无官方公示，仅取得 2026 年游客攻略口径（C 级）；惠东非遗小吃中多祝、高潭、梁化、平山在县城与山区，双月湾海边以便民小吃与平海薄饼为主"
  ]
 }

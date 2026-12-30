@@ -65,7 +65,7 @@ async function sendZepto(key, subject, textbody, env) {
       address: clean(env.FROM_EMAIL, 120) || 'form@shuangyuewan.cn',
       name: '双月湾生活站 · 投稿',
     },
-    to: [{ email_address: { address: clean(env.TO_EMAIL, 120) || 'hello@shuangyuewan.cn', name: '双月湾生活站' } }],
+    to: [{ email_address: { address: clean(env.TO_EMAIL, 120), name: '双月湾生活站' } }],
     subject: subject,
     textbody: textbody,
   };
