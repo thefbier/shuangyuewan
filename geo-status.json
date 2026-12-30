@@ -36,7 +36,7 @@
    "no": "④",
    "name": "实体一致性",
    "status": "ok",
-   "text": "品牌名全站统一为「双月湾行前站」，中英页互指 hreflang；Organization 通过 sameAs 指向公开仓库，形成外部权威关联。",
+   "text": "品牌名全站统一为「双月湾攻略」，中英页互指 hreflang；Organization 通过 sameAs 指向公开仓库，形成外部权威关联。",
    "ev": "hreflang 覆盖 <code>43/43</code>；sameAs <code>https://github.com/thefbier/shuangyuewan</code>"
   },
   {
