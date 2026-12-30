@@ -28,33 +28,47 @@
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://shuangyuewan.cn/"}, {"@type": "ListItem", "position": 2, "name": "吃住玩价格", "item": "https://shuangyuewan.cn/mingdan"}]}
 </script>
 <style>
-.md-hero{background-color:#3d1e14;background-image:url('/assets/img/mingdan-hero.webp');background-size:cover;background-position:center 46%;background-repeat:no-repeat;color:#fff;padding:48px 0 88px;position:relative;overflow:hidden}
-.md-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(28,12,8,.92) 0%,rgba(58,28,18,.82) 46%,rgba(110,56,34,.46) 100%)}
-.md-hero .wrap{position:relative;z-index:2;max-width:1060px;margin:0 auto;padding:0 24px}
-.md-hero .kicker{font-size:12px;letter-spacing:.16em;color:#f6d9bd;margin:0 0 12px}
-.md-hero h1{font-family:"Songti SC","Noto Serif SC","Source Han Serif SC","STZhongsong",Georgia,serif;
-  font-size:34px;line-height:1.34;font-weight:700;margin:0 0 12px}
-.md-hero p{color:#f3ddcb;font-size:15px;line-height:1.9;max-width:48em;margin:0}
+.md-hero{background:linear-gradient(135deg,#0b1f24 0%,#123239 58%,#1a4a52 100%);color:#f6ecdc;padding:46px 0 40px;position:relative;overflow:hidden}
+.md-hero::after{content:"";position:absolute;right:-110px;bottom:-170px;width:380px;height:380px;border-radius:50%;border:1px solid rgba(255,255,255,.08);pointer-events:none}
+.md-hero .wrap{max-width:1060px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;position:relative;z-index:1}
+.md-hero .ht{flex:1 1 480px;min-width:0}
+.md-kick{font-size:12px;letter-spacing:.16em;color:#a9d8e3;margin:0 0 12px;font-weight:600}
+.md-hero h1{font-family:"Songti SC","Noto Serif SC","Source Han Serif SC","STZhongsong",Georgia,serif;font-size:clamp(26px,3.2vw,36px);line-height:1.32;font-weight:700;margin:0 0 12px;letter-spacing:.01em}
+.md-hero .intro{color:rgba(246,236,220,.82);font-size:14.5px;line-height:1.85;max-width:40em;margin:0}
+.md-stats{display:flex;gap:26px;flex:0 0 auto;padding-bottom:4px}
+.md-stat b{display:block;font-family:"Songti SC","Noto Serif SC","Source Han Serif SC","STZhongsong",Georgia,serif;font-size:30px;line-height:1.1;color:#f0d9b5;font-weight:700;font-variant-numeric:tabular-nums}
+.md-stat.sm b{font-size:20px;padding-top:6px}
+.md-stat span{display:block;font-size:11.5px;letter-spacing:.12em;color:rgba(246,236,220,.62);margin-top:7px}
 .md-main{background:var(--sand);padding:0 0 66px}
 .md-wrap{max-width:1060px;margin:0 auto;padding:0 24px}
-.md-note{position:relative;z-index:3;margin:-42px 0 30px;background:var(--paper);border:1px solid var(--line);
-  border-radius:14px;padding:16px 22px;box-shadow:0 8px 28px rgba(90,46,34,.10);font-size:13.5px;line-height:1.85;color:var(--muted)}
+.md-note{margin:22px 0 28px;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:12px 18px;font-size:13px;line-height:1.85;color:var(--muted)}
 .md-note b{color:var(--sea-900)}
-.md-sec{margin:0 0 34px}
-.md-head{border-left:4px solid #b96b36;padding:2px 0 2px 14px;margin:0 0 14px}
-.md-head h2{font-family:"Songti SC","Noto Serif SC","STZhongsong",Georgia,serif;font-size:24px;color:var(--sea-900);margin:0 0 6px;font-weight:700}
-.md-head p{margin:0;font-size:14px;line-height:1.85;color:var(--muted);max-width:56em}
-.md-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.md-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px 12px}
-.md-card h3{font-size:15.5px;line-height:1.5;color:var(--sea-900);margin:0 0 4px;font-weight:700}
-.md-area{font-size:12px;color:var(--muted);margin:0 0 6px}
-.md-meta{font-size:14px;color:var(--sea-900);font-weight:600;margin:0 0 6px}
-.md-tag{display:inline-block;font-size:12px;color:#7a3e27;background:#f6e3d3;border-radius:999px;padding:2px 10px;margin:0 0 8px;line-height:1.7}
-.md-src{font-size:11.5px;color:var(--muted);margin:0}
-.md-secsrc{font-size:12px;color:var(--muted);margin:10px 0 0}
+.md-sec{margin:0 0 34px;scroll-margin-top:84px}
+.md-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.md-head h2{font-family:"Songti SC","Noto Serif SC","Source Han Serif SC","STZhongsong",Georgia,serif;font-size:25px;color:var(--sea-900);margin:0;font-weight:700}
+.md-cnt{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 10px;line-height:1.8;white-space:nowrap}
+.md-lead{font-size:13.5px;line-height:1.8;color:var(--muted);margin:0 0 12px;max-width:62em}
+.md-board{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:4px 22px 6px}
+.md-board-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px;background:linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat}
+.md-row{padding:11px 0 12px;border-top:1px solid var(--line);min-width:0}
+.md-row:nth-child(1),.md-row:nth-child(2){border-top:0}
+.md-row h3{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px;flex-wrap:wrap;font-size:15px;line-height:1.5;color:var(--sea-900);margin:0 0 2px;font-weight:700}
+.md-row h3 .mt{font-size:12.5px;font-weight:600;color:var(--ink);opacity:.76;font-variant-numeric:tabular-nums;white-space:nowrap}
+.md-sub{font-size:12px;color:var(--muted);margin:0;line-height:1.7}
+.md-tag{display:inline-block;font-size:11.5px;color:#7a3e27;background:#f6e3d3;border-radius:999px;padding:1px 9px;margin-left:8px;line-height:1.7;vertical-align:1px}
+.md-secsrc{font-size:12px;color:var(--muted);margin:8px 0 0}
 .md-foot{font-size:13.5px;color:var(--muted);line-height:1.9;margin:30px 0 0}
 .md-foot a{color:var(--sea-700);border-bottom:1px solid var(--line)}
-@media(max-width:760px){.md-hero{padding:34px 0 70px}.md-hero h1{font-size:25px}.md-grid{grid-template-columns:1fr;gap:10px}}
+@media(max-width:820px){
+  .md-hero{padding:32px 0 28px}
+  .md-stats{gap:20px}
+  .md-stat b{font-size:24px}
+  .md-stat.sm b{font-size:17px}
+  .md-board{padding:4px 16px 6px}
+  .md-board-g{grid-template-columns:1fr;background:none}
+  .md-row:nth-child(2){border-top:1px solid var(--line)}
+  .md-head h2{font-size:22px}
+}
 </style>
 </head>
 <body>
@@ -71,311 +85,246 @@
 </header>
 <section class="md-hero">
   <div class="wrap">
-    <p class="kicker">PRICES · 吃住玩价格</p>
-    <h1>双月湾吃住玩价格：海鲜饭店、住宿、出海与门票</h1>
-    <p>平台上的店名、评分、点评数、人均和产品价都列在这儿：海鲜饭店、小吃咖啡、住宿、出海玩水与付费打卡点，方便你拿去抖音、美团、大众点评或携程再搜一遍。</p>
+    <div class="ht">
+      <p class="md-kick">PRICES · 吃住玩价格</p>
+      <h1>双月湾吃住玩价格：海鲜饭店、住宿、出海与门票</h1>
+      <p class="intro">平台上的店名、评分、点评数、人均和产品价都列在这儿：海鲜饭店、小吃咖啡、住宿、出海玩水与付费打卡点，方便你拿去抖音、美团、大众点评或携程再搜一遍。</p>
+    </div>
+    <div class="md-stats">
+      <div class="md-stat"><b>48</b><span>条价格</span></div>
+      <div class="md-stat"><b>5</b><span>组分类</span></div>
+      <div class="md-stat sm"><b>2026-12-30</b><span>更新日期</span></div>
+    </div>
   </div>
 </section>
 <main class="md-main">
   <div class="md-wrap">
     <div class="md-note"><b>价格说明。</b>评分、点评数和人均是各平台 2026-12-30 显示的值，会随时间和促销变化；人均为平台估算，不等于你这一桌的账单。 共 48 条，2026-12-30 更新。</div>
   <section class="md-sec" id="haixian">
-    <div class="md-head"><h2>海鲜饭店与大排档</h2><p>平海港口一带，点评数从几十条到五千条都有。想吃老字号看「傅记」「滑记」，想吃人气看点评数靠前的几家；景区沙滩一线通常比镇里贵一档。</p></div>
-    <div class="md-grid">
-      <article class="md-card">
-        <h3>双月饭店·本土餐饮（新村店）</h3>
-        <p class="md-area">港口新村</p>
-        <p class="md-meta">4.5 分 · 5023 条评价 · 人均 ¥90</p>
-      </article>
-      <article class="md-card">
-        <h3>领鲜一家饭店（沙滩全海景一号店）</h3>
-        <p class="md-area">沙滩一线</p>
-        <p class="md-meta">4.5 分 · 4594 条评价 · 人均 ¥103</p>
-      </article>
-      <article class="md-card">
-        <h3>海韵轩海鲜饭店</h3>
-        <p class="md-area">平海港口</p>
-        <p class="md-meta">4.5 分 · 3124 条评价 · 人均 ¥73</p>
-      </article>
-      <article class="md-card">
-        <h3>傅记海鲜饭店（双月湾店）</h3>
-        <p class="md-area">金海湾大道</p>
-        <p class="md-meta">4.5 分 · 2876 条评价 · 人均 ¥87</p>
-      </article>
-      <article class="md-card">
-        <h3>浅水湾海鲜饭店（檀悦都喜店）</h3>
-        <p class="md-area">檀悦都喜酒店</p>
-        <p class="md-meta">4.4 分 · 2382 条评价 · 人均 ¥105</p>
-      </article>
-      <article class="md-card">
-        <h3>福城酒家（双月湾打卡店）</h3>
-        <p class="md-area">213 县道 · 檀悦豪生斜对面 300 米</p>
-        <p class="md-meta">554 条评价 · 人均 ¥86</p>
-      </article>
-      <article class="md-card">
-        <h3>渔家女·海鲜·小炒饭店（双月湾渔村店）</h3>
-        <p class="md-area">港口</p>
-        <p class="md-meta">4.6 分 · 人均 ¥77</p>
-      </article>
-      <article class="md-card">
-        <h3>聚鲜阁海鲜大排档（双月湾店）</h3>
-        <p class="md-area">港口</p>
-        <p class="md-meta">4.2 分 · 426 条评价 · 人均 ¥86</p>
-      </article>
-      <article class="md-card">
-        <h3>喜星</h3>
-        <p class="md-area">港口</p>
-        <p class="md-meta">4.4 分 · 437 条评价 · 人均 ¥89</p>
-      </article>
-      <article class="md-card">
-        <h3>合你意海鲜大排档（双月湾 1 号店）</h3>
-        <p class="md-area">港口</p>
-        <p class="md-meta">4.7 分 · 84 条评价 · 人均 ¥66</p>
-      </article>
-      <article class="md-card">
-        <h3>渔家小炒</h3>
-        <p class="md-area">港口</p>
-        <p class="md-meta">4.2 分 · 121 条评价 · 人均 ¥120</p>
-      </article>
-      <article class="md-card">
-        <h3>滑记海鲜饭店</h3>
-        <p class="md-area">港口老市场</p>
-        <p class="md-meta">本地两代人的老店，开了约 35 年</p>
-        <p class="md-tag">老市场老街 · 海鲜每日码头直采</p>
-      </article>
-      <article class="md-card">
-        <h3>增鲜饭店</h3>
-        <p class="md-area">港口新寮村</p>
-        <p class="md-meta">本地做法，爆炒鱿鱼、八爪鱼焖芋头、鱼丸紫菜汤</p>
-        <p class="md-tag">店主称游客与本地同价</p>
-      </article>
-      <article class="md-card">
-        <h3>皓景海鲜餐厅（双月湾店）</h3>
-        <p class="md-area">213 县道 · 港口派出所南行 100 米</p>
-        <p class="md-meta">携程人均约 ¥78</p>
-        <p class="md-tag">黄金酱焗、酱爆鱿鱼筒</p>
-      </article>
-      <article class="md-card">
-        <h3>新源滨海鲜饭店（檀悦店）</h3>
-        <p class="md-area">檀悦都喜酒店商业街</p>
-        <p class="md-meta">平台评分未取得</p>
-        <p class="md-tag">海鲜池现挑</p>
-      </article>
-    </div>
+    <div class="md-head"><h2>海鲜饭店与大排档</h2><span class="md-cnt">15 条</span></div>
+    <p class="md-lead">平海港口一带，点评数从几十条到五千条都有。想吃老字号看「傅记」「滑记」，想吃人气看点评数靠前的几家；景区沙滩一线通常比镇里贵一档。</p>
+    <div class="md-board"><div class="md-board-g">
+        <div class="md-row">
+          <h3><span>双月饭店·本土餐饮（新村店）</span><span class="mt">4.5 分 · 5023 条评价 · 人均 ¥90</span></h3>
+          <p class="md-sub">港口新村</p>
+        </div>
+        <div class="md-row">
+          <h3><span>领鲜一家饭店（沙滩全海景一号店）</span><span class="mt">4.5 分 · 4594 条评价 · 人均 ¥103</span></h3>
+          <p class="md-sub">沙滩一线</p>
+        </div>
+        <div class="md-row">
+          <h3><span>海韵轩海鲜饭店</span><span class="mt">4.5 分 · 3124 条评价 · 人均 ¥73</span></h3>
+          <p class="md-sub">平海港口</p>
+        </div>
+        <div class="md-row">
+          <h3><span>傅记海鲜饭店（双月湾店）</span><span class="mt">4.5 分 · 2876 条评价 · 人均 ¥87</span></h3>
+          <p class="md-sub">金海湾大道</p>
+        </div>
+        <div class="md-row">
+          <h3><span>浅水湾海鲜饭店（檀悦都喜店）</span><span class="mt">4.4 分 · 2382 条评价 · 人均 ¥105</span></h3>
+          <p class="md-sub">檀悦都喜酒店</p>
+        </div>
+        <div class="md-row">
+          <h3><span>福城酒家（双月湾打卡店）</span><span class="mt">554 条评价 · 人均 ¥86</span></h3>
+          <p class="md-sub">213 县道 · 檀悦豪生斜对面 300 米</p>
+        </div>
+        <div class="md-row">
+          <h3><span>渔家女·海鲜·小炒饭店（双月湾渔村店）</span><span class="mt">4.6 分 · 人均 ¥77</span></h3>
+          <p class="md-sub">港口</p>
+        </div>
+        <div class="md-row">
+          <h3><span>聚鲜阁海鲜大排档（双月湾店）</span><span class="mt">4.2 分 · 426 条评价 · 人均 ¥86</span></h3>
+          <p class="md-sub">港口</p>
+        </div>
+        <div class="md-row">
+          <h3><span>喜星</span><span class="mt">4.4 分 · 437 条评价 · 人均 ¥89</span></h3>
+          <p class="md-sub">港口</p>
+        </div>
+        <div class="md-row">
+          <h3><span>合你意海鲜大排档（双月湾 1 号店）</span><span class="mt">4.7 分 · 84 条评价 · 人均 ¥66</span></h3>
+          <p class="md-sub">港口</p>
+        </div>
+        <div class="md-row">
+          <h3><span>渔家小炒</span><span class="mt">4.2 分 · 121 条评价 · 人均 ¥120</span></h3>
+          <p class="md-sub">港口</p>
+        </div>
+        <div class="md-row">
+          <h3><span>滑记海鲜饭店</span><span class="mt">本地两代人的老店，开了约 35 年</span></h3>
+          <p class="md-sub">港口老市场<span class="md-tag">老市场老街 · 海鲜每日码头直采</span></p>
+        </div>
+        <div class="md-row">
+          <h3><span>增鲜饭店</span><span class="mt">本地做法，爆炒鱿鱼、八爪鱼焖芋头、鱼丸紫菜汤</span></h3>
+          <p class="md-sub">港口新寮村<span class="md-tag">店主称游客与本地同价</span></p>
+        </div>
+        <div class="md-row">
+          <h3><span>皓景海鲜餐厅（双月湾店）</span><span class="mt">携程人均约 ¥78</span></h3>
+          <p class="md-sub">213 县道 · 港口派出所南行 100 米<span class="md-tag">黄金酱焗、酱爆鱿鱼筒</span></p>
+        </div>
+        <div class="md-row">
+          <h3><span>新源滨海鲜饭店（檀悦店）</span><span class="mt">平台评分未取得</span></h3>
+          <p class="md-sub">檀悦都喜酒店商业街<span class="md-tag">海鲜池现挑</span></p>
+        </div>
+    </div></div>
     <p class="md-secsrc">来源：大众点评、携程、腾讯网（2026-12-30）</p>
   </section>
   <section class="md-sec" id="xiaochi">
-    <div class="md-head"><h2>小吃、糖水、早餐与咖啡</h2><p>平海古城的薄饼、港口镇的汤粉与窑鸡、以及海边的咖啡店。单价低，适合顺路吃。</p></div>
-    <div class="md-grid">
-      <article class="md-card">
-        <h3>兴辉汤粉店</h3>
-        <p class="md-area">平海镇东门街北横巷 81 号</p>
-        <p class="md-meta">4.7 分 · 128 条评价 · 人均 ¥24</p>
-      </article>
-      <article class="md-card">
-        <h3>古城薄饼（平海古城店）</h3>
-        <p class="md-area">平海镇北外街 43 号</p>
-        <p class="md-meta">4.3 分 · 人均 ¥10（高德 4.4 分）</p>
-        <p class="md-tag">非遗小吃 · 有甜有咸 · 现做现卷</p>
-      </article>
-      <article class="md-card">
-        <h3>奇香窑鸡店（双月湾店）</h3>
-        <p class="md-area">港口</p>
-        <p class="md-meta">4.4 分 · 442 条评价 · 人均 ¥61</p>
-      </article>
-      <article class="md-card">
-        <h3>新钊记冰室</h3>
-        <p class="md-area">港口</p>
-        <p class="md-meta">4.4 分 · 421 条评价 · 人均 ¥57</p>
-      </article>
-      <article class="md-card">
-        <h3>曾记糖水港式烧腊餐厅（港口店）</h3>
-        <p class="md-area">港口蔡家村东区 25 号</p>
-        <p class="md-meta">高德 4.4 分</p>
-        <p class="md-tag">港式小吃</p>
-      </article>
-      <article class="md-card">
-        <h3>翠味糖水档</h3>
-        <p class="md-area">平海</p>
-        <p class="md-meta">本地老牌糖水店</p>
-        <p class="md-tag">双皮奶、芒果西米露、清补凉</p>
-      </article>
-      <article class="md-card">
-        <h3>新辉港式茶餐厅</h3>
-        <p class="md-area">港口镇</p>
-        <p class="md-meta">人均约 ¥50</p>
-        <p class="md-tag">三杯肥肠、酱爆铁板鱿鱼</p>
-      </article>
-      <article class="md-card">
-        <h3>Uncle Fish 鱼舅舅咖啡店</h3>
-        <p class="md-area">港口海边</p>
-        <p class="md-meta">4.5 分 · 263 条评价 · 人均 ¥31</p>
-      </article>
-      <article class="md-card">
-        <h3>聲COFFEE</h3>
-        <p class="md-area">港口</p>
-        <p class="md-meta">4.5 分 · 163 条评价 · 人均 ¥46</p>
-      </article>
-    </div>
+    <div class="md-head"><h2>小吃、糖水、早餐与咖啡</h2><span class="md-cnt">9 条</span></div>
+    <p class="md-lead">平海古城的薄饼、港口镇的汤粉与窑鸡、以及海边的咖啡店。单价低，适合顺路吃。</p>
+    <div class="md-board"><div class="md-board-g">
+        <div class="md-row">
+          <h3><span>兴辉汤粉店</span><span class="mt">4.7 分 · 128 条评价 · 人均 ¥24</span></h3>
+          <p class="md-sub">平海镇东门街北横巷 81 号</p>
+        </div>
+        <div class="md-row">
+          <h3><span>古城薄饼（平海古城店）</span><span class="mt">4.3 分 · 人均 ¥10（高德 4.4 分）</span></h3>
+          <p class="md-sub">平海镇北外街 43 号<span class="md-tag">非遗小吃 · 有甜有咸 · 现做现卷</span></p>
+        </div>
+        <div class="md-row">
+          <h3><span>奇香窑鸡店（双月湾店）</span><span class="mt">4.4 分 · 442 条评价 · 人均 ¥61</span></h3>
+          <p class="md-sub">港口</p>
+        </div>
+        <div class="md-row">
+          <h3><span>新钊记冰室</span><span class="mt">4.4 分 · 421 条评价 · 人均 ¥57</span></h3>
+          <p class="md-sub">港口</p>
+        </div>
+        <div class="md-row">
+          <h3><span>曾记糖水港式烧腊餐厅（港口店）</span><span class="mt">高德 4.4 分</span></h3>
+          <p class="md-sub">港口蔡家村东区 25 号<span class="md-tag">港式小吃</span></p>
+        </div>
+        <div class="md-row">
+          <h3><span>翠味糖水档</span><span class="mt">本地老牌糖水店</span></h3>
+          <p class="md-sub">平海<span class="md-tag">双皮奶、芒果西米露、清补凉</span></p>
+        </div>
+        <div class="md-row">
+          <h3><span>新辉港式茶餐厅</span><span class="mt">人均约 ¥50</span></h3>
+          <p class="md-sub">港口镇<span class="md-tag">三杯肥肠、酱爆铁板鱿鱼</span></p>
+        </div>
+        <div class="md-row">
+          <h3><span>Uncle Fish 鱼舅舅咖啡店</span><span class="mt">4.5 分 · 263 条评价 · 人均 ¥31</span></h3>
+          <p class="md-sub">港口海边</p>
+        </div>
+        <div class="md-row">
+          <h3><span>聲COFFEE</span><span class="mt">4.5 分 · 163 条评价 · 人均 ¥46</span></h3>
+          <p class="md-sub">港口</p>
+        </div>
+    </div></div>
     <p class="md-secsrc">来源：大众点评、高德、去哪儿攻略（2026-12-30）</p>
   </section>
   <section class="md-sec" id="zhusu">
-    <div class="md-head"><h2>住宿：酒店与公寓</h2><p>携程 2026-12-30 起价（12 月 31 日入住、2 人、1 晚），是最低房型价，周末和节假日会上浮。高端线（檀悦豪生、檀悦都喜天丽、日出东山海盐晶与银沙、蜜悦圣托里尼、泰丽云顶、享海、虹海湾酒店等）波动大，订前看平台当日价；南方+ 报道称春节一线海景房约 500–900 元/晚。</p></div>
-    <div class="md-grid">
-      <article class="md-card">
-        <h3>惠州惠东双月湾半岛酒店</h3>
-        <p class="md-area">南门海 · 4 星</p>
-        <p class="md-meta">4.7 分 · 1556 条评价 · ¥399 起</p>
-      </article>
-      <article class="md-card">
-        <h3>双月湾海狸海景度假公寓（万科双月湾店）</h3>
-        <p class="md-area">万科二期</p>
-        <p class="md-meta">4.7 分 · 1395 条评价 · ¥124 起</p>
-        <p class="md-tag">公寓 · 可做饭</p>
-      </article>
-      <article class="md-card">
-        <h3>双月湾夏都海景度假公寓（万科双月湾店）</h3>
-        <p class="md-area">万科二期</p>
-        <p class="md-meta">4.7 分 · 278 条评价 · ¥139 起</p>
-        <p class="md-tag">公寓 · 楼下沙滩</p>
-      </article>
-      <article class="md-card">
-        <h3>双月湾大梦亲子海景度假别墅</h3>
-        <p class="md-area">万科三期</p>
-        <p class="md-meta">4.1 分 · 378 条评价 · ¥215 起</p>
-        <p class="md-tag">亲子设施</p>
-      </article>
-      <article class="md-card">
-        <h3>双月湾海豚公寓</h3>
-        <p class="md-area">万科三期</p>
-        <p class="md-meta">4.3 分 · 46 条评价 · ¥139 起</p>
-        <p class="md-tag">阳台看海</p>
-      </article>
-      <article class="md-card">
-        <h3>双月湾一号</h3>
-        <p class="md-area">虹海湾二期</p>
-        <p class="md-meta">4.2 分 · 17 条评价 · ¥354 起</p>
-        <p class="md-tag">213 县道</p>
-      </article>
-      <article class="md-card">
-        <h3>惠州双月湾云海酒店</h3>
-        <p class="md-area">南门海</p>
-        <p class="md-meta">4.1 分 · 41 条评价 · ¥115 起</p>
-        <p class="md-tag">宠物友好</p>
-      </article>
-      <article class="md-card">
-        <h3>惠东双月湾度假村</h3>
-        <p class="md-area">港口旅游度假区</p>
-        <p class="md-meta">4.1 分 · 52 条评价 · ¥138 起</p>
-        <p class="md-tag">离海滩近</p>
-      </article>
-      <article class="md-card">
-        <h3>双月湾巴鲤海寓（景区中心店）</h3>
-        <p class="md-area">万科一期</p>
-        <p class="md-meta">4.1 分 · 14 条评价 · ¥164 起</p>
-        <p class="md-tag">公寓</p>
-      </article>
-    </div>
+    <div class="md-head"><h2>住宿：酒店与公寓</h2><span class="md-cnt">9 条</span></div>
+    <p class="md-lead">携程 2026-12-30 起价（12 月 31 日入住、2 人、1 晚），是最低房型价，周末和节假日会上浮。高端线（檀悦豪生、檀悦都喜天丽、日出东山海盐晶与银沙、蜜悦圣托里尼、泰丽云顶、享海、虹海湾酒店等）波动大，订前看平台当日价；南方+ 报道称春节一线海景房约 500–900 元/晚。</p>
+    <div class="md-board"><div class="md-board-g">
+        <div class="md-row">
+          <h3><span>惠州惠东双月湾半岛酒店</span><span class="mt">4.7 分 · 1556 条评价 · ¥399 起</span></h3>
+          <p class="md-sub">南门海 · 4 星</p>
+        </div>
+        <div class="md-row">
+          <h3><span>双月湾海狸海景度假公寓（万科双月湾店）</span><span class="mt">4.7 分 · 1395 条评价 · ¥124 起</span></h3>
+          <p class="md-sub">万科二期<span class="md-tag">公寓 · 可做饭</span></p>
+        </div>
+        <div class="md-row">
+          <h3><span>双月湾夏都海景度假公寓（万科双月湾店）</span><span class="mt">4.7 分 · 278 条评价 · ¥139 起</span></h3>
+          <p class="md-sub">万科二期<span class="md-tag">公寓 · 楼下沙滩</span></p>
+        </div>
+        <div class="md-row">
+          <h3><span>双月湾大梦亲子海景度假别墅</span><span class="mt">4.1 分 · 378 条评价 · ¥215 起</span></h3>
+          <p class="md-sub">万科三期<span class="md-tag">亲子设施</span></p>
+        </div>
+        <div class="md-row">
+          <h3><span>双月湾海豚公寓</span><span class="mt">4.3 分 · 46 条评价 · ¥139 起</span></h3>
+          <p class="md-sub">万科三期<span class="md-tag">阳台看海</span></p>
+        </div>
+        <div class="md-row">
+          <h3><span>双月湾一号</span><span class="mt">4.2 分 · 17 条评价 · ¥354 起</span></h3>
+          <p class="md-sub">虹海湾二期<span class="md-tag">213 县道</span></p>
+        </div>
+        <div class="md-row">
+          <h3><span>惠州双月湾云海酒店</span><span class="mt">4.1 分 · 41 条评价 · ¥115 起</span></h3>
+          <p class="md-sub">南门海<span class="md-tag">宠物友好</span></p>
+        </div>
+        <div class="md-row">
+          <h3><span>惠东双月湾度假村</span><span class="mt">4.1 分 · 52 条评价 · ¥138 起</span></h3>
+          <p class="md-sub">港口旅游度假区<span class="md-tag">离海滩近</span></p>
+        </div>
+        <div class="md-row">
+          <h3><span>双月湾巴鲤海寓（景区中心店）</span><span class="mt">4.1 分 · 14 条评价 · ¥164 起</span></h3>
+          <p class="md-sub">万科一期<span class="md-tag">公寓</span></p>
+        </div>
+    </div></div>
     <p class="md-secsrc">来源：携程、南方+（2026-12-30）</p>
   </section>
   <section class="md-sec" id="chuhai">
-    <div class="md-head"><h2>出海与玩水（平台在售产品）</h2><p>快艇、浮潜、海钓、夜钓鱿鱼与捕鱼，平台明码标价、多数可当天订。2 小时是主流时长；出发前问清是否含装备、接送与保险。</p></div>
-    <div class="md-grid">
-      <article class="md-card">
-        <h3>拼船出海浮潜（2 小时）</h3>
-        <p class="md-area">快艇 · 含浮潜三宝</p>
-        <p class="md-meta">98 元/人</p>
-        <p class="md-tag">拼船</p>
-      </article>
-      <article class="md-card">
-        <h3>拼船深潜（2 小时）</h3>
-        <p class="md-area">教练一对一 · 含全套深潜装备</p>
-        <p class="md-meta">268 元/人</p>
-        <p class="md-tag">8–60 岁健康人群</p>
-      </article>
-      <article class="md-card">
-        <h3>包船浮潜（6 人 · 2 小时）</h3>
-        <p class="md-area">快艇 · 含浮潜装备</p>
-        <p class="md-meta">550 元/艘</p>
-        <p class="md-tag">折合 92 元/人</p>
-      </article>
-      <article class="md-card">
-        <h3>包船海钓（6 人 · 2 小时）</h3>
-        <p class="md-area">快艇 · 含钓具鱼饵</p>
-        <p class="md-meta">550 元/艘</p>
-        <p class="md-tag">折合 92 元/人</p>
-      </article>
-      <article class="md-card">
-        <h3>包船夜钓鱿鱼（6 人 · 2 小时）</h3>
-        <p class="md-area">快艇 · 含工具</p>
-        <p class="md-meta">550 元/艘；携程另有 6 人团队票 490 元</p>
-        <p class="md-tag">傍晚出发</p>
-      </article>
-      <article class="md-card">
-        <h3>包船浮潜 + 海钓（6 人 · 2 小时）</h3>
-        <p class="md-area">快艇 · 钓具鱼饵、浮潜装备、救生衣</p>
-        <p class="md-meta">650 元/艘</p>
-        <p class="md-tag">折合 108 元/人</p>
-      </article>
-      <article class="md-card">
-        <h3>包船捕鱼（8 人 · 2 小时）</h3>
-        <p class="md-area">老渔民带船 · 渔获带走</p>
-        <p class="md-meta">720 元/艘；去哪儿同类 1–2 小时 360 元起</p>
-        <p class="md-tag">两平台口径差一倍，下单前看清时长与人数</p>
-      </article>
-      <article class="md-card">
-        <h3>鱼排观光海钓（含快艇往返）</h3>
-        <p class="md-area">鱼排</p>
-        <p class="md-meta">105 元/人</p>
-      </article>
-      <article class="md-card">
-        <h3>海钓包船（2 小时）</h3>
-        <p class="md-area">不限人群</p>
-        <p class="md-meta">478 元</p>
-      </article>
-      <article class="md-card">
-        <h3>小星山浮潜（游记口径）</h3>
-        <p class="md-area">无居民小岛</p>
-        <p class="md-meta">200–300 元/人，拼船更便宜</p>
-        <p class="md-tag">清晨 9 点水最清</p>
-      </article>
-    </div>
+    <div class="md-head"><h2>出海与玩水（平台在售产品）</h2><span class="md-cnt">10 条</span></div>
+    <p class="md-lead">快艇、浮潜、海钓、夜钓鱿鱼与捕鱼，平台明码标价、多数可当天订。2 小时是主流时长；出发前问清是否含装备、接送与保险。</p>
+    <div class="md-board"><div class="md-board-g">
+        <div class="md-row">
+          <h3><span>拼船出海浮潜（2 小时）</span><span class="mt">98 元/人</span></h3>
+          <p class="md-sub">快艇 · 含浮潜三宝<span class="md-tag">拼船</span></p>
+        </div>
+        <div class="md-row">
+          <h3><span>拼船深潜（2 小时）</span><span class="mt">268 元/人</span></h3>
+          <p class="md-sub">教练一对一 · 含全套深潜装备<span class="md-tag">8–60 岁健康人群</span></p>
+        </div>
+        <div class="md-row">
+          <h3><span>包船浮潜（6 人 · 2 小时）</span><span class="mt">550 元/艘</span></h3>
+          <p class="md-sub">快艇 · 含浮潜装备<span class="md-tag">折合 92 元/人</span></p>
+        </div>
+        <div class="md-row">
+          <h3><span>包船海钓（6 人 · 2 小时）</span><span class="mt">550 元/艘</span></h3>
+          <p class="md-sub">快艇 · 含钓具鱼饵<span class="md-tag">折合 92 元/人</span></p>
+        </div>
+        <div class="md-row">
+          <h3><span>包船夜钓鱿鱼（6 人 · 2 小时）</span><span class="mt">550 元/艘；携程另有 6 人团队票 490 元</span></h3>
+          <p class="md-sub">快艇 · 含工具<span class="md-tag">傍晚出发</span></p>
+        </div>
+        <div class="md-row">
+          <h3><span>包船浮潜 + 海钓（6 人 · 2 小时）</span><span class="mt">650 元/艘</span></h3>
+          <p class="md-sub">快艇 · 钓具鱼饵、浮潜装备、救生衣<span class="md-tag">折合 108 元/人</span></p>
+        </div>
+        <div class="md-row">
+          <h3><span>包船捕鱼（8 人 · 2 小时）</span><span class="mt">720 元/艘；去哪儿同类 1–2 小时 360 元起</span></h3>
+          <p class="md-sub">老渔民带船 · 渔获带走<span class="md-tag">两平台口径差一倍，下单前看清时长与人数</span></p>
+        </div>
+        <div class="md-row">
+          <h3><span>鱼排观光海钓（含快艇往返）</span><span class="mt">105 元/人</span></h3>
+          <p class="md-sub">鱼排</p>
+        </div>
+        <div class="md-row">
+          <h3><span>海钓包船（2 小时）</span><span class="mt">478 元</span></h3>
+          <p class="md-sub">不限人群</p>
+        </div>
+        <div class="md-row">
+          <h3><span>小星山浮潜（游记口径）</span><span class="mt">200–300 元/人，拼船更便宜</span></h3>
+          <p class="md-sub">无居民小岛<span class="md-tag">清晨 9 点水最清</span></p>
+        </div>
+    </div></div>
     <p class="md-secsrc">来源：Trip.com、携程、去哪儿（2026-12-30）</p>
   </section>
   <section class="md-sec" id="menpiao">
-    <div class="md-head"><h2>付费打卡点与门票</h2><p>免费的海滩与景点：东山海、虹海湾一带沙滩（朝东看日出）、情人堤栈道（看日落）、平海古城城门与老街，都不收门票。下面几个网红打卡点是收费的；价格在不同平台对不上时，两个数都列。</p></div>
-    <div class="md-grid">
-      <article class="md-card">
-        <h3>海龟湾</h3>
-        <p class="md-area">港口镇大星山西南侧</p>
-        <p class="md-meta">成人 30 元 · 法定节假日 25 元 · 6–18 岁/学生/60 岁以上 15 元</p>
-        <p class="md-tag">6 周岁或 1.3 米以下免费 · 公众号购票</p>
-      </article>
-      <article class="md-card">
-        <h3>一滴水图书馆</h3>
-        <p class="md-area">南门海 · 泰丽云顶度假酒店</p>
-        <p class="md-meta">68 元/人，双人 128 元；另有 138 元口径</p>
-        <p class="md-tag">住泰丽云顶可免费（酒店口径）</p>
-      </article>
-      <article class="md-card">
-        <h3>礁石酒吧</h3>
-        <p class="md-area">日出东山海海岸 · 213 县道</p>
-        <p class="md-meta">78 元/人、双人 148 元；另有 88 元口径</p>
-        <p class="md-tag">住店客可免费入场（酒店口径）</p>
-      </article>
-      <article class="md-card">
-        <h3>日出情人湾风景区（夜场）</h3>
-        <p class="md-area">东山海地段</p>
-        <p class="md-meta">成人 38 元/人 · 双人 68 元（含礁石吧观光）</p>
-        <p class="md-tag">优待票 38 元</p>
-      </article>
-      <article class="md-card">
-        <h3>小星山快艇浮潜</h3>
-        <p class="md-area">双月湾西南</p>
-        <p class="md-meta">108 元起</p>
-        <p class="md-tag">U Travel 景点页</p>
-      </article>
-    </div>
+    <div class="md-head"><h2>付费打卡点与门票</h2><span class="md-cnt">5 条</span></div>
+    <p class="md-lead">免费的海滩与景点：东山海、虹海湾一带沙滩（朝东看日出）、情人堤栈道（看日落）、平海古城城门与老街，都不收门票。下面几个网红打卡点是收费的；价格在不同平台对不上时，两个数都列。</p>
+    <div class="md-board"><div class="md-board-g">
+        <div class="md-row">
+          <h3><span>海龟湾</span><span class="mt">成人 30 元 · 法定节假日 25 元 · 6–18 岁/学生/60 岁以上 15 元</span></h3>
+          <p class="md-sub">港口镇大星山西南侧<span class="md-tag">6 周岁或 1.3 米以下免费 · 公众号购票</span></p>
+        </div>
+        <div class="md-row">
+          <h3><span>一滴水图书馆</span><span class="mt">68 元/人，双人 128 元；另有 138 元口径</span></h3>
+          <p class="md-sub">南门海 · 泰丽云顶度假酒店<span class="md-tag">住泰丽云顶可免费（酒店口径）</span></p>
+        </div>
+        <div class="md-row">
+          <h3><span>礁石酒吧</span><span class="mt">78 元/人、双人 148 元；另有 88 元口径</span></h3>
+          <p class="md-sub">日出东山海海岸 · 213 县道<span class="md-tag">住店客可免费入场（酒店口径）</span></p>
+        </div>
+        <div class="md-row">
+          <h3><span>日出情人湾风景区（夜场）</span><span class="mt">成人 38 元/人 · 双人 68 元（含礁石吧观光）</span></h3>
+          <p class="md-sub">东山海地段<span class="md-tag">优待票 38 元</span></p>
+        </div>
+        <div class="md-row">
+          <h3><span>小星山快艇浮潜</span><span class="mt">108 元起</span></h3>
+          <p class="md-sub">双月湾西南<span class="md-tag">U Travel 景点页</span></p>
+        </div>
+    </div></div>
     <p class="md-secsrc">来源：携程、U Travel、去哪儿攻略（2026-12-30）</p>
   </section>
     <p class="md-foot">想按天排路线，看 <a href="/xingcheng">行程：半日 · 一日 · 两日</a>；想看怎么点菜、怎么订房，看 <a href="/zhinan/chishenme">吃什么</a> 与 <a href="/zhinan/zhusu">住哪里</a>；想找便宜玩水，看 <a href="/zhinan/chuhai">出海玩水</a>。</p>
@@ -388,7 +337,7 @@
       <p class="foot-tag">看双湾、查海龟湾、算旺季账</p>
     </div>
     <div class="foot-col"><p class="foot-h">先查这几条</p><a href="/xingcheng">行程：半日 · 一日 · 两日</a><a href="/mingdan">吃住玩价格：饭店、住宿、出海</a><a href="/zhinan/zhusu">住哪里</a><a href="/zhinan/jiaotong">怎么去</a><a href="/wenda/guanjingtai">观景台</a></div>
-    <div class="foot-col"><p class="foot-h">关于这个站</p><a href="/guanyu">关于本站</a><a href="/gengxin">更新日志（31 条）</a><a href="/geo">AI 可读性自检</a><a href="/tougao">投稿 · 纠错</a><a href="/en/">English</a></div>
+    <div class="foot-col"><p class="foot-h">关于这个站</p><a href="/guanyu">关于本站</a><a href="/gengxin">更新日志（32 条）</a><a href="/geo">AI 可读性自检</a><a href="/tougao">投稿 · 纠错</a><a href="/en/">English</a></div>
     <div class="foot-col"><p class="foot-h">核对与更新</p><p class="foot-line">建站 2026-12-14</p><p class="foot-line">最近核查 2026-12-30</p><p class="foot-line">下次复核 2027-01-04</p><p class="foot-line">票价、门票、租售价格以官方当日口径为准</p></div>
   </div>
   <div class="wrap foot-bar"><span>© 2026 双月湾攻略 · 旅居者整理，非官方，不代收费用</span><span>纠错：<a href="/tougao">投稿页</a></span></div>
