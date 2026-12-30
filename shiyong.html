@@ -23,12 +23,14 @@
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://shuangyuewan.cn/"}, {"@type": "ListItem", "position": 2, "name": "实用", "item": "https://shuangyuewan.cn/shiyong"}]}
 </script>
 <style>
-.hb-hero{background:linear-gradient(160deg,#3d1e14 0%,#7A3E27 58%,#B96B36 100%);color:#fff;padding:46px 0 84px;position:relative;overflow:hidden}
+.hb-hero{background-color:#3d1e14;background-position:center 42%;background-size:cover;background-repeat:no-repeat;color:#fff;padding:56px 0 92px;position:relative;overflow:hidden}
+.hb-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(28,12,8,.93) 0%,rgba(58,28,18,.84) 44%,rgba(110,56,34,.50) 100%)}
 .hb-hero .wrap{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:0 24px}
 .hb-hero .kicker{font-size:12px;letter-spacing:.16em;color:#f6d9bd;margin:0 0 12px}
 .hb-hero h1{font-family:"Songti SC","Noto Serif SC","Source Han Serif SC","STZhongsong",Georgia,serif;
-  font-size:34px;line-height:1.34;font-weight:700;margin:0 0 12px;letter-spacing:.01em}
-.hb-hero p{color:#f3ddcb;font-size:15px;line-height:1.9;max-width:46em;margin:0}
+  font-size:34px;line-height:1.34;font-weight:700;margin:0 0 12px;letter-spacing:.01em;text-shadow:0 2px 14px rgba(20,8,4,.45)}
+.hb-hero p{color:#f3ddcb;font-size:15px;line-height:1.9;max-width:46em;margin:0;text-shadow:0 1px 8px rgba(20,8,4,.5)}
+.hb-hero .hb-credit{position:absolute;right:24px;top:20px;z-index:2;font-size:11.5px;line-height:1.5;color:rgba(255,240,225,.82);margin:0;max-width:46%;text-align:right;text-shadow:0 1px 6px rgba(20,8,4,.6)}
 .hb-main{background:var(--sand);padding:0 0 66px}
 .hb-wrap{max-width:1040px;margin:0 auto;padding:0 24px}
 .hb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin:-38px 0 0;position:relative;z-index:3}
@@ -43,7 +45,7 @@
 .hb-more{font-size:13px;color:var(--sea-700);margin-top:auto;font-weight:600}
 .hb-foot{max-width:1040px;margin:34px auto 0;padding:0 24px;font-size:13.5px;color:var(--muted);line-height:1.9}
 .hb-foot a{color:var(--sea-700);border-bottom:1px solid var(--line)}
-@media(max-width:760px){.hb-hero{padding:36px 0 72px}.hb-hero h1{font-size:26px}.hb-grid{grid-template-columns:1fr;gap:12px}}
+@media(max-width:760px){.hb-hero{padding:36px 0 72px}.hb-hero h1{font-size:26px}.hb-hero .hb-credit{position:static;max-width:none;text-align:left;margin:14px 0 0;padding:0 24px}.hb-grid{grid-template-columns:1fr;gap:12px}}
 </style>
 </head>
 <body>
@@ -58,12 +60,13 @@
     <script>(function(){var t=document.getElementById("navToggle"),n=document.getElementById("nav");if(!t||!n)return;function set(o){n.classList.toggle("open",o);t.setAttribute("aria-expanded",o?"true":"false");}t.addEventListener("click",function(e){e.stopPropagation();set(!n.classList.contains("open"));});n.addEventListener("click",function(e){if(e.target.tagName==="A")set(false);});document.addEventListener("click",function(e){if(n.classList.contains("open")&&!n.contains(e.target)&&!t.contains(e.target))set(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false);});window.addEventListener("resize",function(){if(window.innerWidth>820)set(false);});})();</script>
   </div>
 </header>
-<section class="hb-hero">
+<section class="hb-hero" style="background-image:url('/assets/img/shuangwan-dusk.jpg')">
   <div class="wrap">
     <p class="kicker">PRACTICAL · 交通 · 停车 · 住宿 · 价格</p>
     <h1>实用：怎么到、车停哪、住哪类、花多少钱</h1>
     <p>深圳约 2 小时、广州约 2.5–3 小时车程，高铁到惠东站再打车约 40 分钟；节假日 X213 港口段日间禁停，把车停集散中心换 5 元接驳专线；住宿从 69 元起的公寓到 1500 元以上的整栋别墅都有。</p>
   </div>
+  <p class="hb-credit">图：双月湾暮色（Trip.com 旅行指南）</p>
 </section>
 <main class="hb-main">
   <div class="wrap">
@@ -109,7 +112,7 @@
       <p class="foot-tag">看双湾、查海龟湾、算旺季账；每条标来源和核查日期</p>
     </div>
     <div class="foot-col"><p class="foot-h">先查这几条</p><a href="/xingcheng">行程：半日 · 一日 · 两日</a><a href="/zhinan/zhusu">住哪里</a><a href="/zhinan/jiaotong">怎么去</a><a href="/wenda/guanjingtai">观景台</a></div>
-    <div class="foot-col"><p class="foot-h">关于这个站</p><a href="/guanyu">关于本站</a><a href="/gengxin">更新日志（33 条）</a><a href="/geo">AI 可读性自检</a><a href="/tougao">投稿 · 纠错</a><a href="/en/">English</a></div>
+    <div class="foot-col"><p class="foot-h">关于这个站</p><a href="/guanyu">关于本站</a><a href="/gengxin">更新日志（29 条）</a><a href="/geo">AI 可读性自检</a><a href="/tougao">投稿 · 纠错</a><a href="/en/">English</a></div>
     <div class="foot-col"><p class="foot-h">核对与更新</p><p class="foot-line">建站 2026-12-14</p><p class="foot-line">最近核查 2026-12-30</p><p class="foot-line">下次复核 2027-01-04</p><p class="foot-line">票价、门票、租售价格以官方当日口径为准</p></div>
   </div>
   <div class="wrap foot-bar"><span>© 2026 双月湾生活站 · 旅居者整理，非官方，不代收费用</span><span>纠错：<a href="/tougao">投稿页</a> · <a href="mailto:hello@shuangyuewan.cn">hello@shuangyuewan.cn</a></span></div>

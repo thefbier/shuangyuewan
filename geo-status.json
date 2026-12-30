@@ -23,7 +23,7 @@
    "name": "实体可理解",
    "status": "ok",
    "text": "每个内容页部署 JSON-LD，并统一 Organization 的 @id 与 sameAs，与权威仓库建立实体关联；类型与页面正文一致。",
-   "ev": "含结构化数据页面 <code>33/34</code>；含 sameAs <code>19</code> 页；实体锚点 <code>https://shuangyuewan.cn/#organization</code>"
+   "ev": "含结构化数据页面 <code>33/36</code>；含 sameAs <code>19</code> 页；实体锚点 <code>https://shuangyuewan.cn/#organization</code>"
   },
   {
    "no": "③",
@@ -37,28 +37,28 @@
    "name": "实体一致性",
    "status": "ok",
    "text": "品牌名全站统一为「双月湾生活站」，中英页互指 hreflang；Organization 通过 sameAs 指向公开仓库，形成外部权威关联。",
-   "ev": "hreflang 覆盖 <code>34/34</code>；sameAs <code>https://github.com/thefbier/shuangyuewan</code>"
+   "ev": "hreflang 覆盖 <code>36/36</code>；sameAs <code>https://github.com/thefbier/shuangyuewan</code>"
   },
   {
    "no": "⑤",
    "name": "摘录友好化",
    "status": "ok",
    "text": "每题一个稳定短链接（拼音可读、可念），段落短、清单化；答案为独立 URL 而非页内锚点，便于被单独引用。",
-   "ev": "canonical <code>33/34</code>；FAQ 独立页 <code>8</code> 个"
+   "ev": "canonical <code>35/36</code>；FAQ 独立页 <code>8</code> 个"
   },
   {
    "no": "⑥",
    "name": "SEO 基础底座",
    "status": "ok",
-   "text": "全站 HTTPS，移动适配 viewport，静态页响应快；无 noindex；重复与低质内容通过 301 归并到唯一 URL。",
-   "ev": "HTTPS 主域 <code>https://shuangyuewan.cn</code>；noindex <code>0</code> 页"
+   "text": "全站 HTTPS，移动适配 viewport，静态页响应快；可索引页面无 noindex（noindex 仅用于旧栏目迁移页与 404 页）；重复与低质内容通过 301 归并到唯一 URL。",
+   "ev": "HTTPS 主域 <code>https://shuangyuewan.cn</code>；noindex <code>3</code> 页（旧栏目迁移页与 404）"
   },
   {
    "no": "⑦",
    "name": "引用可监测",
    "status": "part",
    "text": "站内自检（本页）+ 更新日志留痕 + 投稿纠错通道已就位；AI 摘要的第三方抽测由每周监测任务执行，报告不在本站展示。",
-   "ev": "本页本地可复跑；更新日志 <code>33</code> 条；下次复核 <code>2027-01-04</code>"
+   "ev": "本页本地可复跑；更新日志 <code>29</code> 条；下次复核 <code>2027-01-04</code>"
   }
  ]
 }
