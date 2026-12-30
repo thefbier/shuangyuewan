@@ -531,3 +531,8 @@ html,body{overflow-x:clip}
 .mo-rip.rp0{animation-delay:0s}.mo-rip.rp1{animation-delay:1.3s}.mo-rip.rp2{animation-delay:2.6s}
 @keyframes mo-rip{0%{transform:scale(.4);opacity:.3}
   16%{opacity:.45}100%{transform:scale(3.4);opacity:0}}
+
+/* ── 悬浮按钮（右下外观 / 回顶）：页面顶部不出现，下滑后露出（appearance.js 切 .sac-away） ── */
+html #sac,html #sac-top{transition:opacity .2s ease,transform .2s ease,visibility .2s ease}
+html.sac-away #sac,html.sac-away #sac-top{opacity:0!important;visibility:hidden;pointer-events:none;transform:translateY(10px)}
+html.sac-away #sac button,html.sac-away #sac-top{opacity:0}

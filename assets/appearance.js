@@ -24,6 +24,18 @@
   root.setAttribute('data-theme', theme);
   root.setAttribute('data-fs', fs);
 
+  // 悬浮按钮（外观 / TOP）首屏不出现：页面在顶部时隐藏，往下滑过一小段再露出，
+  // 避免压住首屏内容。回到顶部后自动收起。
+  var SAC_AT = 160;
+  function sacReveal() {
+    try {
+      if ((window.scrollY || window.pageYOffset || 0) > SAC_AT) root.classList.remove('sac-away');
+      else root.classList.add('sac-away');
+    } catch (e) {}
+  }
+  root.classList.add('sac-away');
+  try { window.addEventListener('scroll', sacReveal, { passive: true }); } catch (e) { window.addEventListener('scroll', sacReveal, false); }
+
   var FS_ORDER = ['s', 'm', 'l', 'xl'];
   var FS_NAME = { s: '小', m: '标准', l: '大', xl: '特大' };
 
@@ -71,6 +83,7 @@
     });
 
     paint();
+    sacReveal();
   }
 
   if (document.readyState === 'loading') {
