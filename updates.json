@@ -2,11 +2,19 @@
  "meta": {
   "purpose": "事实核查与更新日志",
   "cadence": "每周一复核高时效条目；每月全量；烟花正式通告发布后当日复核",
-  "lastChecked": "2026-12-21",
+  "lastChecked": "2026-12-30",
   "nextReview": "2026-12-28",
   "headline": "改了哪条、为什么改，都写在这里"
  },
  "entries": [
+  {
+   "date": "2026-12-30",
+   "status": "更正",
+   "label": "英文站",
+   "title": "英文站页头站名重复，已更正为「Shuangyuewan Life Station」",
+   "note": "英文页页头一度显示为「Shuangyuewan Life Station Life Station」，多出一段「Life Station」。现全部英文页统一为「Shuangyuewan Life Station」，内容未动。",
+   "url": "/en/"
+  },
   {
    "date": "2026-12-21",
    "status": "已更正",
