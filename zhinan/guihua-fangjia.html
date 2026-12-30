@@ -22,40 +22,101 @@
 <!--syw:head:end-->
 <script src="../assets/appearance.js?v=755f8c0f"></script>
 <style>
-.g-hero{background:var(--hero-bg,linear-gradient(160deg,var(--sea-900) 0%,var(--sea-700) 62%,var(--sea-600) 100%));color:#fff;padding:52px 0 96px}
-.g-hero .kicker{font-size:12px;letter-spacing:.12em;color:#bfe0ea;margin-bottom:12px}
-.g-hero h1{font-size:30px;line-height:1.36;font-weight:600;margin:0 0 12px;max-width:26em}
-.g-hero .meta{font-size:13px;color:#cfe6ee}
-.g-main{background:var(--sand);padding:0 0 64px}
-.g-body{max-width:760px;margin:0 auto;padding:0 24px}
-.g-crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
-.g-crumb a{color:var(--sea-700);border-bottom:1px solid var(--line)}
-.g-context{font-size:13px;color:var(--muted);line-height:1.8;margin:10px 0 0}
-.g-context a{color:var(--sea-700);border-bottom:1px solid var(--line)}
-.lead{background:var(--paper);border-left:4px solid var(--accent);border-radius:12px;padding:20px 24px;margin:26px 0;box-shadow:var(--shadow);font-size:16px;line-height:1.85}
-.g-body h2{font-size:21px;color:var(--sea-900);margin:40px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-.g-body h3.ans-h{font-size:15px;font-weight:600;color:var(--sea-800);letter-spacing:.03em;margin:24px 0 10px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
-.g-body p{color:var(--ink);font-size:15.5px;line-height:1.95;margin:12px 0}
-.g-body ul.ans-ul{list-style:none;margin:12px 0 16px;padding:0}
-.g-body ul.ans-ul li{position:relative;padding-left:20px;margin:8px 0;color:var(--ink);font-size:15.5px;line-height:1.9}
-.g-body ul.ans-ul li::before{content:"";position:absolute;left:2px;top:.78em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.8}
-.g-body p.ans-note{font-size:13.5px;line-height:1.85;color:var(--muted);background:var(--sand-deep);border-left:3px solid var(--line);border-radius:9px;padding:11px 15px;margin:16px 0 0}
-.g-body strong{color:var(--sea-900);font-weight:700}
-@media(max-width:620px){
-  .g-hero{padding:40px 0 80px}
-  .g-hero h1{font-size:25px}
-  .g-body{padding:0 18px}
-  .g-body h2{font-size:19px;margin-top:34px}
-  .lead{padding:18px 18px;font-size:15.5px}
+/* ── 内页共享版式 artkit ── */
+.ak-prog{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),#e9b27a);z-index:80;transition:width .08s linear}
+.ak-hero{background:var(--hero-bg,linear-gradient(160deg,#2a160f 0%,#5b2f1e 100%));color:#fff;padding:30px 0 30px;position:relative}
+.ak-hero .ak-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.ak-crumb{font-size:12.5px;color:rgba(255,236,214,.74);margin:0 0 16px}
+.ak-crumb a{color:inherit;border-bottom:1px solid rgba(255,255,255,.3)}
+.ak-kicker{font-size:11.5px;letter-spacing:.2em;color:#ffd9b0;margin:0 0 10px;text-transform:uppercase;font-weight:600}
+.ak-hero h1{font-family:"Songti SC","Noto Serif SC","Source Han Serif SC","STZhongsong",Georgia,serif;font-size:clamp(26px,3.4vw,38px);line-height:1.32;font-weight:700;margin:0 0 14px;max-width:30em;letter-spacing:.01em;text-shadow:0 1px 14px rgba(0,0,0,.35)}
+.ak-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0;font-size:12.5px;color:#f6e6d4}
+.ak-meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px 11px;line-height:1.6}
+.ak-main{background:var(--sand);padding:26px 0 72px}
+.ak-grid{display:grid;grid-template-columns:224px minmax(0,1fr);gap:46px;align-items:start;max-width:1120px;margin:0 auto;padding:0 24px}
+.ak-aside{position:sticky;top:92px}
+.ak-toc-h{font-size:11.5px;letter-spacing:.16em;color:var(--muted);margin:0 0 10px;font-weight:700}
+.ak-toc{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.ak-toc li{margin:0}
+.ak-toc a{display:block;padding:7px 0 7px 14px;font-size:13.5px;line-height:1.5;color:var(--muted);border-left:2px solid transparent;margin-left:-1px;transition:.15s}
+.ak-toc a .n{font:700 11px ui-monospace,Menlo,Consolas,monospace;margin-right:6px;color:var(--accent);opacity:.85}
+.ak-toc a:hover{color:var(--sea-900)}
+.ak-toc a.on{color:var(--sea-900);border-left-color:var(--accent);font-weight:600}
+.ak-aside-tip{margin:18px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:12px;line-height:1.75;color:var(--muted)}
+.ak-aside-tip a{color:var(--sea-700);border-bottom:1px solid var(--line)}
+.ak-article{min-width:0;max-width:760px}
+.ak-article p{font-size:16px;line-height:1.95;margin:12px 0;color:var(--ink)}
+.ak-lead{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:20px 26px 20px;margin:4px 0 26px;box-shadow:var(--shadow);font-size:16.5px;line-height:1.85;color:var(--ink)}
+.ak-lead::before{content:"摘要";display:block;font-size:11px;letter-spacing:.2em;color:var(--accent);font-weight:700;margin-bottom:8px}
+.art-sec{scroll-margin-top:88px}
+.art-h{display:flex;align-items:baseline;gap:12px;font-family:"Songti SC","Noto Serif SC","Source Han Serif SC","STZhongsong",Georgia,serif;font-size:23px;line-height:1.4;font-weight:700;color:var(--sea-900);margin:40px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line);letter-spacing:.01em}
+.art-h .n{flex:0 0 auto;font:700 12px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--accent);letter-spacing:.06em}
+.ak-article h3.ans-h{font-size:16.5px;font-weight:700;color:var(--sea-900);margin:26px 0 10px;padding-left:11px;border-left:3px solid var(--accent);line-height:1.5}
+.ak-article ul.ans-ul{list-style:none;margin:12px 0 16px;padding:0}
+.ak-article ul.ans-ul li{position:relative;padding-left:20px;margin:9px 0;font-size:16px;line-height:1.9;color:var(--ink)}
+.ak-article ul.ans-ul li::before{content:"";position:absolute;left:2px;top:.82em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.75}
+.ak-article p.ans-note,.ak-answer p.ans-note{font-size:13.5px;line-height:1.8;color:var(--muted);background:var(--sand-deep);border-left:3px solid var(--line);border-radius:10px;padding:12px 16px;margin:16px 0 0}
+.ak-article strong,.ak-answer strong{color:var(--sea-900);font-weight:700}
+.ak-article a:not(.rel-card):not(.qa){color:var(--sea-700);border-bottom:1px solid var(--line)}
+.ak-tocm{display:none}
+.ak-faq{display:grid;gap:12px;margin:14px 0 0}
+.qa{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:18px 22px}
+.qa h3{display:flex;gap:11px;font-size:16.5px;color:var(--sea-900);margin:0 0 8px;line-height:1.5;border:0;padding:0}
+.qa h3::before{content:"Q";flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font:700 12px/22px system-ui,sans-serif;text-align:center;margin-top:2px}
+.qa p{margin:0;font-size:15px;line-height:1.85}
+.ak-tags{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.ak-tags .tag{font-size:12px;color:var(--muted);background:var(--sand-deep);border-radius:999px;padding:4px 11px}
+.ak-rel{margin:36px 0 0}
+.ak-rel-h{font-size:11.5px;letter-spacing:.18em;color:var(--muted);font-weight:700;margin:0 0 12px}
+.ak-rel-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}
+.rel-card{display:block;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:15px 18px;transition:.15s}
+.rel-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.rel-card span{display:block;font-size:11px;letter-spacing:.16em;color:var(--accent);font-weight:700;margin-bottom:6px}
+.rel-card b{font-size:15px;font-weight:600;color:var(--sea-900);line-height:1.55}
+.ak-pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px 0 0}
+.ak-pn a{background:var(--sand-deep);border-radius:13px;padding:14px 18px;transition:.15s}
+.ak-pn a:hover{background:var(--paper);box-shadow:var(--shadow)}
+.ak-pn small{display:block;font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:5px;font-weight:700}
+.ak-pn b{font-size:14.5px;color:var(--sea-900);font-weight:600;line-height:1.55}
+.ak-pn a.nx{text-align:right}
+/* 问答页 */
+.ak-answer{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:15px;padding:24px 30px;margin:4px 0 16px;box-shadow:var(--shadow);font-size:16.5px;line-height:1.95;color:var(--ink)}
+.ak-answer p{margin:0 0 13px;font-size:16.5px;line-height:1.95}
+.ak-answer p:last-child{margin-bottom:0}
+.ak-answer h3.ans-h{font-size:14px;font-weight:700;color:var(--sea-800);letter-spacing:.04em;margin:22px 0 10px;padding:0 0 6px;border-left:0;border-bottom:1px solid var(--line)}
+.ak-answer h3.ans-h:first-child{margin-top:0}
+.ak-answer ul.ans-ul{list-style:none;margin:0 0 14px;padding:0}
+.ak-answer ul.ans-ul li{position:relative;padding-left:18px;margin:0 0 9px;font-size:16px;line-height:1.9}
+.ak-answer ul.ans-ul li::before{content:"";position:absolute;left:2px;top:.8em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.75}
+.ak-src{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 22px}
+.ak-src dt{font-weight:700;color:var(--sea-800);white-space:nowrap}
+.ak-src dd{margin:0;line-height:1.7}
+.ak-src a{color:var(--sea-700);border-bottom:1px solid var(--line)}
+.ak-detail{font-size:15.5px;line-height:1.9;color:var(--ink);margin:0 0 14px}
+@media(max-width:960px){
+  .ak-grid{grid-template-columns:1fr;gap:0;padding:0 18px}
+  .ak-aside{display:none}
+  .ak-tocm{display:block;margin:16px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:0 16px}
+  .ak-tocm summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--sea-900);padding:12px 0;list-style:none}
+  .ak-tocm summary::-webkit-details-marker{display:none}
+  .ak-tocm summary::after{content:"＋";float:right;color:var(--accent);font-weight:700}
+  .ak-tocm[open] summary::after{content:"－"}
+  .ak-tocm ol{list-style:none;margin:0;padding:0 0 8px;border-top:1px dashed var(--line)}
+  .ak-tocm li a{display:block;padding:9px 0;font-size:14.5px;color:var(--ink);border-bottom:1px dashed var(--line)}
+  .ak-tocm li:last-child a{border-bottom:0}
+  .ak-tocm li a .n{font:700 11px ui-monospace,Menlo,Consolas,monospace;color:var(--accent);margin-right:7px}
+  .ak-article{max-width:none}
+  .ak-hero{padding:24px 0 24px}
+  .ak-hero .ak-wrap{padding:0 18px}
+  .ak-answer{padding:20px 18px;margin:18px 0 14px}
+  .ak-pn{grid-template-columns:1fr}
+  .ak-pn a.nx{text-align:left}
 }
-.qa{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:14px 0}
-.qa h3{font-size:16.5px;color:var(--sea-900);margin:0 0 8px;line-height:1.5}
-.qa p{margin:0;font-size:15px}
-.tags{margin:18px 0}
-.disclaimer{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:14px;margin-top:26px}
-.related{background:var(--sand-deep);border-radius:14px;padding:20px 24px;margin:30px 0 0}
-.related b{color:var(--sea-900);display:block;margin-bottom:8px}
-.related a{display:block;color:var(--sea-700);padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
+@media(max-width:620px){
+  .art-h{font-size:20px;margin-top:32px}
+  .ak-lead{padding:18px 18px;font-size:15.5px}
+  .ak-article p,.ak-article ul.ans-ul li,.ak-answer p,.ak-answer ul.ans-ul li{font-size:15.5px}
+}
 </style>
 </head>
 <body>
@@ -70,27 +131,53 @@
     <script>(function(){var t=document.getElementById("navToggle"),n=document.getElementById("nav");if(!t||!n)return;function set(o){n.classList.toggle("open",o);t.setAttribute("aria-expanded",o?"true":"false");}t.addEventListener("click",function(e){e.stopPropagation();set(!n.classList.contains("open"));});n.addEventListener("click",function(e){if(e.target.tagName==="A")set(false);});document.addEventListener("click",function(e){if(n.classList.contains("open")&&!n.contains(e.target)&&!t.contains(e.target))set(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false);});window.addEventListener("resize",function(){if(window.innerWidth>820)set(false);});})();</script>
   </div>
 </header>
-<section class="g-hero">
-  <div class="wrap">
-    <p class="kicker">实用 · 住</p>
+<section class="ak-hero">
+  <div class="ak-wrap">
+    <p class="ak-crumb"><a href="/">首页</a> / <a href="/shiyong">实用</a> / <span aria-current="page">稔平半岛规划红利与房价口径</span></p>
+    <p class="ak-kicker">实用 · 规划</p>
     <h1>稔平半岛规划红利与房价口径：2026 年 12 月挂牌 5052 元/㎡ 是怎么来的</h1>
-    <p class="meta">更新 2026-12-15 · 旅居者整理，以官方当日口径为准</p>
+    <p class="ak-meta"><span>更新 2026-12-15</span><span>约 4 分钟读完</span><span>7 节</span></p>
   </div>
-<svg class="motif" viewBox="0 0 680 110" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="mo-wave mo-w1" d="M0 82 C56 70 96 94 152 82 C208 70 248 94 304 82 C360 70 400 94 456 82 C512 70 552 94 608 82 C640 76 660 84 680 82 L680 110 L0 110 Z" fill="currentColor" opacity=".14"/><path class="mo-wave mo-w2" d="M0 94 C64 84 104 104 168 94 C232 84 272 104 336 94 C400 84 440 104 504 94 C568 84 608 104 672 94 L680 96 L680 110 L0 110 Z" fill="currentColor" opacity=".18"/><path class="mo-wave mo-w3" d="M0 68 C60 58 100 78 160 68 C220 58 260 78 320 68 C380 58 420 78 480 68 C540 58 580 78 640 68 C660 64 670 66 680 68" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".42"/></svg>
 </section>
-<main class="g-main">
-  <div class="g-body">
-    <div class="g-crumb"><a href="/">首页</a> / <a href="/shiyong">实用</a> / <span aria-current="page">稔平半岛规划红利与房价口径</span></div>
-
-    <div class="lead">省级海洋经济实验区、国际滨海旅游岛是规划定位；房价用 2026 年 12 月安居客挂牌口径（双月湾 5052 元/㎡），并列万科双月湾 4278 元/㎡ 等小区价与历史峰值。</div>
-    <h2>规划是真的，红利是预期的</h2>
+<main class="ak-main">
+  <div class="ak-grid">
+    <aside class="ak-aside">
+      <p class="ak-toc-h">本页目录</p>
+      <ol class="ak-toc">
+      <li><a href="#s1"><span class="n">01</span>规划是真的</a></li>
+      <li><a href="#s2"><span class="n">02</span>已经在落地的东西</a></li>
+      <li><a href="#s3"><span class="n">03</span>房价：2026 年 12 月安…</a></li>
+      <li><a href="#s4"><span class="n">04</span>小区之间差 1.8 倍</a></li>
+      <li><a href="#s5"><span class="n">05</span>历史峰值与全县背景</a></li>
+      <li><a href="#s6"><span class="n">06</span>极值不是行情</a></li>
+      <li><a href="#s7"><span class="n">07</span>规划红利与房价走势是两件事</a></li>
+      </ol>
+      <p class="ak-aside-tip">价格与规则会变，每条都标了核查日期。<br>看到不对的地方，<a href="/tougao">去投稿页指出</a>。</p>
+    </aside>
+    <article class="ak-article">
+    <details class="ak-tocm"><summary>本页目录（7 节）</summary>
+    <ol>
+      <li><a href="#s1"><span class="n">01</span>规划是真的</a></li>
+      <li><a href="#s2"><span class="n">02</span>已经在落地的东西</a></li>
+      <li><a href="#s3"><span class="n">03</span>房价：2026 年 12 月安…</a></li>
+      <li><a href="#s4"><span class="n">04</span>小区之间差 1.8 倍</a></li>
+      <li><a href="#s5"><span class="n">05</span>历史峰值与全县背景</a></li>
+      <li><a href="#s6"><span class="n">06</span>极值不是行情</a></li>
+      <li><a href="#s7"><span class="n">07</span>规划红利与房价走势是两件事</a></li>
+    </ol>
+  </details>
+    <div class="ak-lead">省级海洋经济实验区、国际滨海旅游岛是规划定位；房价用 2026 年 12 月安居客挂牌口径（双月湾 5052 元/㎡），并列万科双月湾 4278 元/㎡ 等小区价与历史峰值。</div>
+    <section class="art-sec" id="s1">
+      <h2 class="art-h"><span class="n">01</span>规划是真的，红利是预期的</h2>
     <p>2026 年 3 月，省委全面深化改革委员会明确支持惠州建设省级海洋经济高质量发展改革创新实验区，稔平半岛是主战场，功能定位为“绿色能源科技岛、国际滨海旅游岛、临港制造业基地”。</p>
     <ul class="ans-ul">
       <li><strong>体量</strong>：陆域 755.7 平方公里、海域 3200 平方公里、218 公里海岸线、18 处港湾、66 座海岛</li>
       <li><strong>投资</strong>：2026 年布局省重点项目 20 宗、计划总投资 1497 亿元，占惠州全市比重超四分之一</li>
     </ul>
     <p class="ans-note">这些是规划与投资安排，不是房价承诺。</p>
-    <h2>已经在落地的东西</h2>
+    </section>
+    <section class="art-sec" id="s2">
+      <h2 class="art-h"><span class="n">02</span>已经在落地的东西</h2>
     <ul class="ans-ul">
       <li>环岛高速先行段 2025 年 9 月底通车，双节期间通行超 13 万车次，为原主通道分流约 <strong>43.44%</strong></li>
       <li>双月湾游客集散中心建成投运</li>
@@ -98,7 +185,9 @@
       <li>9 公里滨海廊道、大星山文旅项目、渔人码头在推进</li>
     </ul>
     <p class="ans-note">惠州市政府、广东省海洋综合执法总队、惠州日报公开报道。</p>
-    <h2>房价：2026 年 12 月安居客挂牌 5052 元/㎡</h2>
+    </section>
+    <section class="art-sec" id="s3">
+      <h2 class="art-h"><span class="n">03</span>房价：2026 年 12 月安居客挂牌 5052 元/㎡</h2>
     <p>2026 年 12 月平台挂牌数据（2026-12-21）：</p>
     <ul class="ans-ul">
       <li><strong>安居客·双月湾商圈</strong>：<strong>5052 元/㎡</strong>，环比 +0.02%</li>
@@ -107,7 +196,9 @@
     </ul>
     <p class="ans-note">这是挂牌均价，不是成交价；同一平台不同页面也会有差异。安居客历史房价页显示 2026 年 11 月 5051 元/㎡、10 月 4961 元/㎡。</p>
     <p>2026 年 12 月小区挂牌均价（安居客）：万科双月湾 <strong>4278 元/㎡</strong>（11 月 4297 元/㎡）、虹海湾二期 <strong>4584 元/㎡</strong>。</p>
-    <h2>小区之间差 1.8 倍（2026 年 11 月安居客挂牌）</h2>
+    </section>
+    <section class="art-sec" id="s4">
+      <h2 class="art-h"><span class="n">04</span>小区之间差 1.8 倍（2026 年 11 月安居客挂牌）</h2>
     <p>安居客 2026 年 11 月小区挂牌均价：</p>
     <ul class="ans-ul">
       <li>万科双月湾 <strong>4311 元/㎡</strong></li>
@@ -117,28 +208,43 @@
       <li>卓越御山海 <strong>7591</strong></li>
     </ul>
     <p class="ans-note">12 月已更新小区值仅万科双月湾 4278 元/㎡、虹海湾二期 4584 元/㎡；其余小区 12 月值未取得。价差来自楼龄、物业、是否一线海景与产品类型（公寓/住宅/别墅），不来自“双月湾”这三个字。</p>
-    <h2>历史峰值与全县背景</h2>
+    </section>
+    <section class="art-sec" id="s5">
+      <h2 class="art-h"><span class="n">05</span>历史峰值与全县背景</h2>
     <ul class="ans-ul">
       <li><strong>峰值</strong>：2019–2021 年高峰期，双月湾部分房源单价到过 <strong>1.6–1.9 万元/㎡</strong>（媒体回溯，B/C 级）</li>
       <li><strong>全县</strong>：2025 年 1–11 月惠东县商品房签约均价 <strong>5588.07 元/㎡</strong>，同比下降 25.6%；住宅去化周期 <strong>53.18 个月</strong></li>
     </ul>
     <p class="ans-note">惠东县住建局数据，经腾讯新闻 2026-07 报道引用。去化周期长意味着转手慢。</p>
-    <h2>极值不是行情</h2>
+    </section>
+    <section class="art-sec" id="s6">
+      <h2 class="art-h"><span class="n">06</span>极值不是行情</h2>
     <p>平台上有 15 万元一套、单价 2000 多元的挂牌，多为一房小户型的急售个案，集中在巽寮一带；别墅 1.5 万/㎡ 的挂牌也不能代表普通住宅。</p>
     <p>看房价只看两件事：同小区、同户型的近期成交，以及挂牌时长。</p>
-    <h2>规划红利与房价走势是两件事</h2>
+    </section>
+    <section class="art-sec" id="s7">
+      <h2 class="art-h"><span class="n">07</span>规划红利与房价走势是两件事</h2>
     <ul class="ans-ul">
       <li><strong>规划红利</strong>取决于投资落地</li>
       <li><strong>房价走势</strong>取决于供需与人口</li>
     </ul>
     <p class="ans-note">把这两件事混在一起讲的人，通常是要卖你东西。</p>
+    </section>
 
-    <div class="tags"><span class="tag">#规划</span><span class="tag">#房价</span><span class="tag">#口径</span></div>
-    <div class="related"><b>深入阅读</b>
-      <a href="/zhinan/zhusu">住宿价格口径与平台差异 →</a>
-      <a href="/wenda/changzhu">能不能长住、月租多少 →</a>
-      <a href="/gengxin">数据口径的改动记录 →</a>
-    </div>
+    <div class="ak-tags"><span class="tag">#规划</span><span class="tag">#房价</span><span class="tag">#口径</span></div>
+    <section class="ak-rel">
+      <p class="ak-rel-h">接着看</p>
+      <div class="ak-rel-g">
+        <a class="rel-card" href="/zhinan/zhusu"><span>指南</span><b>住宿价格口径与平台差异</b></a>
+        <a class="rel-card" href="/wenda/changzhu"><span>问答</span><b>能不能长住、月租多少</b></a>
+        <a class="rel-card" href="/gengxin"><span>更新日志</span><b>数据口径的改动记录</b></a>
+      </div>
+    </section>
+    <nav class="ak-pn" aria-label="上下篇">
+      <a class="pv" href="/zhinan/jiejiari-keliou"><small>上一篇</small><b>春节与国庆：人多，但不等于住满——两组口径分开看</b></a>
+      <a class="nx" href="/zhinan/chishenme"><small>下一篇</small><b>双月湾吃什么：15 家海鲜饭店名单，港口市场加工与平海薄饼怎么选</b></a>
+    </nav>
+    </article>
   </div>
 </main>
 <footer class="site-foot">
@@ -153,6 +259,22 @@
   </div>
   <div class="wrap foot-bar"><span>© 2026 双月湾攻略 · 旅居者整理，非官方，不代收费用</span><span>纠错：<a href="/tougao">投稿页</a></span></div>
 </footer>
+
+<div class="ak-prog" id="akProg" aria-hidden="true"></div>
+<script>(function(){
+  var bar=document.getElementById('akProg');
+  var links=[].slice.call(document.querySelectorAll('.ak-toc a'));
+  var secs=links.map(function(a){var id=a.getAttribute('href').slice(1);return document.getElementById(id);});
+  function onScroll(){
+    if(bar){var h=document.documentElement.scrollHeight-window.innerHeight;var y=window.scrollY||window.pageYOffset||0;bar.style.width=(h>0?Math.min(100,Math.max(0,y/h*100)):0)+'%';}
+    var cur=-1,i;
+    for(i=0;i<secs.length;i++){ if(secs[i]&&secs[i].getBoundingClientRect().top<150) cur=i; }
+    for(i=0;i<links.length;i++){ links[i].classList.toggle('on', i===cur); }
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  onScroll();
+})();</script>
 
 </body>
 </html>

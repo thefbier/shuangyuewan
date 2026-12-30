@@ -22,40 +22,101 @@
 <!--syw:head:end-->
 <script src="../assets/appearance.js?v=755f8c0f"></script>
 <style>
-.g-hero{background:var(--hero-bg,linear-gradient(160deg,var(--sea-900) 0%,var(--sea-700) 62%,var(--sea-600) 100%));color:#fff;padding:52px 0 96px}
-.g-hero .kicker{font-size:12px;letter-spacing:.12em;color:#bfe0ea;margin-bottom:12px}
-.g-hero h1{font-size:30px;line-height:1.36;font-weight:600;margin:0 0 12px;max-width:26em}
-.g-hero .meta{font-size:13px;color:#cfe6ee}
-.g-main{background:var(--sand);padding:0 0 64px}
-.g-body{max-width:760px;margin:0 auto;padding:0 24px}
-.g-crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
-.g-crumb a{color:var(--sea-700);border-bottom:1px solid var(--line)}
-.g-context{font-size:13px;color:var(--muted);line-height:1.8;margin:10px 0 0}
-.g-context a{color:var(--sea-700);border-bottom:1px solid var(--line)}
-.lead{background:var(--paper);border-left:4px solid var(--accent);border-radius:12px;padding:20px 24px;margin:26px 0;box-shadow:var(--shadow);font-size:16px;line-height:1.85}
-.g-body h2{font-size:21px;color:var(--sea-900);margin:40px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-.g-body h3.ans-h{font-size:15px;font-weight:600;color:var(--sea-800);letter-spacing:.03em;margin:24px 0 10px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
-.g-body p{color:var(--ink);font-size:15.5px;line-height:1.95;margin:12px 0}
-.g-body ul.ans-ul{list-style:none;margin:12px 0 16px;padding:0}
-.g-body ul.ans-ul li{position:relative;padding-left:20px;margin:8px 0;color:var(--ink);font-size:15.5px;line-height:1.9}
-.g-body ul.ans-ul li::before{content:"";position:absolute;left:2px;top:.78em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.8}
-.g-body p.ans-note{font-size:13.5px;line-height:1.85;color:var(--muted);background:var(--sand-deep);border-left:3px solid var(--line);border-radius:9px;padding:11px 15px;margin:16px 0 0}
-.g-body strong{color:var(--sea-900);font-weight:700}
-@media(max-width:620px){
-  .g-hero{padding:40px 0 80px}
-  .g-hero h1{font-size:25px}
-  .g-body{padding:0 18px}
-  .g-body h2{font-size:19px;margin-top:34px}
-  .lead{padding:18px 18px;font-size:15.5px}
+/* ── 内页共享版式 artkit ── */
+.ak-prog{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),#e9b27a);z-index:80;transition:width .08s linear}
+.ak-hero{background:var(--hero-bg,linear-gradient(160deg,#2a160f 0%,#5b2f1e 100%));color:#fff;padding:30px 0 30px;position:relative}
+.ak-hero .ak-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.ak-crumb{font-size:12.5px;color:rgba(255,236,214,.74);margin:0 0 16px}
+.ak-crumb a{color:inherit;border-bottom:1px solid rgba(255,255,255,.3)}
+.ak-kicker{font-size:11.5px;letter-spacing:.2em;color:#ffd9b0;margin:0 0 10px;text-transform:uppercase;font-weight:600}
+.ak-hero h1{font-family:"Songti SC","Noto Serif SC","Source Han Serif SC","STZhongsong",Georgia,serif;font-size:clamp(26px,3.4vw,38px);line-height:1.32;font-weight:700;margin:0 0 14px;max-width:30em;letter-spacing:.01em;text-shadow:0 1px 14px rgba(0,0,0,.35)}
+.ak-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0;font-size:12.5px;color:#f6e6d4}
+.ak-meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px 11px;line-height:1.6}
+.ak-main{background:var(--sand);padding:26px 0 72px}
+.ak-grid{display:grid;grid-template-columns:224px minmax(0,1fr);gap:46px;align-items:start;max-width:1120px;margin:0 auto;padding:0 24px}
+.ak-aside{position:sticky;top:92px}
+.ak-toc-h{font-size:11.5px;letter-spacing:.16em;color:var(--muted);margin:0 0 10px;font-weight:700}
+.ak-toc{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.ak-toc li{margin:0}
+.ak-toc a{display:block;padding:7px 0 7px 14px;font-size:13.5px;line-height:1.5;color:var(--muted);border-left:2px solid transparent;margin-left:-1px;transition:.15s}
+.ak-toc a .n{font:700 11px ui-monospace,Menlo,Consolas,monospace;margin-right:6px;color:var(--accent);opacity:.85}
+.ak-toc a:hover{color:var(--sea-900)}
+.ak-toc a.on{color:var(--sea-900);border-left-color:var(--accent);font-weight:600}
+.ak-aside-tip{margin:18px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:12px;line-height:1.75;color:var(--muted)}
+.ak-aside-tip a{color:var(--sea-700);border-bottom:1px solid var(--line)}
+.ak-article{min-width:0;max-width:760px}
+.ak-article p{font-size:16px;line-height:1.95;margin:12px 0;color:var(--ink)}
+.ak-lead{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:20px 26px 20px;margin:4px 0 26px;box-shadow:var(--shadow);font-size:16.5px;line-height:1.85;color:var(--ink)}
+.ak-lead::before{content:"摘要";display:block;font-size:11px;letter-spacing:.2em;color:var(--accent);font-weight:700;margin-bottom:8px}
+.art-sec{scroll-margin-top:88px}
+.art-h{display:flex;align-items:baseline;gap:12px;font-family:"Songti SC","Noto Serif SC","Source Han Serif SC","STZhongsong",Georgia,serif;font-size:23px;line-height:1.4;font-weight:700;color:var(--sea-900);margin:40px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line);letter-spacing:.01em}
+.art-h .n{flex:0 0 auto;font:700 12px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--accent);letter-spacing:.06em}
+.ak-article h3.ans-h{font-size:16.5px;font-weight:700;color:var(--sea-900);margin:26px 0 10px;padding-left:11px;border-left:3px solid var(--accent);line-height:1.5}
+.ak-article ul.ans-ul{list-style:none;margin:12px 0 16px;padding:0}
+.ak-article ul.ans-ul li{position:relative;padding-left:20px;margin:9px 0;font-size:16px;line-height:1.9;color:var(--ink)}
+.ak-article ul.ans-ul li::before{content:"";position:absolute;left:2px;top:.82em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.75}
+.ak-article p.ans-note,.ak-answer p.ans-note{font-size:13.5px;line-height:1.8;color:var(--muted);background:var(--sand-deep);border-left:3px solid var(--line);border-radius:10px;padding:12px 16px;margin:16px 0 0}
+.ak-article strong,.ak-answer strong{color:var(--sea-900);font-weight:700}
+.ak-article a:not(.rel-card):not(.qa){color:var(--sea-700);border-bottom:1px solid var(--line)}
+.ak-tocm{display:none}
+.ak-faq{display:grid;gap:12px;margin:14px 0 0}
+.qa{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:18px 22px}
+.qa h3{display:flex;gap:11px;font-size:16.5px;color:var(--sea-900);margin:0 0 8px;line-height:1.5;border:0;padding:0}
+.qa h3::before{content:"Q";flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font:700 12px/22px system-ui,sans-serif;text-align:center;margin-top:2px}
+.qa p{margin:0;font-size:15px;line-height:1.85}
+.ak-tags{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.ak-tags .tag{font-size:12px;color:var(--muted);background:var(--sand-deep);border-radius:999px;padding:4px 11px}
+.ak-rel{margin:36px 0 0}
+.ak-rel-h{font-size:11.5px;letter-spacing:.18em;color:var(--muted);font-weight:700;margin:0 0 12px}
+.ak-rel-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}
+.rel-card{display:block;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:15px 18px;transition:.15s}
+.rel-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.rel-card span{display:block;font-size:11px;letter-spacing:.16em;color:var(--accent);font-weight:700;margin-bottom:6px}
+.rel-card b{font-size:15px;font-weight:600;color:var(--sea-900);line-height:1.55}
+.ak-pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px 0 0}
+.ak-pn a{background:var(--sand-deep);border-radius:13px;padding:14px 18px;transition:.15s}
+.ak-pn a:hover{background:var(--paper);box-shadow:var(--shadow)}
+.ak-pn small{display:block;font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:5px;font-weight:700}
+.ak-pn b{font-size:14.5px;color:var(--sea-900);font-weight:600;line-height:1.55}
+.ak-pn a.nx{text-align:right}
+/* 问答页 */
+.ak-answer{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:15px;padding:24px 30px;margin:4px 0 16px;box-shadow:var(--shadow);font-size:16.5px;line-height:1.95;color:var(--ink)}
+.ak-answer p{margin:0 0 13px;font-size:16.5px;line-height:1.95}
+.ak-answer p:last-child{margin-bottom:0}
+.ak-answer h3.ans-h{font-size:14px;font-weight:700;color:var(--sea-800);letter-spacing:.04em;margin:22px 0 10px;padding:0 0 6px;border-left:0;border-bottom:1px solid var(--line)}
+.ak-answer h3.ans-h:first-child{margin-top:0}
+.ak-answer ul.ans-ul{list-style:none;margin:0 0 14px;padding:0}
+.ak-answer ul.ans-ul li{position:relative;padding-left:18px;margin:0 0 9px;font-size:16px;line-height:1.9}
+.ak-answer ul.ans-ul li::before{content:"";position:absolute;left:2px;top:.8em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.75}
+.ak-src{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 22px}
+.ak-src dt{font-weight:700;color:var(--sea-800);white-space:nowrap}
+.ak-src dd{margin:0;line-height:1.7}
+.ak-src a{color:var(--sea-700);border-bottom:1px solid var(--line)}
+.ak-detail{font-size:15.5px;line-height:1.9;color:var(--ink);margin:0 0 14px}
+@media(max-width:960px){
+  .ak-grid{grid-template-columns:1fr;gap:0;padding:0 18px}
+  .ak-aside{display:none}
+  .ak-tocm{display:block;margin:16px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:0 16px}
+  .ak-tocm summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--sea-900);padding:12px 0;list-style:none}
+  .ak-tocm summary::-webkit-details-marker{display:none}
+  .ak-tocm summary::after{content:"＋";float:right;color:var(--accent);font-weight:700}
+  .ak-tocm[open] summary::after{content:"－"}
+  .ak-tocm ol{list-style:none;margin:0;padding:0 0 8px;border-top:1px dashed var(--line)}
+  .ak-tocm li a{display:block;padding:9px 0;font-size:14.5px;color:var(--ink);border-bottom:1px dashed var(--line)}
+  .ak-tocm li:last-child a{border-bottom:0}
+  .ak-tocm li a .n{font:700 11px ui-monospace,Menlo,Consolas,monospace;color:var(--accent);margin-right:7px}
+  .ak-article{max-width:none}
+  .ak-hero{padding:24px 0 24px}
+  .ak-hero .ak-wrap{padding:0 18px}
+  .ak-answer{padding:20px 18px;margin:18px 0 14px}
+  .ak-pn{grid-template-columns:1fr}
+  .ak-pn a.nx{text-align:left}
 }
-.qa{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:14px 0}
-.qa h3{font-size:16.5px;color:var(--sea-900);margin:0 0 8px;line-height:1.5}
-.qa p{margin:0;font-size:15px}
-.tags{margin:18px 0}
-.disclaimer{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:14px;margin-top:26px}
-.related{background:var(--sand-deep);border-radius:14px;padding:20px 24px;margin:30px 0 0}
-.related b{color:var(--sea-900);display:block;margin-bottom:8px}
-.related a{display:block;color:var(--sea-700);padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
+@media(max-width:620px){
+  .art-h{font-size:20px;margin-top:32px}
+  .ak-lead{padding:18px 18px;font-size:15.5px}
+  .ak-article p,.ak-article ul.ans-ul li,.ak-answer p,.ak-answer ul.ans-ul li{font-size:15.5px}
+}
 </style>
 </head>
 <body>
@@ -70,20 +131,44 @@
     <script>(function(){var t=document.getElementById("navToggle"),n=document.getElementById("nav");if(!t||!n)return;function set(o){n.classList.toggle("open",o);t.setAttribute("aria-expanded",o?"true":"false");}t.addEventListener("click",function(e){e.stopPropagation();set(!n.classList.contains("open"));});n.addEventListener("click",function(e){if(e.target.tagName==="A")set(false);});document.addEventListener("click",function(e){if(n.classList.contains("open")&&!n.contains(e.target)&&!t.contains(e.target))set(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false);});window.addEventListener("resize",function(){if(window.innerWidth>820)set(false);});})();</script>
   </div>
 </header>
-<section class="g-hero">
-  <div class="wrap">
-    <p class="kicker">玩法 · 玩</p>
+<section class="ak-hero">
+  <div class="ak-wrap">
+    <p class="ak-crumb"><a href="/">首页</a> / <a href="/wanfa">玩法</a> / <span aria-current="page">双月湾两天一夜怎么排</span></p>
+    <p class="ak-kicker">玩法 · 两天一夜</p>
     <h1>双月湾两天一夜怎么排：第一天海龟湾与情人堤，第二天日出与平海古城</h1>
-    <p class="meta">更新 2026-12-30 · 旅居者整理，以官方当日口径为准</p>
+    <p class="ak-meta"><span>更新 2026-12-30</span><span>约 7 分钟读完</span><span>7 节</span></p>
   </div>
-<svg class="motif" viewBox="0 0 680 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g class="mo-ring1"><circle cx="340" cy="56" r="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="7 9" opacity=".6"/></g><g class="mo-ring2"><circle cx="340" cy="56" r="38" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3 15" opacity=".38"/></g><circle cx="340" cy="56" r="3" fill="currentColor" opacity=".7"/><path class="mo-wind" d="M-30 34 C90 16 200 82 340 56 C470 32 570 74 710 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="10 14" opacity=".45"/></svg>
 </section>
-<main class="g-main">
-  <div class="g-body">
-    <div class="g-crumb"><a href="/">首页</a> / <a href="/wanfa">玩法</a> / <span aria-current="page">双月湾两天一夜怎么排</span></div>
-
-    <div class="lead">观景台封闭期间的双月湾两天一夜：第一天下午海龟湾、情人堤日落、港口镇吃海鲜；第二天东侧沙滩日出、兴辉汤粉或古城薄饼、平海古城，午饭后返程。附三档预算（人均 300–1800 元）与住宿参考。</div>
-    <h2>一句话版：第一天海龟湾与日落，第二天日出与古城</h2>
+<main class="ak-main">
+  <div class="ak-grid">
+    <aside class="ak-aside">
+      <p class="ak-toc-h">本页目录</p>
+      <ol class="ak-toc">
+      <li><a href="#s1"><span class="n">01</span>一句话版</a></li>
+      <li><a href="#s2"><span class="n">02</span>第一天：14:00 入住</a></li>
+      <li><a href="#s3"><span class="n">03</span>第二天：06:50 看日出</a></li>
+      <li><a href="#s4"><span class="n">04</span>两天一夜花多少</a></li>
+      <li><a href="#s5"><span class="n">05</span>住哪家：携程 2026-12-…</a></li>
+      <li><a href="#s6"><span class="n">06</span>怎么到、车停哪</a></li>
+      <li><a href="#s7"><span class="n">07</span>什么时候去更舒服</a></li>
+      </ol>
+      <p class="ak-aside-tip">价格与规则会变，每条都标了核查日期。<br>看到不对的地方，<a href="/tougao">去投稿页指出</a>。</p>
+    </aside>
+    <article class="ak-article">
+    <details class="ak-tocm"><summary>本页目录（7 节）</summary>
+    <ol>
+      <li><a href="#s1"><span class="n">01</span>一句话版</a></li>
+      <li><a href="#s2"><span class="n">02</span>第一天：14:00 入住</a></li>
+      <li><a href="#s3"><span class="n">03</span>第二天：06:50 看日出</a></li>
+      <li><a href="#s4"><span class="n">04</span>两天一夜花多少</a></li>
+      <li><a href="#s5"><span class="n">05</span>住哪家：携程 2026-12-…</a></li>
+      <li><a href="#s6"><span class="n">06</span>怎么到、车停哪</a></li>
+      <li><a href="#s7"><span class="n">07</span>什么时候去更舒服</a></li>
+    </ol>
+  </details>
+    <div class="ak-lead">观景台封闭期间的双月湾两天一夜：第一天下午海龟湾、情人堤日落、港口镇吃海鲜；第二天东侧沙滩日出、兴辉汤粉或古城薄饼、平海古城，午饭后返程。附三档预算（人均 300–1800 元）与住宿参考。</div>
+    <section class="art-sec" id="s1">
+      <h2 class="art-h"><span class="n">01</span>一句话版：第一天海龟湾与日落，第二天日出与古城</h2>
     <p>观景台封闭期间，两天一夜最顺的排法是把海岸线分给两天：</p>
     <ul class="ans-ul">
       <li><strong>第一天下午</strong>：入住 → 海龟湾 → 情人堤日落 → 港口镇吃海鲜</li>
@@ -91,7 +176,9 @@
       <li><strong>不排观景台</strong>：大星山双月湾观景台自 2026-08-25 至 2027-12-30 封闭围蔽施工、暂停开放（港口管委会 2026-08-11 通告）</li>
     </ul>
     <p class="ans-note">海龟湾淡季（10月16日–次年4月30日）<strong>17:00 停止入园</strong>、旺季（5月1日–10月15日）17:30。第一天下午到得晚，要先去海龟湾。</p>
-    <h2>第一天：14:00 入住，15:00 海龟湾，18:30 港口镇晚饭</h2>
+    </section>
+    <section class="art-sec" id="s2">
+      <h2 class="art-h"><span class="n">02</span>第一天：14:00 入住，15:00 海龟湾，18:30 港口镇晚饭</h2>
     <ul class="ans-ul">
       <li><strong>14:00</strong> 到店放行李（住东山海、虹海湾一带，第二天看日出走几步就到）</li>
       <li><strong>15:00</strong> 海龟湾入园：驯养中心、科普馆、会仙桥栈道，约 <strong>1.5–2 小时</strong>；成人 <strong>30 元</strong>、法定节假日 25 元</li>
@@ -100,7 +187,9 @@
       <li><strong>20:00 前</strong> 留意接驳专线末班：节假日把车停集散中心换 5 元专线（8:00–20:00，15 分钟一班）</li>
     </ul>
     <p class="ans-note">点评与人均为大众点评 2026-12-30 口径，店名可在美团、抖音、大众点评搜到；完整名单见<a href="/mingdan">价格清单</a>。想放烟花只在平海、港口 8 个限时点、18:00–22:00（惠东府告〔2024〕3 号，见<a href="/zhinan/yanhua">烟花规则</a>）。</p>
-    <h2>第二天：06:50 看日出，09:00 古城早餐，12:00 午饭后走</h2>
+    </section>
+    <section class="art-sec" id="s3">
+      <h2 class="art-h"><span class="n">03</span>第二天：06:50 看日出，09:00 古城早餐，12:00 午饭后走</h2>
     <ul class="ans-ul">
       <li><strong>06:50 前</strong> 到东山海或虹海湾沙滩看日出（免费，沙滩朝东；冬季日出约 6:50–7:05）</li>
       <li><strong>08:30</strong> 回住处吃早饭、退房寄行李</li>
@@ -109,7 +198,9 @@
       <li><strong>12:00</strong> 午饭：双月饭店（约 90 元）、福城酒家（约 86 元）或古城边小馆，饭后返程</li>
     </ul>
     <p class="ans-note">如果第一天没去成海龟湾，第二天上午换成 8:30 开园即入，再去平海古城时间会紧，二选一。</p>
-    <h2>两天一夜花多少：三档预算</h2>
+    </section>
+    <section class="art-sec" id="s4">
+      <h2 class="art-h"><span class="n">04</span>两天一夜花多少：三档预算</h2>
     <p>按 2 人同行、住 1 晚、不含往返大交通（高端档按 4–8 人分摊）：</p>
     <ul class="ans-ul">
       <li><strong>经济档 · 公寓 + 市场加工</strong>：公寓 124–160 元/晚，市场加工 2 正餐人均 120–180 元，海龟湾 30 元，<strong>人均 300–420 元</strong></li>
@@ -117,7 +208,9 @@
       <li><strong>高端档 · 五星/别墅 + 包船</strong>：檀悦系或日出东山海 500–900 元/晚，或整栋别墅 1500–3000 元，餐饮人均 100–200 元/餐，包船 550–720 元/艘，<strong>人均 1200–1800 元</strong></li>
     </ul>
     <p class="ans-note">逐项明细见<a href="/xingcheng#budget">行程页三档预算</a>。价格为 2026-12-30 平台价；五一、国庆、春节会明显上浮，订前看平台当日价。</p>
-    <h2>住哪家：携程 2026-12-30 起价</h2>
+    </section>
+    <section class="art-sec" id="s5">
+      <h2 class="art-h"><span class="n">05</span>住哪家：携程 2026-12-30 起价</h2>
     <ul class="ans-ul">
       <li><strong>四星</strong>：惠州惠东双月湾半岛酒店 4.7 分 · 1556 条 · <strong>399 元起</strong>（南门海）</li>
       <li><strong>公寓</strong>：海狸海景度假公寓（万科店）4.7 分 · 1395 条 · <strong>124 元起</strong>；夏都海景度假公寓 4.7 分 · <strong>139 元起</strong></li>
@@ -125,14 +218,18 @@
       <li><strong>经济</strong>：云海酒店 4.1 分 · <strong>115 元起</strong>；双月湾度假村 4.1 分 · <strong>138 元起</strong></li>
     </ul>
     <p class="ans-note">起价是最低房型价格，周末与节假日上浮。住港口镇晚上看烟花方便，住平海古城周边更安静。分类逻辑见<a href="/zhinan/zhusu">住哪里</a>。</p>
-    <h2>怎么到、车停哪</h2>
+    </section>
+    <section class="art-sec" id="s6">
+      <h2 class="art-h"><span class="n">06</span>怎么到、车停哪</h2>
     <ul class="ans-ul">
       <li><strong>自驾</strong>：深圳约 <strong>2 小时</strong>、广州约 <strong>2.5–3 小时</strong>车程；节假日进港口的路容易堵，早出发</li>
       <li><strong>高铁</strong>：到惠东站再打车约 <strong>40 分钟</strong>；惠东汽车站至港口专线约 <strong>21 元/人</strong></li>
       <li><strong>停车</strong>：节假日 X213 港口段、海龟湾与港口圩镇核心区<strong>日间禁停</strong>，停双月湾或大星山集散中心换乘接驳专线；海龟湾停车场蓝牌车 <strong>10 元/次</strong>（C 级）</li>
     </ul>
     <p class="ans-note">接驳专线 5 元、15 分钟一班、8:00–20:00，65 周岁以上与 1.2 米以下免票，惠东顺心游小程序购票。详细管控见<a href="/zhinan/jiaotong-guankong">停车与接驳</a>。</p>
-    <h2>什么时候去更舒服</h2>
+    </section>
+    <section class="art-sec" id="s7">
+      <h2 class="art-h"><span class="n">07</span>什么时候去更舒服</h2>
     <ul class="ans-ul">
       <li><strong>12 月–次年 3 月</strong>：淡季，房价低、人少，海水凉不宜下水，适合看日出、走栈道、看海龟</li>
       <li><strong>5–10 月</strong>：旺季，海龟湾 17:30 停止入园；栈道夏季无遮阴，10:00–15:00 暴晒</li>
@@ -140,11 +237,20 @@
       <li><strong>春节、国庆</strong>：2026 春节 9 天半岛累计入住约 37.48 万人次、海龟湾约 7.8 万人次，房间要早订</li>
     </ul>
     <p class="ans-note">客流与入住数据来自惠东县文广旅体局 2026-03-03 通报。</p>
+    </section>
 
-    <div class="tags"><span class="tag">#两天一夜</span><span class="tag">#路线</span><span class="tag">#行程</span></div>
-    <div class="related"><b>深入阅读</b>
+    <div class="ak-tags"><span class="tag">#两天一夜</span><span class="tag">#路线</span><span class="tag">#行程</span></div>
+    <section class="ak-rel">
+      <p class="ak-rel-h">接着看</p>
+      <div class="ak-rel-g">
 
-    </div>
+      </div>
+    </section>
+    <nav class="ak-pn" aria-label="上下篇">
+      <a class="pv" href="/zhinan/yanhua"><small>上一篇</small><b>烟花还能不能放：现行 2024 年通告与 12 月征求意见稿</b></a>
+      <a class="nx" href="/zhinan/qinzi"><small>下一篇</small><b>带娃去双月湾：海龟湾看海龟、东侧沙滩玩沙，几点去怎么走</b></a>
+    </nav>
+    </article>
   </div>
 </main>
 <footer class="site-foot">
@@ -159,6 +265,22 @@
   </div>
   <div class="wrap foot-bar"><span>© 2026 双月湾攻略 · 旅居者整理，非官方，不代收费用</span><span>纠错：<a href="/tougao">投稿页</a></span></div>
 </footer>
+
+<div class="ak-prog" id="akProg" aria-hidden="true"></div>
+<script>(function(){
+  var bar=document.getElementById('akProg');
+  var links=[].slice.call(document.querySelectorAll('.ak-toc a'));
+  var secs=links.map(function(a){var id=a.getAttribute('href').slice(1);return document.getElementById(id);});
+  function onScroll(){
+    if(bar){var h=document.documentElement.scrollHeight-window.innerHeight;var y=window.scrollY||window.pageYOffset||0;bar.style.width=(h>0?Math.min(100,Math.max(0,y/h*100)):0)+'%';}
+    var cur=-1,i;
+    for(i=0;i<secs.length;i++){ if(secs[i]&&secs[i].getBoundingClientRect().top<150) cur=i; }
+    for(i=0;i<links.length;i++){ links[i].classList.toggle('on', i===cur); }
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  onScroll();
+})();</script>
 
 </body>
 </html>

@@ -23,34 +23,101 @@
 <!--syw:head:end-->
 <script src="../assets/appearance.js?v=755f8c0f"></script>
 <style>
-.g-hero{background:var(--hero-bg,linear-gradient(160deg,var(--sea-900) 0%,var(--sea-700) 62%,var(--sea-600) 100%));color:#fff;padding:52px 0 96px}
-.g-hero .kicker{font-size:12px;letter-spacing:.12em;color:#bfe0ea;margin-bottom:12px}
-.g-hero h1{font-size:30px;line-height:1.36;font-weight:600;margin:0;max-width:26em}
-.g-main{background:var(--sand);padding:0 0 64px}
-.g-body{max-width:760px;margin:0 auto;padding:0 24px}
-.g-crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
-.g-crumb a{color:var(--sea-700);border-bottom:1px solid var(--line)}
-.answer{background:var(--paper);border-left:4px solid var(--accent);border-radius:14px;padding:28px 30px;margin:28px 0 20px;box-shadow:var(--shadow);font-size:16.5px;line-height:1.95;color:var(--ink)}
-.answer p{margin:0 0 14px}
-.answer p:last-child{margin-bottom:0}
-.answer .ans-h{font-size:14px;font-weight:600;color:var(--sea-800);letter-spacing:.04em;margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-.answer .ans-h:first-child{margin-top:0}
-.answer .ans-ul{list-style:none;margin:0 0 14px;padding:0}
-.answer .ans-ul li{position:relative;padding-left:18px;margin:0 0 9px}
-.answer .ans-ul li:last-child{margin-bottom:0}
-.answer .ans-ul li::before{content:"";position:absolute;left:2px;top:.78em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.75}
-.answer strong{color:var(--sea-900);font-weight:700}
-.answer .ans-note{font-size:13.5px;line-height:1.85;color:var(--muted);background:var(--sand);border-radius:9px;padding:11px 14px;margin:18px 0 0}
-.meta-block{background:var(--sand-deep);border-radius:10px;padding:14px 18px;font-size:13px;color:var(--muted);margin:0 0 26px}
-.meta-block b{color:var(--sea-800)}
-.detail-p{font-size:15px;line-height:1.9;color:var(--ink);margin:0 0 14px}
-.meta-block a{color:var(--sea-700);border-bottom:1px solid var(--line)}
-.disclaimer{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:14px;margin-top:18px}
-.related{background:var(--sand-deep);border-radius:14px;padding:20px 24px;margin:30px 0 0}
-.related b{color:var(--sea-900);display:block;margin-bottom:8px}
-.related a{display:block;color:var(--sea-700);padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
-h2{font-size:19px;color:var(--sea-900);margin:30px 0 12px}
-@media(max-width:620px){.g-body{padding:0 16px}.g-hero{padding:40px 0 82px}.g-hero h1{font-size:25px}.answer{padding:22px 18px;font-size:16px;margin:22px 0 16px}.related{padding:18px}}
+/* ── 内页共享版式 artkit ── */
+.ak-prog{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),#e9b27a);z-index:80;transition:width .08s linear}
+.ak-hero{background:var(--hero-bg,linear-gradient(160deg,#2a160f 0%,#5b2f1e 100%));color:#fff;padding:30px 0 30px;position:relative}
+.ak-hero .ak-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.ak-crumb{font-size:12.5px;color:rgba(255,236,214,.74);margin:0 0 16px}
+.ak-crumb a{color:inherit;border-bottom:1px solid rgba(255,255,255,.3)}
+.ak-kicker{font-size:11.5px;letter-spacing:.2em;color:#ffd9b0;margin:0 0 10px;text-transform:uppercase;font-weight:600}
+.ak-hero h1{font-family:"Songti SC","Noto Serif SC","Source Han Serif SC","STZhongsong",Georgia,serif;font-size:clamp(26px,3.4vw,38px);line-height:1.32;font-weight:700;margin:0 0 14px;max-width:30em;letter-spacing:.01em;text-shadow:0 1px 14px rgba(0,0,0,.35)}
+.ak-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0;font-size:12.5px;color:#f6e6d4}
+.ak-meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px 11px;line-height:1.6}
+.ak-main{background:var(--sand);padding:26px 0 72px}
+.ak-grid{display:grid;grid-template-columns:224px minmax(0,1fr);gap:46px;align-items:start;max-width:1120px;margin:0 auto;padding:0 24px}
+.ak-aside{position:sticky;top:92px}
+.ak-toc-h{font-size:11.5px;letter-spacing:.16em;color:var(--muted);margin:0 0 10px;font-weight:700}
+.ak-toc{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.ak-toc li{margin:0}
+.ak-toc a{display:block;padding:7px 0 7px 14px;font-size:13.5px;line-height:1.5;color:var(--muted);border-left:2px solid transparent;margin-left:-1px;transition:.15s}
+.ak-toc a .n{font:700 11px ui-monospace,Menlo,Consolas,monospace;margin-right:6px;color:var(--accent);opacity:.85}
+.ak-toc a:hover{color:var(--sea-900)}
+.ak-toc a.on{color:var(--sea-900);border-left-color:var(--accent);font-weight:600}
+.ak-aside-tip{margin:18px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:12px;line-height:1.75;color:var(--muted)}
+.ak-aside-tip a{color:var(--sea-700);border-bottom:1px solid var(--line)}
+.ak-article{min-width:0;max-width:760px}
+.ak-article p{font-size:16px;line-height:1.95;margin:12px 0;color:var(--ink)}
+.ak-lead{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:20px 26px 20px;margin:4px 0 26px;box-shadow:var(--shadow);font-size:16.5px;line-height:1.85;color:var(--ink)}
+.ak-lead::before{content:"摘要";display:block;font-size:11px;letter-spacing:.2em;color:var(--accent);font-weight:700;margin-bottom:8px}
+.art-sec{scroll-margin-top:88px}
+.art-h{display:flex;align-items:baseline;gap:12px;font-family:"Songti SC","Noto Serif SC","Source Han Serif SC","STZhongsong",Georgia,serif;font-size:23px;line-height:1.4;font-weight:700;color:var(--sea-900);margin:40px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line);letter-spacing:.01em}
+.art-h .n{flex:0 0 auto;font:700 12px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--accent);letter-spacing:.06em}
+.ak-article h3.ans-h{font-size:16.5px;font-weight:700;color:var(--sea-900);margin:26px 0 10px;padding-left:11px;border-left:3px solid var(--accent);line-height:1.5}
+.ak-article ul.ans-ul{list-style:none;margin:12px 0 16px;padding:0}
+.ak-article ul.ans-ul li{position:relative;padding-left:20px;margin:9px 0;font-size:16px;line-height:1.9;color:var(--ink)}
+.ak-article ul.ans-ul li::before{content:"";position:absolute;left:2px;top:.82em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.75}
+.ak-article p.ans-note,.ak-answer p.ans-note{font-size:13.5px;line-height:1.8;color:var(--muted);background:var(--sand-deep);border-left:3px solid var(--line);border-radius:10px;padding:12px 16px;margin:16px 0 0}
+.ak-article strong,.ak-answer strong{color:var(--sea-900);font-weight:700}
+.ak-article a:not(.rel-card):not(.qa){color:var(--sea-700);border-bottom:1px solid var(--line)}
+.ak-tocm{display:none}
+.ak-faq{display:grid;gap:12px;margin:14px 0 0}
+.qa{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:18px 22px}
+.qa h3{display:flex;gap:11px;font-size:16.5px;color:var(--sea-900);margin:0 0 8px;line-height:1.5;border:0;padding:0}
+.qa h3::before{content:"Q";flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font:700 12px/22px system-ui,sans-serif;text-align:center;margin-top:2px}
+.qa p{margin:0;font-size:15px;line-height:1.85}
+.ak-tags{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.ak-tags .tag{font-size:12px;color:var(--muted);background:var(--sand-deep);border-radius:999px;padding:4px 11px}
+.ak-rel{margin:36px 0 0}
+.ak-rel-h{font-size:11.5px;letter-spacing:.18em;color:var(--muted);font-weight:700;margin:0 0 12px}
+.ak-rel-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}
+.rel-card{display:block;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:15px 18px;transition:.15s}
+.rel-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.rel-card span{display:block;font-size:11px;letter-spacing:.16em;color:var(--accent);font-weight:700;margin-bottom:6px}
+.rel-card b{font-size:15px;font-weight:600;color:var(--sea-900);line-height:1.55}
+.ak-pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px 0 0}
+.ak-pn a{background:var(--sand-deep);border-radius:13px;padding:14px 18px;transition:.15s}
+.ak-pn a:hover{background:var(--paper);box-shadow:var(--shadow)}
+.ak-pn small{display:block;font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:5px;font-weight:700}
+.ak-pn b{font-size:14.5px;color:var(--sea-900);font-weight:600;line-height:1.55}
+.ak-pn a.nx{text-align:right}
+/* 问答页 */
+.ak-answer{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:15px;padding:24px 30px;margin:4px 0 16px;box-shadow:var(--shadow);font-size:16.5px;line-height:1.95;color:var(--ink)}
+.ak-answer p{margin:0 0 13px;font-size:16.5px;line-height:1.95}
+.ak-answer p:last-child{margin-bottom:0}
+.ak-answer h3.ans-h{font-size:14px;font-weight:700;color:var(--sea-800);letter-spacing:.04em;margin:22px 0 10px;padding:0 0 6px;border-left:0;border-bottom:1px solid var(--line)}
+.ak-answer h3.ans-h:first-child{margin-top:0}
+.ak-answer ul.ans-ul{list-style:none;margin:0 0 14px;padding:0}
+.ak-answer ul.ans-ul li{position:relative;padding-left:18px;margin:0 0 9px;font-size:16px;line-height:1.9}
+.ak-answer ul.ans-ul li::before{content:"";position:absolute;left:2px;top:.8em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.75}
+.ak-src{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 22px}
+.ak-src dt{font-weight:700;color:var(--sea-800);white-space:nowrap}
+.ak-src dd{margin:0;line-height:1.7}
+.ak-src a{color:var(--sea-700);border-bottom:1px solid var(--line)}
+.ak-detail{font-size:15.5px;line-height:1.9;color:var(--ink);margin:0 0 14px}
+@media(max-width:960px){
+  .ak-grid{grid-template-columns:1fr;gap:0;padding:0 18px}
+  .ak-aside{display:none}
+  .ak-tocm{display:block;margin:16px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:0 16px}
+  .ak-tocm summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--sea-900);padding:12px 0;list-style:none}
+  .ak-tocm summary::-webkit-details-marker{display:none}
+  .ak-tocm summary::after{content:"＋";float:right;color:var(--accent);font-weight:700}
+  .ak-tocm[open] summary::after{content:"－"}
+  .ak-tocm ol{list-style:none;margin:0;padding:0 0 8px;border-top:1px dashed var(--line)}
+  .ak-tocm li a{display:block;padding:9px 0;font-size:14.5px;color:var(--ink);border-bottom:1px dashed var(--line)}
+  .ak-tocm li:last-child a{border-bottom:0}
+  .ak-tocm li a .n{font:700 11px ui-monospace,Menlo,Consolas,monospace;color:var(--accent);margin-right:7px}
+  .ak-article{max-width:none}
+  .ak-hero{padding:24px 0 24px}
+  .ak-hero .ak-wrap{padding:0 18px}
+  .ak-answer{padding:20px 18px;margin:18px 0 14px}
+  .ak-pn{grid-template-columns:1fr}
+  .ak-pn a.nx{text-align:left}
+}
+@media(max-width:620px){
+  .art-h{font-size:20px;margin-top:32px}
+  .ak-lead{padding:18px 18px;font-size:15.5px}
+  .ak-article p,.ak-article ul.ans-ul li,.ak-answer p,.ak-answer ul.ans-ul li{font-size:15.5px}
+}
 </style>
 </head>
 <body>
@@ -65,17 +132,33 @@ h2{font-size:19px;color:var(--sea-900);margin:30px 0 12px}
     <script>(function(){var t=document.getElementById("navToggle"),n=document.getElementById("nav");if(!t||!n)return;function set(o){n.classList.toggle("open",o);t.setAttribute("aria-expanded",o?"true":"false");}t.addEventListener("click",function(e){e.stopPropagation();set(!n.classList.contains("open"));});n.addEventListener("click",function(e){if(e.target.tagName==="A")set(false);});document.addEventListener("click",function(e){if(n.classList.contains("open")&&!n.contains(e.target)&&!t.contains(e.target))set(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false);});window.addEventListener("resize",function(){if(window.innerWidth>820)set(false);});})();</script>
   </div>
 </header>
-<section class="g-hero">
-  <div class="wrap">
-    <p class="kicker">常见问题 · 一句话答案</p>
+<section class="ak-hero">
+  <div class="ak-wrap">
+    <p class="ak-crumb"><a href="/">首页</a> / <a href="/wenda">问答</a> / <span aria-current="page">双月湾吃海鲜去哪里买、加工费一般多少</span></p>
+    <p class="ak-kicker">问答</p>
     <h1>双月湾吃海鲜去哪里买、加工费一般多少</h1>
+    <p class="ak-meta"><span>核查 2026-12-30</span><span>价格与规则以官方当日为准</span></p>
   </div>
-<svg class="motif" viewBox="0 0 680 110" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="mo-wave mo-w1" d="M0 82 C56 70 96 94 152 82 C208 70 248 94 304 82 C360 70 400 94 456 82 C512 70 552 94 608 82 C640 76 660 84 680 82 L680 110 L0 110 Z" fill="currentColor" opacity=".14"/><path class="mo-wave mo-w2" d="M0 94 C64 84 104 104 168 94 C232 84 272 104 336 94 C400 84 440 104 504 94 C568 84 608 104 672 94 L680 96 L680 110 L0 110 Z" fill="currentColor" opacity=".18"/><path class="mo-wave mo-w3" d="M0 68 C60 58 100 78 160 68 C220 58 260 78 320 68 C380 58 420 78 480 68 C540 58 580 78 640 68 C660 64 670 66 680 68" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".42"/></svg>
 </section>
-<main class="g-main">
-  <div class="g-body">
-    <div class="g-crumb"><a href="/">首页</a> / <a href="/wenda">问答</a> / <span aria-current="page">双月湾吃海鲜去哪里买、加工费一般多少</span></div>
-    <div class="answer">
+<main class="ak-main">
+  <div class="ak-grid">
+    <aside class="ak-aside">
+      <p class="ak-toc-h">本页目录</p>
+      <ol class="ak-toc">
+      <li><a href="#ans"><span class="n">01</span>答案</a></li>
+      <li><a href="#more-q"><span class="n">02</span>其他常见问题</a></li>
+      </ol>
+      <p class="ak-aside-tip">所有问答 → <a href="/wenda">问答列表</a><br>纠正这一条 → <a href="/tougao">投稿页</a></p>
+    </aside>
+    <article class="ak-article">
+    <details class="ak-tocm"><summary>本页目录</summary>
+    <ol>
+      <li><a href="#ans"><span class="n">01</span>答案</a></li>
+      <li><a href="#more-q"><span class="n">02</span>其他常见问题</a></li>
+    </ol>
+  </details>
+    <section class="art-sec" id="ans">
+    <div class="ak-answer">
       <p>双月湾吃海鲜最常见的走法是到<strong>港口市场</strong>自购鲜活海产，再找周边大排档或加工店代加工。</p>
       <h3 class="ans-h">价格口径</h3>
       <ul class="ans-ul">
@@ -97,20 +180,21 @@ h2{font-size:19px;color:var(--sea-900);margin:30px 0 12px}
       </ul>
       <p class="ans-note">详版见[[/zhinan/chishenme|双月湾吃什么]]。</p>
     </div>
-    <div class="meta-block">
-      <div><b>信源：</b>惠东县人民政府（2025-06-13 非遗展示厅报道；非遗食品推介）；惠东文旅体 2026 年“五一”推介；惠东县文旅高质量发展大会（2026-11-05）；游客攻略与平台帖（C 级，2026-12-30）</div>
-      <div><b>核查日期：</b>2026-12-30　·　时效信息以官方当日口径为准</div>
-    </div>
-
-    <h2>其他常见问题</h2>
-    <div class="related">
-      <a href="/wenda/guanjingtai">双月湾观景台现在开放吗，还能开车上去吗 →</a>
-      <a href="/wenda/haiguiwan-piao">海龟湾门票多少，怎么买 →</a>
-      <a href="/wenda/tingche">车停哪儿？X213 港口段禁停怎么算 →</a>
-      <a href="/wenda/yanhua">双月湾能不能放烟花 →</a>
-      <a href="/wenda/jieri-jiage">节假日住一晚贵多少 →</a>
-
-    </div>
+    <dl class="ak-src">
+      <dt>信源</dt><dd>惠东县人民政府（2025-06-13 非遗展示厅报道；非遗食品推介）；惠东文旅体 2026 年“五一”推介；惠东县文旅高质量发展大会（2026-11-05）；游客攻略与平台帖（C 级，2026-12-30）</dd>
+      <dt>核查</dt><dd>2026-12-30　时效信息以官方当日口径为准</dd>
+    </dl>
+    </section>
+    <section class="ak-rel" id="more-q">
+      <p class="ak-rel-h">其他常见问题</p>
+      <div class="ak-rel-g">
+        <a class="rel-card" href="/wenda/guanjingtai"><span>问答</span><b>双月湾观景台现在开放吗，还能开车上去吗</b></a>
+        <a class="rel-card" href="/wenda/haiguiwan-piao"><span>问答</span><b>海龟湾门票多少，怎么买</b></a>
+        <a class="rel-card" href="/wenda/tingche"><span>问答</span><b>车停哪儿？X213 港口段禁停怎么算</b></a>
+        <a class="rel-card" href="/wenda/yanhua"><span>问答</span><b>双月湾能不能放烟花</b></a>
+      </div>
+    </section>
+    </article>
   </div>
 </main>
 <footer class="site-foot">
@@ -125,6 +209,22 @@ h2{font-size:19px;color:var(--sea-900);margin:30px 0 12px}
   </div>
   <div class="wrap foot-bar"><span>© 2026 双月湾攻略 · 旅居者整理，非官方，不代收费用</span><span>纠错：<a href="/tougao">投稿页</a></span></div>
 </footer>
+
+<div class="ak-prog" id="akProg" aria-hidden="true"></div>
+<script>(function(){
+  var bar=document.getElementById('akProg');
+  var links=[].slice.call(document.querySelectorAll('.ak-toc a'));
+  var secs=links.map(function(a){var id=a.getAttribute('href').slice(1);return document.getElementById(id);});
+  function onScroll(){
+    if(bar){var h=document.documentElement.scrollHeight-window.innerHeight;var y=window.scrollY||window.pageYOffset||0;bar.style.width=(h>0?Math.min(100,Math.max(0,y/h*100)):0)+'%';}
+    var cur=-1,i;
+    for(i=0;i<secs.length;i++){ if(secs[i]&&secs[i].getBoundingClientRect().top<150) cur=i; }
+    for(i=0;i<links.length;i++){ links[i].classList.toggle('on', i===cur); }
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  onScroll();
+})();</script>
 
 </body>
 </html>

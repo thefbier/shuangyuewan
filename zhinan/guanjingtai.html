@@ -22,40 +22,101 @@
 <!--syw:head:end-->
 <script src="../assets/appearance.js?v=755f8c0f"></script>
 <style>
-.g-hero{background:var(--hero-bg,linear-gradient(160deg,var(--sea-900) 0%,var(--sea-700) 62%,var(--sea-600) 100%));color:#fff;padding:52px 0 96px}
-.g-hero .kicker{font-size:12px;letter-spacing:.12em;color:#bfe0ea;margin-bottom:12px}
-.g-hero h1{font-size:30px;line-height:1.36;font-weight:600;margin:0 0 12px;max-width:26em}
-.g-hero .meta{font-size:13px;color:#cfe6ee}
-.g-main{background:var(--sand);padding:0 0 64px}
-.g-body{max-width:760px;margin:0 auto;padding:0 24px}
-.g-crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
-.g-crumb a{color:var(--sea-700);border-bottom:1px solid var(--line)}
-.g-context{font-size:13px;color:var(--muted);line-height:1.8;margin:10px 0 0}
-.g-context a{color:var(--sea-700);border-bottom:1px solid var(--line)}
-.lead{background:var(--paper);border-left:4px solid var(--accent);border-radius:12px;padding:20px 24px;margin:26px 0;box-shadow:var(--shadow);font-size:16px;line-height:1.85}
-.g-body h2{font-size:21px;color:var(--sea-900);margin:40px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-.g-body h3.ans-h{font-size:15px;font-weight:600;color:var(--sea-800);letter-spacing:.03em;margin:24px 0 10px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
-.g-body p{color:var(--ink);font-size:15.5px;line-height:1.95;margin:12px 0}
-.g-body ul.ans-ul{list-style:none;margin:12px 0 16px;padding:0}
-.g-body ul.ans-ul li{position:relative;padding-left:20px;margin:8px 0;color:var(--ink);font-size:15.5px;line-height:1.9}
-.g-body ul.ans-ul li::before{content:"";position:absolute;left:2px;top:.78em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.8}
-.g-body p.ans-note{font-size:13.5px;line-height:1.85;color:var(--muted);background:var(--sand-deep);border-left:3px solid var(--line);border-radius:9px;padding:11px 15px;margin:16px 0 0}
-.g-body strong{color:var(--sea-900);font-weight:700}
-@media(max-width:620px){
-  .g-hero{padding:40px 0 80px}
-  .g-hero h1{font-size:25px}
-  .g-body{padding:0 18px}
-  .g-body h2{font-size:19px;margin-top:34px}
-  .lead{padding:18px 18px;font-size:15.5px}
+/* ── 内页共享版式 artkit ── */
+.ak-prog{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),#e9b27a);z-index:80;transition:width .08s linear}
+.ak-hero{background:var(--hero-bg,linear-gradient(160deg,#2a160f 0%,#5b2f1e 100%));color:#fff;padding:30px 0 30px;position:relative}
+.ak-hero .ak-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.ak-crumb{font-size:12.5px;color:rgba(255,236,214,.74);margin:0 0 16px}
+.ak-crumb a{color:inherit;border-bottom:1px solid rgba(255,255,255,.3)}
+.ak-kicker{font-size:11.5px;letter-spacing:.2em;color:#ffd9b0;margin:0 0 10px;text-transform:uppercase;font-weight:600}
+.ak-hero h1{font-family:"Songti SC","Noto Serif SC","Source Han Serif SC","STZhongsong",Georgia,serif;font-size:clamp(26px,3.4vw,38px);line-height:1.32;font-weight:700;margin:0 0 14px;max-width:30em;letter-spacing:.01em;text-shadow:0 1px 14px rgba(0,0,0,.35)}
+.ak-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0;font-size:12.5px;color:#f6e6d4}
+.ak-meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px 11px;line-height:1.6}
+.ak-main{background:var(--sand);padding:26px 0 72px}
+.ak-grid{display:grid;grid-template-columns:224px minmax(0,1fr);gap:46px;align-items:start;max-width:1120px;margin:0 auto;padding:0 24px}
+.ak-aside{position:sticky;top:92px}
+.ak-toc-h{font-size:11.5px;letter-spacing:.16em;color:var(--muted);margin:0 0 10px;font-weight:700}
+.ak-toc{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.ak-toc li{margin:0}
+.ak-toc a{display:block;padding:7px 0 7px 14px;font-size:13.5px;line-height:1.5;color:var(--muted);border-left:2px solid transparent;margin-left:-1px;transition:.15s}
+.ak-toc a .n{font:700 11px ui-monospace,Menlo,Consolas,monospace;margin-right:6px;color:var(--accent);opacity:.85}
+.ak-toc a:hover{color:var(--sea-900)}
+.ak-toc a.on{color:var(--sea-900);border-left-color:var(--accent);font-weight:600}
+.ak-aside-tip{margin:18px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:12px;line-height:1.75;color:var(--muted)}
+.ak-aside-tip a{color:var(--sea-700);border-bottom:1px solid var(--line)}
+.ak-article{min-width:0;max-width:760px}
+.ak-article p{font-size:16px;line-height:1.95;margin:12px 0;color:var(--ink)}
+.ak-lead{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:20px 26px 20px;margin:4px 0 26px;box-shadow:var(--shadow);font-size:16.5px;line-height:1.85;color:var(--ink)}
+.ak-lead::before{content:"摘要";display:block;font-size:11px;letter-spacing:.2em;color:var(--accent);font-weight:700;margin-bottom:8px}
+.art-sec{scroll-margin-top:88px}
+.art-h{display:flex;align-items:baseline;gap:12px;font-family:"Songti SC","Noto Serif SC","Source Han Serif SC","STZhongsong",Georgia,serif;font-size:23px;line-height:1.4;font-weight:700;color:var(--sea-900);margin:40px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line);letter-spacing:.01em}
+.art-h .n{flex:0 0 auto;font:700 12px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--accent);letter-spacing:.06em}
+.ak-article h3.ans-h{font-size:16.5px;font-weight:700;color:var(--sea-900);margin:26px 0 10px;padding-left:11px;border-left:3px solid var(--accent);line-height:1.5}
+.ak-article ul.ans-ul{list-style:none;margin:12px 0 16px;padding:0}
+.ak-article ul.ans-ul li{position:relative;padding-left:20px;margin:9px 0;font-size:16px;line-height:1.9;color:var(--ink)}
+.ak-article ul.ans-ul li::before{content:"";position:absolute;left:2px;top:.82em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.75}
+.ak-article p.ans-note,.ak-answer p.ans-note{font-size:13.5px;line-height:1.8;color:var(--muted);background:var(--sand-deep);border-left:3px solid var(--line);border-radius:10px;padding:12px 16px;margin:16px 0 0}
+.ak-article strong,.ak-answer strong{color:var(--sea-900);font-weight:700}
+.ak-article a:not(.rel-card):not(.qa){color:var(--sea-700);border-bottom:1px solid var(--line)}
+.ak-tocm{display:none}
+.ak-faq{display:grid;gap:12px;margin:14px 0 0}
+.qa{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:18px 22px}
+.qa h3{display:flex;gap:11px;font-size:16.5px;color:var(--sea-900);margin:0 0 8px;line-height:1.5;border:0;padding:0}
+.qa h3::before{content:"Q";flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font:700 12px/22px system-ui,sans-serif;text-align:center;margin-top:2px}
+.qa p{margin:0;font-size:15px;line-height:1.85}
+.ak-tags{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.ak-tags .tag{font-size:12px;color:var(--muted);background:var(--sand-deep);border-radius:999px;padding:4px 11px}
+.ak-rel{margin:36px 0 0}
+.ak-rel-h{font-size:11.5px;letter-spacing:.18em;color:var(--muted);font-weight:700;margin:0 0 12px}
+.ak-rel-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}
+.rel-card{display:block;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:15px 18px;transition:.15s}
+.rel-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.rel-card span{display:block;font-size:11px;letter-spacing:.16em;color:var(--accent);font-weight:700;margin-bottom:6px}
+.rel-card b{font-size:15px;font-weight:600;color:var(--sea-900);line-height:1.55}
+.ak-pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px 0 0}
+.ak-pn a{background:var(--sand-deep);border-radius:13px;padding:14px 18px;transition:.15s}
+.ak-pn a:hover{background:var(--paper);box-shadow:var(--shadow)}
+.ak-pn small{display:block;font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:5px;font-weight:700}
+.ak-pn b{font-size:14.5px;color:var(--sea-900);font-weight:600;line-height:1.55}
+.ak-pn a.nx{text-align:right}
+/* 问答页 */
+.ak-answer{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:15px;padding:24px 30px;margin:4px 0 16px;box-shadow:var(--shadow);font-size:16.5px;line-height:1.95;color:var(--ink)}
+.ak-answer p{margin:0 0 13px;font-size:16.5px;line-height:1.95}
+.ak-answer p:last-child{margin-bottom:0}
+.ak-answer h3.ans-h{font-size:14px;font-weight:700;color:var(--sea-800);letter-spacing:.04em;margin:22px 0 10px;padding:0 0 6px;border-left:0;border-bottom:1px solid var(--line)}
+.ak-answer h3.ans-h:first-child{margin-top:0}
+.ak-answer ul.ans-ul{list-style:none;margin:0 0 14px;padding:0}
+.ak-answer ul.ans-ul li{position:relative;padding-left:18px;margin:0 0 9px;font-size:16px;line-height:1.9}
+.ak-answer ul.ans-ul li::before{content:"";position:absolute;left:2px;top:.8em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.75}
+.ak-src{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 22px}
+.ak-src dt{font-weight:700;color:var(--sea-800);white-space:nowrap}
+.ak-src dd{margin:0;line-height:1.7}
+.ak-src a{color:var(--sea-700);border-bottom:1px solid var(--line)}
+.ak-detail{font-size:15.5px;line-height:1.9;color:var(--ink);margin:0 0 14px}
+@media(max-width:960px){
+  .ak-grid{grid-template-columns:1fr;gap:0;padding:0 18px}
+  .ak-aside{display:none}
+  .ak-tocm{display:block;margin:16px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:0 16px}
+  .ak-tocm summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--sea-900);padding:12px 0;list-style:none}
+  .ak-tocm summary::-webkit-details-marker{display:none}
+  .ak-tocm summary::after{content:"＋";float:right;color:var(--accent);font-weight:700}
+  .ak-tocm[open] summary::after{content:"－"}
+  .ak-tocm ol{list-style:none;margin:0;padding:0 0 8px;border-top:1px dashed var(--line)}
+  .ak-tocm li a{display:block;padding:9px 0;font-size:14.5px;color:var(--ink);border-bottom:1px dashed var(--line)}
+  .ak-tocm li:last-child a{border-bottom:0}
+  .ak-tocm li a .n{font:700 11px ui-monospace,Menlo,Consolas,monospace;color:var(--accent);margin-right:7px}
+  .ak-article{max-width:none}
+  .ak-hero{padding:24px 0 24px}
+  .ak-hero .ak-wrap{padding:0 18px}
+  .ak-answer{padding:20px 18px;margin:18px 0 14px}
+  .ak-pn{grid-template-columns:1fr}
+  .ak-pn a.nx{text-align:left}
 }
-.qa{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:14px 0}
-.qa h3{font-size:16.5px;color:var(--sea-900);margin:0 0 8px;line-height:1.5}
-.qa p{margin:0;font-size:15px}
-.tags{margin:18px 0}
-.disclaimer{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:14px;margin-top:26px}
-.related{background:var(--sand-deep);border-radius:14px;padding:20px 24px;margin:30px 0 0}
-.related b{color:var(--sea-900);display:block;margin-bottom:8px}
-.related a{display:block;color:var(--sea-700);padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
+@media(max-width:620px){
+  .art-h{font-size:20px;margin-top:32px}
+  .ak-lead{padding:18px 18px;font-size:15.5px}
+  .ak-article p,.ak-article ul.ans-ul li,.ak-answer p,.ak-answer ul.ans-ul li{font-size:15.5px}
+}
 </style>
 </head>
 <body>
@@ -70,20 +131,42 @@
     <script>(function(){var t=document.getElementById("navToggle"),n=document.getElementById("nav");if(!t||!n)return;function set(o){n.classList.toggle("open",o);t.setAttribute("aria-expanded",o?"true":"false");}t.addEventListener("click",function(e){e.stopPropagation();set(!n.classList.contains("open"));});n.addEventListener("click",function(e){if(e.target.tagName==="A")set(false);});document.addEventListener("click",function(e){if(n.classList.contains("open")&&!n.contains(e.target)&&!t.contains(e.target))set(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false);});window.addEventListener("resize",function(){if(window.innerWidth>820)set(false);});})();</script>
   </div>
 </header>
-<section class="g-hero">
-  <div class="wrap">
-    <p class="kicker">玩法 · 玩</p>
+<section class="ak-hero">
+  <div class="ak-wrap">
+    <p class="ak-crumb"><a href="/">首页</a> / <a href="/wanfa">玩法</a> / <span aria-current="page">双月湾观景台封闭到 2027 年底</span></p>
+    <p class="ak-kicker">玩法 · 观景台</p>
     <h1>双月湾观景台封闭到 2027 年底：双湾成因、替代机位与现场管控</h1>
-    <p class="meta">更新 2026-12-14 · 旅居者整理，以官方当日口径为准</p>
+    <p class="ak-meta"><span>更新 2026-12-14</span><span>约 3 分钟读完</span><span>6 节</span></p>
   </div>
-<svg class="motif" viewBox="0 0 680 110" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><g class="mo-bars"><rect class="mo-bar b1" x="203" y="52" width="18" height="40" rx="2" fill="currentColor" opacity=".4"/><rect class="mo-bar b2" x="267" y="38" width="18" height="54" rx="2" fill="currentColor" opacity=".52"/><rect class="mo-bar b3" x="331" y="60" width="18" height="32" rx="2" fill="currentColor" opacity=".34"/><rect class="mo-bar b4" x="395" y="30" width="18" height="62" rx="2" fill="currentColor" opacity=".62"/><rect class="mo-bar b5" x="459" y="46" width="18" height="46" rx="2" fill="currentColor" opacity=".44"/></g><path d="M180 92 H 500" stroke="currentColor" stroke-width="1" opacity=".4"/></svg>
 </section>
-<main class="g-main">
-  <div class="g-body">
-    <div class="g-crumb"><a href="/">首页</a> / <a href="/wanfa">玩法</a> / <span aria-current="page">双月湾观景台封闭到 2027 年底</span></div>
-
-    <div class="lead">大星山双月湾观景台自 2026-08-25 起封闭围蔽施工，至 2027-12-30 暂停开放，无法登台。双月的成因、封闭期间看日出与日落的免费替代点位、X213 禁停与恢复开放后的上山方式都在这。</div>
-    <h2>结论：大星山观景台暂停开放，至 2027-12-30</h2>
+<main class="ak-main">
+  <div class="ak-grid">
+    <aside class="ak-aside">
+      <p class="ak-toc-h">本页目录</p>
+      <ol class="ak-toc">
+      <li><a href="#s1"><span class="n">01</span>结论：大星山观景台暂停开放</a></li>
+      <li><a href="#s2"><span class="n">02</span>“双月”是两个方向的海湾</a></li>
+      <li><a href="#s3"><span class="n">03</span>封闭期间</a></li>
+      <li><a href="#s4"><span class="n">04</span>在东侧沙滩看日出</a></li>
+      <li><a href="#s5"><span class="n">05</span>恢复开放后的上山方式</a></li>
+      <li><a href="#s6"><span class="n">06</span>现场管控</a></li>
+      </ol>
+      <p class="ak-aside-tip">价格与规则会变，每条都标了核查日期。<br>看到不对的地方，<a href="/tougao">去投稿页指出</a>。</p>
+    </aside>
+    <article class="ak-article">
+    <details class="ak-tocm"><summary>本页目录（6 节）</summary>
+    <ol>
+      <li><a href="#s1"><span class="n">01</span>结论：大星山观景台暂停开放</a></li>
+      <li><a href="#s2"><span class="n">02</span>“双月”是两个方向的海湾</a></li>
+      <li><a href="#s3"><span class="n">03</span>封闭期间</a></li>
+      <li><a href="#s4"><span class="n">04</span>在东侧沙滩看日出</a></li>
+      <li><a href="#s5"><span class="n">05</span>恢复开放后的上山方式</a></li>
+      <li><a href="#s6"><span class="n">06</span>现场管控</a></li>
+    </ol>
+  </details>
+    <div class="ak-lead">大星山双月湾观景台自 2026-08-25 起封闭围蔽施工，至 2027-12-30 暂停开放，无法登台。双月的成因、封闭期间看日出与日落的免费替代点位、X213 禁停与恢复开放后的上山方式都在这。</div>
+    <section class="art-sec" id="s1">
+      <h2 class="art-h"><span class="n">01</span>结论：大星山观景台暂停开放，至 2027-12-30</h2>
     <p>双月湾观景台（大星山观景平台）自 <strong>2026-08-25</strong> 起实行封闭围蔽施工，预计至 <strong>2027-12-30</strong>，施工期间暂停对外开放，无法登台。</p>
     <ul class="ans-ul">
       <li><strong>依据</strong>：惠东县港口滨海旅游度假区管委会 2026-08-11 通告，因大星山智慧山海人工智能赋能示范建设项目施工</li>
@@ -91,7 +174,9 @@
       <li><strong>报道</strong>：南方+ 2026-08-22</li>
     </ul>
     <p class="ans-note">元旦、春节等假期均在封闭期内；恢复开放时间以港口管委会通告为准。</p>
-    <h2>“双月”是两个方向的海湾，不是两张照片的拼贴</h2>
+    </section>
+    <section class="art-sec" id="s2">
+      <h2 class="art-h"><span class="n">02</span>“双月”是两个方向的海湾，不是两张照片的拼贴</h2>
     <p>双月湾位于惠东县港口滨海旅游度假区，由两个背对的半月形海湾组成：</p>
     <ul class="ans-ul">
       <li><strong>东侧</strong>面向大亚湾，水面相对平静</li>
@@ -99,7 +184,9 @@
     </ul>
     <p>站在大星山山顶的平台能同时看到两侧弧线。惠东县政府对“双月奇辉”的地理成因有专门介绍。</p>
     <p class="ans-note">观景效果高度依赖天气，能见度低的阴雨天两侧弧线会糊成一片。</p>
-    <h2>封闭期间：日出看东侧沙滩，日落去情人堤</h2>
+    </section>
+    <section class="art-sec" id="s3">
+      <h2 class="art-h"><span class="n">03</span>封闭期间：日出看东侧沙滩，日落去情人堤</h2>
     <p>观景台不可登台时，山顶“双湾同框”的全景看不到，两侧海湾只能分别在东西两岸看。</p>
     <ul class="ans-ul">
       <li><strong>看日出</strong>：东山海、虹海湾一带沙滩朝东，免费，日出顺光</li>
@@ -107,14 +194,18 @@
       <li><strong>双湾同框</strong>：要等观景台恢复开放（2027-12-30 之后，以管委会通告为准）</li>
     </ul>
     <p class="ans-note">冬季日出约 6:50–7:05，夏季约 5:38–5:50，按当地经纬度估算，以气象部门当日日出时间为准。</p>
-    <h2>在东侧沙滩看日出：时间与装备</h2>
+    </section>
+    <section class="art-sec" id="s4">
+      <h2 class="art-h"><span class="n">04</span>在东侧沙滩看日出：时间与装备</h2>
     <ul class="ans-ul">
       <li><strong>到达</strong>：提前 20–30 分钟到沙滩即可，不必再预留上山步行时间</li>
       <li><strong>带什么</strong>：防风外套、水与帽子；海边无遮挡，冬季体感比镇上低 3–5℃</li>
       <li><strong>拍照</strong>：手机全景模式横拉拍海滩弧线，相机 16–24mm 广角足够</li>
     </ul>
     <p class="ans-note">阴雨天看不到清晰海平线，出发前看云量。</p>
-    <h2>恢复开放后的上山方式（以现场管控为准）</h2>
+    </section>
+    <section class="art-sec" id="s5">
+      <h2 class="art-h"><span class="n">05</span>恢复开放后的上山方式（以现场管控为准）</h2>
     <p>以下为封闭前的常规走法，<strong>2027-12-30 之后是否照旧以港口管委会公告为准</strong>：</p>
     <ul class="ans-ul">
       <li><strong>位置</strong>：上山路口在海龟湾入口左手边，导航搜“观景台”，不要把车开进海龟湾景区（需购票）</li>
@@ -123,20 +214,31 @@
       <li><strong>摩的</strong>：单程约 <strong>15–50 元</strong>，随季节浮动，上车前讲好价与回程</li>
     </ul>
     <p class="ans-note">上山方式为平台攻略与本地宝整理（C 级，2026-12-15 复核），恢复开放后以现场管控为准。</p>
-    <h2>现场管控：禁停与抓拍照常执行</h2>
+    </section>
+    <section class="art-sec" id="s6">
+      <h2 class="art-h"><span class="n">06</span>现场管控：禁停与抓拍照常执行</h2>
     <p>惠州市城管执法局答复市人大代表建议（2026-07-23）明确：</p>
     <ul class="ans-ul">
       <li>对 X213 港口段及海龟湾、港口圩镇等核心区域实行<strong>日间禁停管控</strong>，方式包括劝离、抓拍、拖车</li>
       <li>下一步在观景台、港口大桥等重点路段增设违停自动抓拍设备，并启用无人机巡查</li>
     </ul>
     <p class="ans-note">即使观景台封闭，X213 港口段与海龟湾、港口圩镇核心区的日间禁停不暂停。</p>
+    </section>
 
-    <div class="tags"><span class="tag">#观景台</span><span class="tag">#开放状态</span><span class="tag">#管控</span></div>
-    <div class="related"><b>深入阅读</b>
-      <a href="/wenda/richu">看日出几点到：按季节倒推 →</a>
-      <a href="/wenda/tingche">停车与禁停：车能开到哪 →</a>
-      <a href="/zhinan/wanfa">一日路线：海龟湾加日落怎么排 →</a>
-    </div>
+    <div class="ak-tags"><span class="tag">#观景台</span><span class="tag">#开放状态</span><span class="tag">#管控</span></div>
+    <section class="ak-rel">
+      <p class="ak-rel-h">接着看</p>
+      <div class="ak-rel-g">
+        <a class="rel-card" href="/wenda/richu"><span>问答</span><b>看日出几点到：按季节倒推</b></a>
+        <a class="rel-card" href="/wenda/tingche"><span>问答</span><b>停车与禁停：车能开到哪</b></a>
+        <a class="rel-card" href="/zhinan/wanfa"><span>指南</span><b>一日路线：海龟湾加日落怎么排</b></a>
+      </div>
+    </section>
+    <nav class="ak-pn" aria-label="上下篇">
+      <a class="pv" href="/zhinan/wanfa"><small>上一篇</small><b>双月湾玩什么：东侧沙滩日出、海龟湾、情人堤与平海古城的半日与一日路线</b></a>
+      <a class="nx" href="/zhinan/haiguiwan"><small>下一篇</small><b>海龟湾怎么预约、门票到底多少：一张价格表与三条复核提醒</b></a>
+    </nav>
+    </article>
   </div>
 </main>
 <footer class="site-foot">
@@ -151,6 +253,22 @@
   </div>
   <div class="wrap foot-bar"><span>© 2026 双月湾攻略 · 旅居者整理，非官方，不代收费用</span><span>纠错：<a href="/tougao">投稿页</a></span></div>
 </footer>
+
+<div class="ak-prog" id="akProg" aria-hidden="true"></div>
+<script>(function(){
+  var bar=document.getElementById('akProg');
+  var links=[].slice.call(document.querySelectorAll('.ak-toc a'));
+  var secs=links.map(function(a){var id=a.getAttribute('href').slice(1);return document.getElementById(id);});
+  function onScroll(){
+    if(bar){var h=document.documentElement.scrollHeight-window.innerHeight;var y=window.scrollY||window.pageYOffset||0;bar.style.width=(h>0?Math.min(100,Math.max(0,y/h*100)):0)+'%';}
+    var cur=-1,i;
+    for(i=0;i<secs.length;i++){ if(secs[i]&&secs[i].getBoundingClientRect().top<150) cur=i; }
+    for(i=0;i<links.length;i++){ links[i].classList.toggle('on', i===cur); }
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  onScroll();
+})();</script>
 
 </body>
 </html>
