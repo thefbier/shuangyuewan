@@ -36,11 +36,11 @@
 <style>
 .hx-hero{position:relative;min-height:520px;display:flex;align-items:flex-end;background:#2a160f;overflow:hidden}
 .hx-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
-.hx-hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,10,6,.18) 0%,rgba(24,10,6,.42) 46%,rgba(20,8,5,.86) 100%)}
+.hx-hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,10,6,.34) 0%,rgba(24,10,6,.52) 42%,rgba(20,8,5,.9) 100%)}
 .hx-hero-in{position:relative;z-index:2;width:100%;max-width:1080px;margin:0 auto;padding:86px 24px 34px;color:#fff}
-.hx-kicker{font-size:12px;letter-spacing:.2em;color:#fbdcb9;margin:0 0 14px}
+.hx-kicker{font-size:12px;letter-spacing:.2em;color:#ffe3c4;margin:0 0 14px;text-shadow:0 1px 10px rgba(0,0,0,.55)}
 .hx-hero h1{font-family:"Songti SC","Noto Serif SC","Source Han Serif SC","STZhongsong",Georgia,serif;font-size:clamp(34px,5vw,58px);line-height:1.18;font-weight:700;margin:0 0 16px;letter-spacing:.02em;text-shadow:0 2px 18px rgba(0,0,0,.35)}
-.hx-lead{font-size:15.5px;line-height:1.9;color:#f4e3d1;max-width:42em;margin:0 0 22px}
+.hx-lead{font-size:15.5px;line-height:1.9;color:#fbf0e4;max-width:42em;margin:0 0 22px;text-shadow:0 1px 10px rgba(0,0,0,.45)}
 .hx-status{display:flex;flex-wrap:wrap;gap:9px;list-style:none;margin:0 0 16px;padding:0}
 .hx-chip{display:inline-flex;align-items:baseline;gap:8px;padding:8px 14px;border-radius:999px;
   background:rgba(255,247,235,.13);border:1px solid rgba(255,240,222,.34);color:#fff6ea;font-size:13px;
@@ -50,7 +50,9 @@
 .hx-chip b{font-weight:600}
 .hx-chip.stop{border-color:rgba(255,170,140,.7);background:rgba(150,44,24,.42)}
 .hx-chip.stop span{color:#ffc9b3}
-.hx-credit{font-size:11.5px;color:#d9bda4;margin:0;line-height:1.6}
+.hx-chip.memo{border-color:rgba(255,240,222,.22);background:rgba(34,22,16,.46);color:#f0e2d2}
+.hx-chip.memo span{color:#e2c6a8}
+.hx-credit{position:absolute;z-index:3;right:24px;top:22px;margin:0;font-size:11px;line-height:1.5;color:rgba(255,238,220,.78);text-align:right;max-width:60vw;text-shadow:0 1px 8px rgba(0,0,0,.45)}
 .hx-main{background:var(--sand);padding:46px 0 70px}
 .hx-wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 .hx-sec{margin:0 0 46px}
@@ -103,7 +105,7 @@
 .hx-cta a{color:var(--sea-800);font-weight:600;border-bottom:1px solid var(--line)}
 .hx-foot-note{font-size:12.5px;color:var(--muted);line-height:1.8;margin:30px 0 0}
 @media(max-width:900px){.hx-routes{grid-template-columns:1fr}.hx-split{grid-template-columns:1fr}.hx-cols{grid-template-columns:1fr}.hx-gallery{grid-template-columns:1fr 1fr}.hx-fig img{height:170px}}
-@media(max-width:600px){.hx-hero{min-height:500px}.hx-hero-in{padding:70px 18px 26px}.hx-lead{font-size:14.5px}.hx-gallery{grid-template-columns:1fr}.hx-fig img{height:200px}.hx-box{padding:20px 18px}.hx-sec h2{font-size:23px}}
+@media(max-width:600px){.hx-hero{min-height:520px}.hx-hero-in{padding:78px 18px 26px}.hx-hero h1{font-size:30px}.hx-kicker{font-size:11px;letter-spacing:.14em}.hx-lead{font-size:14.5px}.hx-credit{right:14px;top:14px;font-size:10px;max-width:56vw}.hx-gallery{grid-template-columns:1fr}.hx-fig img{height:200px}.hx-box{padding:20px 18px}.hx-sec h2{font-size:23px}}
 </style>
 </head>
 <body>
@@ -122,14 +124,14 @@
   <picture><source type="image/webp" srcset="/assets/img/hero-shuangyuewan.webp"><img class="hx-hero-img" src="/assets/img/hero-shuangyuewan.jpg" alt="双月湾全景航拍：两个半月形海湾夹着港口镇与渔船码头" width="1080" height="533" fetchpriority="high"></picture>
   <div class="hx-hero-shade" aria-hidden="true"></div>
   <div class="hx-hero-in">
-    <p class="hx-kicker">双月湾 · 惠东港口与平海 · 最近核查 2026-12-30</p>
+    <p class="hx-kicker">惠州 · 惠东双月湾　｜　深圳出发约 2 小时</p>
     <h1>两个海湾，半天到两天怎么走</h1>
-    <p class="hx-lead">大星山观景台封闭施工到 2027 年底，双湾全景暂时上不了山顶。海湾还在，海龟湾、东侧沙滩日出、情人堤日落与平海古城照常；按你停留的时长，三条路线任选一条。</p>
+    <p class="hx-lead">东边沙滩看日出，情人堤看日落，海龟湾 30 元看海龟，晚饭去港口镇双月饭店，人均 90 元吃海鲜。半天、一日、两天三条路线按时间排好，照着走不绕路。</p>
     <ul class="hx-status">
-        <li><a class="hx-chip stop" href="/zhinan/guanjingtai"><span>观景台</span><b>封闭施工至 2027-12-30</b></a></li>
         <li><a class="hx-chip go" href="/zhinan/haiguiwan"><span>海龟湾</span><b>成人 30 元 · 法定节假日 25 元</b></a></li>
-        <li><a class="hx-chip go" href="/zhinan/jiaotong-guankong"><span>停车</span><b>日间禁停 · 接驳专线 5 元</b></a></li>
         <li><a class="hx-chip go" href="/zhinan/yanhua"><span>烟花</span><b>限时点 18:00–22:00</b></a></li>
+        <li><a class="hx-chip go" href="/zhinan/jiaotong-guankong"><span>停车</span><b>日间禁停 · 接驳专线 5 元</b></a></li>
+        <li><a class="hx-chip memo" href="/zhinan/guanjingtai"><span>观景台</span><b>施工封闭至 2027-12-30</b></a></li>
     </ul>
     <p class="hx-credit">图：吴梅娟《双月湾》（粤港澳风光摄影展作品，摄于惠东）</p>
   </div>
@@ -142,7 +144,7 @@
         <h2>三条路线，按停留时长选</h2>
         <a class="hx-more" href="/xingcheng">看详细行程与动线图 →</a>
       </div>
-      <p class="sub">时间点都按「观景台封闭至 2027-12-30」的现状排：日出改到东侧沙滩，日落去情人堤。</p>
+      <p class="sub">日出在东侧沙滩，日落在情人堤，晚饭去港口镇；观景台施工期间不排登山。</p>
       <div class="hx-routes">
       <a class="hx-route" href="/xingcheng#half">
         <span class="hx-rlabel">半日</span>
@@ -169,7 +171,7 @@
       <div class="hx-split">
         <div class="hx-box">
           <h2>先看价目</h2>
-          <p class="sub">带口径与核查日期；以官方当日为准。</p>
+          <p class="sub">节假日与旺季价格会变，以当日官方为准。</p>
           <table class="hx-table">
             <thead><tr><th>项目</th><th>价格与说明</th></tr></thead>
             <tbody>
@@ -202,7 +204,7 @@
       </div>
       <div class="hx-gallery">
       <figure class="hx-fig"><picture><source type="image/webp" srcset="/assets/img/haiguiwan-turtle.webp"><img src="/assets/img/haiguiwan-turtle.jpg" alt="海龟上岸产卵，背景是海龟湾沙滩" width="1200" height="800" loading="lazy" decoding="async"></picture><figcaption><a href="/zhinan/haiguiwan">海龟湾 · 全国唯一的国家级海龟自然保护区</a><small>媒体资料图（郴州新闻网转载）</small></figcaption></figure>
-      <figure class="hx-fig"><picture><source type="image/webp" srcset="/assets/img/richu-shanhai.webp"><img src="/assets/img/richu-shanhai.jpg" alt="东山海一带的日出，海面泛橙，沙滩弧形" width="750" height="563" loading="lazy" decoding="async"></picture><figcaption><a href="/wenda/richu">东山海日出 · 观景台封闭期间看日出去这里</a><small>美篇《日出东山海》</small></figcaption></figure>
+      <figure class="hx-fig"><picture><source type="image/webp" srcset="/assets/img/richu-shanhai.webp"><img src="/assets/img/richu-shanhai.jpg" alt="东山海一带的日出，海面泛橙，沙滩弧形" width="750" height="563" loading="lazy" decoding="async"></picture><figcaption><a href="/wenda/richu">东山海日出 · 免费沙滩，提前 20–30 分钟到</a><small>美篇《日出东山海》</small></figcaption></figure>
       <figure class="hx-fig"><picture><source type="image/webp" srcset="/assets/img/pinghai-gucheng.webp"><img src="/assets/img/pinghai-gucheng.jpg" alt="平海古城西门，斑驳红墙与拱门" width="900" height="816" loading="lazy" decoding="async"></picture><figcaption><a href="/zhinan/wanfa">平海古城 · 六百年城门与老街，免费</a><small>图：旅行的david／携程社区</small></figcaption></figure>
       </div>
     </section>
