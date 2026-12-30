@@ -7,13 +7,14 @@
 <meta name="description" content="暂停开放。大星山双月湾观景台自 2026-08-25 至 2027-12-30 封闭围蔽施工，无法登台；看日出改到东山海、虹海湾沙滩，看日落去情人堤。">
 <link rel="canonical" href="https://shuangyuewan.cn/wenda/guanjingtai">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "双月湾观景台现在开放吗，还能开车上去吗", "description": "暂停开放。大星山双月湾观景台自 2026-08-25 至 2027-12-30 封闭围蔽施工，无法登台；看日出改到东山海、虹海湾沙滩，看日落去情人堤。", "author": {"@type": "Organization", "@id": "https://shuangyuewan.cn/#organization", "name": "双月湾攻略", "url": "https://shuangyuewan.cn/", "sameAs": ["https://github.com/thefbier/shuangyuewan"]}, "publisher": {"@type": "Organization", "@id": "https://shuangyuewan.cn/#organization", "name": "双月湾攻略", "url": "https://shuangyuewan.cn/", "sameAs": ["https://github.com/thefbier/shuangyuewan"]}, "datePublished": "2026-12-21", "dateModified": "2026-12-21", "inLanguage": "zh-CN", "mainEntityOfPage": "https://shuangyuewan.cn/wenda/guanjingtai"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "双月湾观景台现在开放吗，还能开车上去吗", "description": "暂停开放。大星山双月湾观景台自 2026-08-25 至 2027-12-30 封闭围蔽施工，无法登台；看日出改到东山海、虹海湾沙滩，看日落去情人堤。", "author": {"@type": "Organization", "@id": "https://shuangyuewan.cn/#organization", "name": "双月湾攻略", "url": "https://shuangyuewan.cn/", "sameAs": ["https://github.com/thefbier/shuangyuewan"]}, "publisher": {"@type": "Organization", "@id": "https://shuangyuewan.cn/#organization", "name": "双月湾攻略", "url": "https://shuangyuewan.cn/", "sameAs": ["https://github.com/thefbier/shuangyuewan"]}, "datePublished": "2026-12-21", "dateModified": "2026-12-21", "inLanguage": "zh-CN", "mainEntityOfPage": "https://shuangyuewan.cn/wenda/guanjingtai", "image": ["https://shuangyuewan.cn/assets/img/cover-guanjingtai.jpg"]}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "双月湾观景台现在开放吗，还能开车上去吗", "acceptedAnswer": {"@type": "Answer", "text": "大星山双月湾观景台自 2026-08-25 起封闭围蔽施工，预计至 2027-12-30，施工期间暂停对外开放（惠东县港口滨海旅游度假区管委会 2026-08-11 通告；南方+ 2026-08-22 报道）。 封闭范围 从大星山景区入口（港口双月湾景区导览牌处）起，沿上山道路至山顶观景平台及周边区域；元旦、春节等假期均在封闭期内，恢复时间以管委会通告为准 封闭期间看双湾与日出 日出：东山海、虹海湾一带沙滩朝东，免费；日落：情人堤，免费栈道；山顶“双湾同框”要等观景台恢复开放 恢复开放后的上山方式（以现场管控为准） 上山路口在海龟湾入口左手边，导航搜“观景台”；不要把车开进海龟湾景区（需购票）；多数时段车只能到半山，再步行约 30 分钟登顶；旺季有管制，摩的单程约 15–50 元 X213 港口段及海龟湾、港口圩镇核心区日间禁停照常执行（惠州市城管执法局 2026-07-23 答复）。"}}]}
 </script>
 <link rel="stylesheet" href="../assets/style.css?v=755f8c0f">
 <link rel="stylesheet" href="../assets/appearance.css?v=755f8c0f">
+<link rel="preload" as="image" href="../assets/img/cover-guanjingtai.webp" type="image/webp">
 <!--syw:head:start-->
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -27,6 +28,14 @@
 .ak-prog{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),#e9b27a);z-index:80;transition:width .08s linear}
 .ak-hero{background:var(--hero-bg,linear-gradient(160deg,#2a160f 0%,#5b2f1e 100%));color:#fff;padding:30px 0 30px;position:relative}
 .ak-hero .ak-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+/* 有实景头图时：图片铺满页眉，底部压深色渐变，标题与面包屑压在图上 */
+.ak-hero.has-img{display:flex;align-items:flex-end;min-height:420px;padding:170px 0 36px;background:#180e0a;overflow:hidden}
+.ak-hero.has-img::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(12,8,6,.08) 0%,rgba(12,8,6,.24) 40%,rgba(12,8,6,.66) 72%,rgba(12,8,6,.92) 100%)}
+.ak-hero.has-img .ak-wrap{position:relative;z-index:2;width:100%}
+.ak-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.ak-hero.has-img .ak-crumb{color:rgba(255,240,224,.86);text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.ak-hero.has-img h1{text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.ak-hero.has-img .ak-meta span{background:rgba(20,12,8,.42);border-color:rgba(255,255,255,.22);backdrop-filter:blur(4px)}
 .ak-crumb{font-size:12.5px;color:rgba(255,236,214,.74);margin:0 0 16px}
 .ak-crumb a{color:inherit;border-bottom:1px solid rgba(255,255,255,.3)}
 .ak-kicker{font-size:11.5px;letter-spacing:.2em;color:#ffd9b0;margin:0 0 10px;text-transform:uppercase;font-weight:600}
@@ -108,6 +117,7 @@
   .ak-tocm li a .n{font:700 11px ui-monospace,Menlo,Consolas,monospace;color:var(--accent);margin-right:7px}
   .ak-article{max-width:none}
   .ak-hero{padding:24px 0 24px}
+  .ak-hero.has-img{min-height:300px;padding:120px 0 24px}
   .ak-hero .ak-wrap{padding:0 18px}
   .ak-answer{padding:20px 18px;margin:18px 0 14px}
   .ak-pn{grid-template-columns:1fr}
@@ -132,7 +142,8 @@
     <script>(function(){var t=document.getElementById("navToggle"),n=document.getElementById("nav");if(!t||!n)return;function set(o){n.classList.toggle("open",o);t.setAttribute("aria-expanded",o?"true":"false");}t.addEventListener("click",function(e){e.stopPropagation();set(!n.classList.contains("open"));});n.addEventListener("click",function(e){if(e.target.tagName==="A")set(false);});document.addEventListener("click",function(e){if(n.classList.contains("open")&&!n.contains(e.target)&&!t.contains(e.target))set(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false);});window.addEventListener("resize",function(){if(window.innerWidth>820)set(false);});})();</script>
   </div>
 </header>
-<section class="ak-hero">
+<section class="ak-hero has-img">
+  <img class="ak-cover" src="../assets/img/cover-guanjingtai.webp" alt="双月湾观景台俯瞰的双湾日落" width="1200" height="675" fetchpriority="high" decoding="async">
   <div class="ak-wrap">
     <p class="ak-crumb"><a href="/">首页</a> / <a href="/wenda">问答</a> / <span aria-current="page">双月湾观景台现在开放吗，还能开车上去吗</span></p>
     <p class="ak-kicker">问答</p>
@@ -148,7 +159,7 @@
       <li><a href="#ans"><span class="n">01</span>答案</a></li>
       <li><a href="#more-q"><span class="n">02</span>其他常见问题</a></li>
       </ol>
-      <p class="ak-aside-tip">所有问答 → <a href="/wenda">问答列表</a><br>纠正这一条 → <a href="/tougao">投稿页</a></p>
+      <p class="ak-aside-tip">所有问答 → <a href="/wenda">问答列表</a></p>
     </aside>
     <article class="ak-article">
     <details class="ak-tocm"><summary>本页目录</summary>

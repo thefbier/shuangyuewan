@@ -7,13 +7,14 @@
 <meta name="description" content="冬季日出约 6:50–7:05，夏季约 5:38–5:50。大星山观景台 2026-08-25 至 2027-12-30 封闭施工，不能登台；改到东山海、虹海湾一带东侧沙滩看，提前 20–30 分钟到海滩。">
 <link rel="canonical" href="https://shuangyuewan.cn/wenda/richu">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "看日出要几点到，观景台能上吗", "description": "冬季日出约 6:50–7:05，夏季约 5:38–5:50。大星山观景台 2026-08-25 至 2027-12-30 封闭施工，不能登台；改到东山海、虹海湾一带东侧沙滩看，提前 20–30 分钟到海滩。", "author": {"@type": "Organization", "@id": "https://shuangyuewan.cn/#organization", "name": "双月湾攻略", "url": "https://shuangyuewan.cn/", "sameAs": ["https://github.com/thefbier/shuangyuewan"]}, "publisher": {"@type": "Organization", "@id": "https://shuangyuewan.cn/#organization", "name": "双月湾攻略", "url": "https://shuangyuewan.cn/", "sameAs": ["https://github.com/thefbier/shuangyuewan"]}, "datePublished": "2026-12-21", "dateModified": "2026-12-21", "inLanguage": "zh-CN", "mainEntityOfPage": "https://shuangyuewan.cn/wenda/richu"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "看日出要几点到，观景台能上吗", "description": "冬季日出约 6:50–7:05，夏季约 5:38–5:50。大星山观景台 2026-08-25 至 2027-12-30 封闭施工，不能登台；改到东山海、虹海湾一带东侧沙滩看，提前 20–30 分钟到海滩。", "author": {"@type": "Organization", "@id": "https://shuangyuewan.cn/#organization", "name": "双月湾攻略", "url": "https://shuangyuewan.cn/", "sameAs": ["https://github.com/thefbier/shuangyuewan"]}, "publisher": {"@type": "Organization", "@id": "https://shuangyuewan.cn/#organization", "name": "双月湾攻略", "url": "https://shuangyuewan.cn/", "sameAs": ["https://github.com/thefbier/shuangyuewan"]}, "datePublished": "2026-12-21", "dateModified": "2026-12-21", "inLanguage": "zh-CN", "mainEntityOfPage": "https://shuangyuewan.cn/wenda/richu", "image": ["https://shuangyuewan.cn/assets/img/cover-richu.jpg"]}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "看日出要几点到，观景台能上吗", "acceptedAnswer": {"@type": "Answer", "text": "大星山双月湾观景台自 2026-08-25 起封闭围蔽施工至 2027-12-30，暂停开放，看日出改为东侧沙滩。 日出时间（按当地经纬度估算） 冬季（12 月）日出约 6:50–7:05；夏季（6 月）日出约 5:38–5:50；实际以气象部门当日日出时间为准 去哪里看 东山海、虹海湾一带沙滩朝东，免费，提前 20–30 分钟到海滩；山顶“双湾同框”的日出色要等观景台恢复开放（以港口管委会通告为准） 海边风大，冬季体感比镇上低 3–5℃，带防风外套；阴雨天看不到清晰海平线，出发前看云量。"}}]}
 </script>
 <link rel="stylesheet" href="../assets/style.css?v=755f8c0f">
 <link rel="stylesheet" href="../assets/appearance.css?v=755f8c0f">
+<link rel="preload" as="image" href="../assets/img/cover-richu.webp" type="image/webp">
 <!--syw:head:start-->
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -27,6 +28,14 @@
 .ak-prog{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),#e9b27a);z-index:80;transition:width .08s linear}
 .ak-hero{background:var(--hero-bg,linear-gradient(160deg,#2a160f 0%,#5b2f1e 100%));color:#fff;padding:30px 0 30px;position:relative}
 .ak-hero .ak-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+/* 有实景头图时：图片铺满页眉，底部压深色渐变，标题与面包屑压在图上 */
+.ak-hero.has-img{display:flex;align-items:flex-end;min-height:420px;padding:170px 0 36px;background:#180e0a;overflow:hidden}
+.ak-hero.has-img::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(12,8,6,.08) 0%,rgba(12,8,6,.24) 40%,rgba(12,8,6,.66) 72%,rgba(12,8,6,.92) 100%)}
+.ak-hero.has-img .ak-wrap{position:relative;z-index:2;width:100%}
+.ak-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.ak-hero.has-img .ak-crumb{color:rgba(255,240,224,.86);text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.ak-hero.has-img h1{text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.ak-hero.has-img .ak-meta span{background:rgba(20,12,8,.42);border-color:rgba(255,255,255,.22);backdrop-filter:blur(4px)}
 .ak-crumb{font-size:12.5px;color:rgba(255,236,214,.74);margin:0 0 16px}
 .ak-crumb a{color:inherit;border-bottom:1px solid rgba(255,255,255,.3)}
 .ak-kicker{font-size:11.5px;letter-spacing:.2em;color:#ffd9b0;margin:0 0 10px;text-transform:uppercase;font-weight:600}
@@ -108,6 +117,7 @@
   .ak-tocm li a .n{font:700 11px ui-monospace,Menlo,Consolas,monospace;color:var(--accent);margin-right:7px}
   .ak-article{max-width:none}
   .ak-hero{padding:24px 0 24px}
+  .ak-hero.has-img{min-height:300px;padding:120px 0 24px}
   .ak-hero .ak-wrap{padding:0 18px}
   .ak-answer{padding:20px 18px;margin:18px 0 14px}
   .ak-pn{grid-template-columns:1fr}
@@ -132,7 +142,8 @@
     <script>(function(){var t=document.getElementById("navToggle"),n=document.getElementById("nav");if(!t||!n)return;function set(o){n.classList.toggle("open",o);t.setAttribute("aria-expanded",o?"true":"false");}t.addEventListener("click",function(e){e.stopPropagation();set(!n.classList.contains("open"));});n.addEventListener("click",function(e){if(e.target.tagName==="A")set(false);});document.addEventListener("click",function(e){if(n.classList.contains("open")&&!n.contains(e.target)&&!t.contains(e.target))set(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false);});window.addEventListener("resize",function(){if(window.innerWidth>820)set(false);});})();</script>
   </div>
 </header>
-<section class="ak-hero">
+<section class="ak-hero has-img">
+  <img class="ak-cover" src="../assets/img/cover-richu.webp" alt="双月湾东侧沙滩的日出" width="1200" height="675" fetchpriority="high" decoding="async">
   <div class="ak-wrap">
     <p class="ak-crumb"><a href="/">首页</a> / <a href="/wenda">问答</a> / <span aria-current="page">看日出要几点到，观景台能上吗</span></p>
     <p class="ak-kicker">问答</p>
@@ -148,7 +159,7 @@
       <li><a href="#ans"><span class="n">01</span>答案</a></li>
       <li><a href="#more-q"><span class="n">02</span>其他常见问题</a></li>
       </ol>
-      <p class="ak-aside-tip">所有问答 → <a href="/wenda">问答列表</a><br>纠正这一条 → <a href="/tougao">投稿页</a></p>
+      <p class="ak-aside-tip">所有问答 → <a href="/wenda">问答列表</a></p>
     </aside>
     <article class="ak-article">
     <details class="ak-tocm"><summary>本页目录</summary>
