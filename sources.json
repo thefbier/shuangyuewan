@@ -141,7 +141,7 @@
   },
   {
    "id": "S17",
-   "name": "惠东县政府：现行烟花爆竹通告原文（惠东府告〔2024〕3 号，2024-01-11 发布、2024-01-15 施行，含 8 个限时燃放点）",
+   "name": "惠东县政府：现行烟花爆竹通告原文（惠东府告〔2024〕3 号，2024-01-11 发布、2024-01-15 施行，含 8 个限时燃放点）（已被 2026-12-28 通告取代）",
    "channel": "政府",
    "url": "https://www.huidong.gov.cn/gkmlpt/content/5/5178/post_5178914.html",
    "category": "管控",
@@ -221,7 +221,7 @@
   },
   {
    "id": "S27",
-   "name": "安居客：惠东房价与商圈挂牌排名（2026 年 12 月惠东县 6114 元/㎡、双月湾 5052 元/㎡）",
+   "name": "安居客：惠东房价与商圈挂牌排名（2026 年 12 月惠东县约 6120–6127 元/㎡、双月湾 5052 元/㎡，同页读数有浮动）",
    "channel": "商业平台",
    "url": "https://huizhou.anjuke.com/market/huidongxiana/",
    "category": "房价",
@@ -370,6 +370,30 @@
    "url": "https://www.hopetrip.com/news/detail-27602.html",
    "category": "吃",
    "credibility": "C"
+  },
+  {
+   "id": "S46",
+   "name": "惠东县人民政府：惠东县关于划定禁止燃放烟花爆竹区域的通告（试行）（惠东府告〔2026〕177号，2026-12-28 发布并施行，10 个限时燃放点）",
+   "channel": "政府",
+   "url": "https://www.huidong.gov.cn/zfxxgkml/hdxrmzfmhwz/gzwj/gggs/tg/content/post_5924859.html",
+   "category": "管控",
+   "credibility": "A"
+  },
+  {
+   "id": "S47",
+   "name": "惠东县公安局：关于《关于划定部分区域禁止燃放烟花爆竹的通告（征求意见稿）》公开征求意见结果的公示（2026-12-25，3 条意见不予采纳）",
+   "channel": "政府",
+   "url": "https://www.huidong.gov.cn/hdxwz/zmhd/hygq/jgfk/content/post_5923747.html",
+   "category": "管控",
+   "credibility": "A"
+  },
+  {
+   "id": "S48",
+   "name": "惠州交警：2027 年元旦“两公布一提示”（2026-12-30；1 月 1–3 日每日 9–21 时惠东沿海景区重中型货车与危化品车限行）",
+   "channel": "媒体",
+   "url": "https://www.nfnews.com/content/5385WBPq6B.html",
+   "category": "交通",
+   "credibility": "B"
   }
  ],
  "audiences": [
